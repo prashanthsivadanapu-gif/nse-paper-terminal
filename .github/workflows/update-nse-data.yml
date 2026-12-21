@@ -1,0 +1,36 @@
+name: Refresh NSE Top 50 Data (Every 30m)
+
+on:
+  schedule:
+    # Runs every 30 min during NSE market hours: 09:15-15:45 IST (03:45-10:15 UTC), Mon-Fri
+    - cron: '15,45 3-10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-nse-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch NSE quotes, 3M OHLCV & Top 50 market-cap rankings
+        run: python scripts/fetch_nse_data.py
+
+      - name: Commit updated data/nse_data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/nse_data.json
+          git diff --staged --quiet || git commit -m "chore: 30m NSE Top 50 data refresh"
+          git push
