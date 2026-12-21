@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NSE Top 50 Live Paper Portfolio &amp; Auto-Execution Terminal</title>
+  <title>Terminal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-base sm:text-lg font-bold text-white tracking-tight truncate">NSE Top 50 Paper Terminal</h1>
+            <h1 class="text-base sm:text-lg font-bold text-white tracking-tight truncate">Terminal</h1>
             <span id="nifty-badge" class="font-mono-num text-xs px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">NIFTY 50: 25,589.70 (−0.54%)</span>
           </div>
           <div class="flex items-center gap-2 text-xs text-slate-400 mt-0.5 flex-wrap">
@@ -159,6 +159,7 @@
                 <th class="py-2.5 px-4">Symbol</th>
                 <th class="py-2.5 px-3 text-right">Qty</th>
                 <th class="py-2.5 px-3 text-right">Entry</th>
+                <th class="py-2.5 px-3 text-right">Deployed</th>
                 <th class="py-2.5 px-3 text-right">Live LTP (Edit)</th>
                 <th class="py-2.5 px-3 text-right">Unrealized P&amp;L</th>
                 <th class="py-2.5 px-3">Stop → Target Progress</th>
@@ -168,6 +169,7 @@
               </tr>
             </thead>
             <tbody id="holdings-tbody" class="divide-y divide-slate-800/80 text-sm"></tbody>
+            <tfoot id="holdings-tfoot" class="border-t border-slate-700 bg-slate-950/80 text-sm"></tfoot>
           </table>
         </div>
         <div id="holdings-empty" class="hidden p-8 text-center text-sm text-slate-400">
@@ -1128,15 +1130,27 @@
 
     function renderHoldings() {
       const tbody = document.getElementById("holdings-tbody");
+      const tfoot = document.getElementById("holdings-tfoot");
       const empty = document.getElementById("holdings-empty");
       if (state.positions.length === 0) {
         tbody.innerHTML = "";
+        if (tfoot) tfoot.innerHTML = "";
         empty.classList.remove("hidden");
         return;
       }
       empty.classList.add("hidden");
+      let totalQty = 0;
+      let totalDeployed = 0;
+      let totalCurrent = 0;
+      let totalPnl = 0;
       tbody.innerHTML = state.positions.map((p, idx) => {
-        const pnl = p.qty * (p.ltp - p.entry);
+        const deployed = p.qty * p.entry;
+        const currentVal = p.qty * p.ltp;
+        const pnl = currentVal - deployed;
+        totalQty += p.qty;
+        totalDeployed += deployed;
+        totalCurrent += currentVal;
+        totalPnl += pnl;
         const pnlPct = ((p.ltp - p.entry) / p.entry) * 100;
         const span = Math.max(0.01, p.target - p.stopLoss);
         const pct = Math.max(0, Math.min(100, ((p.ltp - p.stopLoss) / span) * 100));
@@ -1146,10 +1160,11 @@
         return `<tr class="hover:bg-slate-800/40 transition">
           <td class="py-3 px-4">
             <div class="font-semibold text-white flex items-center">${p.symbol}${trailBadge}</div>
-            <div class="text-xs text-slate-400">${p.sector} · ₹${(p.qty * p.ltp).toLocaleString("en-IN", {maximumFractionDigits:0})}</div>
+            <div class="text-xs text-slate-400">${p.sector} · ₹${currentVal.toLocaleString("en-IN", {maximumFractionDigits:0})}</div>
           </td>
           <td class="py-3 px-3 text-right font-mono-num text-slate-200">${p.qty}</td>
           <td class="py-3 px-3 text-right font-mono-num text-slate-300">₹${p.entry.toFixed(2)}</td>
+          <td class="py-3 px-3 text-right font-mono-num text-slate-200 font-medium">${fmtINR(deployed)}</td>
           <td class="py-3 px-3 text-right">
             <input type="number" step="0.05" value="${p.ltp.toFixed(2)}" data-edit-field="ltp" data-idx="${idx}" class="w-24 text-right font-mono-num text-xs px-2 py-1 rounded bg-slate-950 border border-slate-700 text-white focus:border-teal-400 focus:outline-none">
           </td>
@@ -1181,6 +1196,22 @@
           </td>
         </tr>`;
       }).join("");
+      if (tfoot) {
+        const totalPnlPct = totalDeployed > 0 ? (totalPnl / totalDeployed) * 100 : 0;
+        const totCls = totalPnl >= 0 ? "text-emerald-400" : "text-rose-400";
+        tfoot.innerHTML = `<tr class="font-semibold">
+          <td class="py-3 px-4 text-white">Total (${state.positions.length} stock${state.positions.length === 1 ? "" : "s"})</td>
+          <td class="py-3 px-3 text-right font-mono-num text-slate-200">${totalQty}</td>
+          <td class="py-3 px-3 text-right text-slate-500">—</td>
+          <td class="py-3 px-3 text-right font-mono-num text-white">${fmtINR(totalDeployed)}</td>
+          <td class="py-3 px-3 text-right font-mono-num text-slate-300" title="Total Current Market Value">${fmtINR(totalCurrent)}</td>
+          <td class="py-3 px-3 text-right font-mono-num ${totCls}">
+            <div>${fmtINR(totalPnl, true)}</div>
+            <div class="text-[11px] font-normal">${totalPnlPct >= 0 ? "+" : ""}${totalPnlPct.toFixed(2)}%</div>
+          </td>
+          <td class="py-3 px-3 text-slate-500 text-[11px] font-normal" colspan="4">Live MTM value shown under Live LTP column</td>
+        </tr>`;
+      }
     }
 
     function renderScanner() {
