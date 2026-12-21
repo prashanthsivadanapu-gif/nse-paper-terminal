@@ -862,7 +862,7 @@
           });
           if (res.ok) {
             const payload = await res.json();
-            if (payload && Array.isArray(payload.stocks)) return payload;
+            if (payload && (Array.isArray(payload) || Array.isArray(payload.universe) || Array.isArray(payload.stocks))) return payload;
           }
         } catch (e) {}
       }
@@ -871,7 +871,7 @@
           const res = await fetch(`./data/nse_data.json?t=${Date.now()}`, { cache: "no-store" });
           if (res.ok) {
             const payload = await res.json();
-            if (payload && Array.isArray(payload.stocks)) return payload;
+            if (payload && (Array.isArray(payload) || Array.isArray(payload.universe) || Array.isArray(payload.stocks))) return payload;
           }
         } catch (e) {}
       }
