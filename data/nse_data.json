@@ -1,5 +1,5 @@
 {
-  "updatedAtIST": "23-Dec-2026 17:21 IST",
+  "updatedAtIST": "23-Dec-2026 20:33 IST",
   "source": "GitHub Actions 30m NSE Refresh (yfinance .NS OHLCV + Market Cap)",
   "nifty50": {
     "last": 25526.0,
@@ -21,7 +21,7 @@
       "ema50": 11441.82,
       "score": 87.0,
       "regime": "Strong Uptrend",
-      "mcap_rank": 26
+      "mcap_rank": 25
     },
     {
       "symbol": "ETERNAL",
@@ -38,7 +38,7 @@
       "ema50": 370.63,
       "score": 85.68,
       "regime": "Strong Uptrend",
-      "mcap_rank": 23
+      "mcap_rank": 22
     },
     {
       "symbol": "LT",
@@ -89,7 +89,7 @@
       "ema50": 5193.02,
       "score": 83.48,
       "regime": "Strong Uptrend",
-      "mcap_rank": 21
+      "mcap_rank": 20
     },
     {
       "symbol": "M&M",
@@ -106,7 +106,7 @@
       "ema50": 3320.48,
       "score": 83.25,
       "regime": "Strong Uptrend",
-      "mcap_rank": 18
+      "mcap_rank": 17
     },
     {
       "symbol": "EICHERMOT",
@@ -174,7 +174,7 @@
       "ema50": 291.39,
       "score": 81.2,
       "regime": "Strong Uptrend",
-      "mcap_rank": 22
+      "mcap_rank": 21
     },
     {
       "symbol": "ICICIBANK",
@@ -208,7 +208,7 @@
       "ema50": 407.16,
       "score": 78.58,
       "regime": "Strong Uptrend",
-      "mcap_rank": 28
+      "mcap_rank": 27
     },
     {
       "symbol": "IOC",
@@ -293,7 +293,7 @@
       "ema50": 489.75,
       "score": 73.0,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 13
+      "mcap_rank": 12
     },
     {
       "symbol": "TITAN",
@@ -310,7 +310,7 @@
       "ema50": 4713.69,
       "score": 71.63,
       "regime": "Strong Uptrend",
-      "mcap_rank": 16
+      "mcap_rank": 15
     },
     {
       "symbol": "POWERGRID",
@@ -344,7 +344,7 @@
       "ema50": 1362.74,
       "score": 67.54,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 15
+      "mcap_rank": 14
     },
     {
       "symbol": "MARUTI",
@@ -361,7 +361,7 @@
       "ema50": 13125.41,
       "score": 66.59,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 17
+      "mcap_rank": 16
     },
     {
       "symbol": "SBIN",
@@ -412,7 +412,7 @@
       "ema50": 1413.2,
       "score": 53.3,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 20
+      "mcap_rank": 19
     },
     {
       "symbol": "GRASIM",
@@ -463,7 +463,7 @@
       "ema50": 1304.78,
       "score": 45.84,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 27
+      "mcap_rank": 26
     },
     {
       "symbol": "ULTRACEMCO",
@@ -480,7 +480,7 @@
       "ema50": 11940.91,
       "score": 43.45,
       "regime": "Rangebound",
-      "mcap_rank": 25
+      "mcap_rank": 24
     },
     {
       "symbol": "WIPRO",
@@ -514,7 +514,7 @@
       "ema50": 1831.93,
       "score": 41.3,
       "regime": "Rangebound",
-      "mcap_rank": 31
+      "mcap_rank": 30
     },
     {
       "symbol": "ASIANPAINT",
@@ -548,7 +548,7 @@
       "ema50": 1132.77,
       "score": 37.26,
       "regime": "Rangebound",
-      "mcap_rank": 14
+      "mcap_rank": 13
     },
     {
       "symbol": "BHARTIARTL",
@@ -599,7 +599,7 @@
       "ema50": 1848.22,
       "score": 35.58,
       "regime": "Rangebound",
-      "mcap_rank": 19
+      "mcap_rank": 18
     },
     {
       "symbol": "LICI",
@@ -616,7 +616,7 @@
       "ema50": 405.52,
       "score": 31.32,
       "regime": "Rangebound",
-      "mcap_rank": 12
+      "mcap_rank": 33
     },
     {
       "symbol": "RELIANCE",
@@ -684,7 +684,7 @@
       "ema50": 221.38,
       "score": 22.69,
       "regime": "Downtrend",
-      "mcap_rank": 33
+      "mcap_rank": 32
     },
     {
       "symbol": "BAJAJ-AUTO",
@@ -701,7 +701,7 @@
       "ema50": 10538.87,
       "score": 22.67,
       "regime": "Rangebound",
-      "mcap_rank": 32
+      "mcap_rank": 31
     },
     {
       "symbol": "NTPC",
@@ -718,7 +718,7 @@
       "ema50": 320.06,
       "score": 20.87,
       "regime": "Rangebound",
-      "mcap_rank": 29
+      "mcap_rank": 28
     },
     {
       "symbol": "ADANIENT",
@@ -735,7 +735,7 @@
       "ema50": 2593.06,
       "score": 20.0,
       "regime": "Oversold Bounce",
-      "mcap_rank": 30
+      "mcap_rank": 29
     },
     {
       "symbol": "JPL",
@@ -803,7 +803,7 @@
       "ema50": 196.88,
       "score": 18.94,
       "regime": "Downtrend",
-      "mcap_rank": 24
+      "mcap_rank": 23
     },
     {
       "symbol": "DMART",

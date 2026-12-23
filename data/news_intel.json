@@ -1,5 +1,5 @@
 {
-  "updatedAtIST": "23-Dec-2026 17:21 IST",
+  "updatedAtIST": "23-Dec-2026 20:34 IST",
   "source": "Real-Time Google News RSS Agent (Global Macro + Sectors + Top 50 Stocks)",
   "globalMacro": [
     {
@@ -47,25 +47,25 @@
       "theme": "Oil & Gas / Macro"
     },
     {
-      "title": "Oil News: Tanker Attacks Send WTI, Brent Futures to Nearly Three-Week Highs",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOenpKQU5CRkpaZ0ZvWGU4ZS0wcUZfeV8xbTJVV21ETVctazhMMDA4WFkxQnhPb2JqUDI0dWVKc3JudlQ0YllBNkZvX01rM0lVc3FZejlDdEk5Z1Uta3dIa255dXBfd1FvZ1JWV0lrU2w4OE5GV1ZubDQ3M1RtYnc4QndrcndUT2VFQS02aUdZaHB0VVBxcGo2SFUzcXBFajk2UUM4Q00tUGlUcFVPT2E3STduUG4zdXZ4T0xSbmlVTGtUZw?oc=5",
-      "pubDate": "Wed, 23 Dec 2026 05:15:00 GMT",
-      "source": "FXEmpire",
-      "score": 0.0,
-      "sentiment": "Neutral",
-      "impact": "Low",
-      "reason": "Informational sector/company update with muted directional catalyst.",
+      "title": "Banks Hike Oil Price Forecasts on Prolonged Gulf Disruptions",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPNkJCUnJ0UGhBRDNCcWRtN1QzR2h5eEl4TEoxWGVaaVowMXA5NWxtM19jYnA5OUtYanNlZTloLUM2VFZTenhiazU5M1VjWU1vM2JXVTM4bUd6NG9FMnlQMWlDRVpWalJIQTY0V2c0QS1KeWdtQVFHa184aW56NEdGMWdPNi1kLUM5eW1YU0xJLU83ZkFWd1E?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 11:40:11 GMT",
+      "source": "EnergyNow.com",
+      "score": -2.8,
+      "sentiment": "Bearish",
+      "impact": "High",
+      "reason": "Key signal(s): ban.",
       "theme": "Oil & Gas / Macro"
     },
     {
-      "title": "Brent Crude Oil Price Falls Below $91 Today; 5 Factors Keeping Global Oil Prices Under Pressure",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOMVBKN2l6UldkbWVoUExNbEt0MVdJc0ROeFZPXzZudU96aUFMUHJ2eURaMnBYRFMwYTE5MTN6VVdia2pkQ3dLTG5iaVhFRVlpblRBaEhuSTd3WTR0YzJQVnZTU2p0emNaMzJES0pFSUhfWGhzdlpSN2RuRlhjam9iQ1FQMkpqVWV0ZzdWdkZxdjZmX3U4WW5YcHRReHRJOWZ2WFJ1MUZvWTBCMGdnSXc?oc=5",
-      "pubDate": "Fri, 18 Dec 2026 08:00:00 GMT",
-      "source": "Kotak Neo",
-      "score": 0.0,
-      "sentiment": "Neutral",
-      "impact": "Low",
-      "reason": "Informational sector/company update with muted directional catalyst.",
+      "title": "Oil prices to fall in 2027 as Middle East exports return, Wall Street banks forecast",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVVpBVXItdUZYNFA4X2dCVUZGM0ZIX1I1WndhLTdwWEgxTGpXU1FCSVlTRExLcF9ycndaOUxLTkdpUjJKRHNOSF9ZZGtaUUc0YURkYjA5Y3lyM2FiR0FZOUlSU2xnYUd4ektxLUxSZEhjeklZY2VTM2NZN2hVWnRuLU1vbDQ?oc=5",
+      "pubDate": "Wed, 23 Dec 2026 12:00:07 GMT",
+      "source": "Financial Times",
+      "score": -2.8,
+      "sentiment": "Bearish",
+      "impact": "High",
+      "reason": "Key signal(s): ban.",
       "theme": "Oil & Gas / Macro"
     },
     {
@@ -766,10 +766,10 @@
           "sector": "Metals & Mining"
         },
         {
-          "title": "Vedanta Aluminium, Hindalco, NALCO tumble up to 5%; what's dragging aluminium stocks today?",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQT2RncU5GVVViLV9jSTBNdUROUmNfMlRTWmJfVUttOFJvaGpHT01YbHhEd2RuSHE4eFo2UUJGd2R2UUV4YTZscmJ1WTB2eWMwZFhpT25ZalkyQkEwR2t5d2otcWlTR0FIcE1MQy14TW8tTmUxYVJrSm1MU3JTTVNJTzRHSWZTTDN4THhrbjZwREhuX1A0a2o2R3NVd3psNXFhYjdfbGF3MUpLdTFSV2xZdGZCdVUzakdMZVJFaHVHbjRlQ3FqRUhxadIB1gFBVV95cUxQamduQzlaMUlPb3pNaDFnTUxUd2lNcnFqN2tVUlJKSVMxQndVZld3VXpCdUV5R01fYm9CVlFpbnJEOUZjMkZ3b19NU3ExU21ER2FFelZJZ3ZxbUJvQ29tbWZRVmNpVXJQaEJIYlo1WEJJNHMteWctWFJZRU1CVGJwajRleTB6enNOUkxCckJRbkQyY0ZCTTNRdEN5V21wb0xUbVFEbEpaWVJLQ3d3UUtrbEpDazRlYVN3QXJHUnFzb05RUl9mSl9PU2lqd3JXX3h1bjhUT3JR?oc=5",
-          "pubDate": "Tue, 16 Jun 2026 07:00:00 GMT",
-          "source": "Fortune India",
+          "title": "Vedanta, Nalco and Hindalco shares fall as aluminium prices weaken on rising Chinese supply",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQaldWNlVFMDVLbG5uVDc1VTZNWHBJOWV5c1FmN1l2R3BGZ1RxYmR5WU00cV9GaUpNUGhKWVNwR3BjaWZUcE80dHJTVmU4d1Y2c0syUWdMSGZEMzdyUEtXS1I4Y1MxZ3MtNTFpdXFOS2dfeFJILThmMGp5QjVKRHVrSGp6VmhuMjMwdTU1cjZvdXRKYkdTTEQ3TzFUcEltQTFqbks3amxuaTd5SlNkM1BYazZpLU1KSTZMZHBRWFBWOFhEaUJ1c3c?oc=5",
+          "pubDate": "Fri, 26 Jun 2026 07:00:00 GMT",
+          "source": "AL Circle",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -780,11 +780,67 @@
     },
     "Metals": {
       "sector": "Metals",
-      "avgScore": 0.0,
-      "sentiment": "Neutral",
-      "bullishCount": 0,
+      "avgScore": 1.5,
+      "sentiment": "Bullish",
+      "bullishCount": 3,
       "bearishCount": 0,
-      "headlines": []
+      "headlines": [
+        {
+          "title": "Tata Steel to JSW Steel: Will safeguard duty hold amid rising steel supply from China",
+          "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQMUxPb3Z6N0NYelgwTHFrT1ZzTkZGUDRGeHliXzBfSGRrdGdhMlgyWkpvTjJIWDZsemgzWm84d3NmWG1xY2RySjBRTlZKTlZKUlVoRFY2R1BoUTBzM3BVUHJMdW5ZUHdYZTcwUTkyMEo4bjZmQmxUZ2hHQ1liWnlabDNaMmJGcUR5RmxOcnFmS1M0TWcxSUxqcldVSjV2bm5qNG5BVjdhNTNHam5HZGo4LVZMb0FneTJsamd2VVYtMlFfNnBSNm5KY1U2YTdQSzhwLXE5TjFjT3pLNUpG0gHjAUFVX3lxTE95NW41cl85RFVXczV6ZVpvanlnUHN4c241LUI0TW14d1U4LVdFaWtOUmh3eDRnMWVGczRLRGFFQURQVXFSemhMWXBFTVhmSU1JXzFDblViUjFXVGgzZHk3RmxHT2FTSC05eXJYVEhBX29ldnd5SVdRQVVqRXk5WGFpYWtsd3lWSnl0a05qem9TV2RuRVNzR1pManhrR0EyRDJaZmNQS0JXLXBBSlZzYUF2bGdrM2c2bDhYOWY1WkZ5QzNqX1RTS2Q0dGppUVE5bTRtR2llUGZRd19GQ0s0eWkyTHZn?oc=5",
+          "pubDate": "Thu, 10 Dec 2026 08:00:00 GMT",
+          "source": "The Financial Express",
+          "score": 2.5,
+          "sentiment": "Bullish",
+          "impact": "Medium",
+          "reason": "Key signal(s): +safeguard duty.",
+          "sector": "Metals"
+        },
+        {
+          "title": "India steel demand seen rising 7% in FY27, but price gains may be limited: Report",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQVG9aQzFCVU45Uk5TeUVQSWY4Y2U4ZTJLaVpHeDFFTk4yd1c3MU1mWTFNc2I5cWMtY0hxbTIwZk1LQV9NNV9xN1VSMW1kZmN6ang1dG1RdzJMWVRJcDVXWnRyQmxFbVVkTHYyMjZmajhiLWktcUdLXzl5Y3BhVHB6aW0wLS1JMDBiZVNwN0ZSMWJ1T181RlJ1RFYzM25NRHlpZnlTbUNzVVp6LTlXR1czUnRHZkdadGx4Z3RwZFRZcnpCNm1TTzVMSmln?oc=5",
+          "pubDate": "Mon, 19 Oct 2026 07:00:00 GMT",
+          "source": "ANI News",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "sector": "Metals"
+        },
+        {
+          "title": "Domestic steel prices surge 18-25% on extended safeguard duty",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOejNRVGtrd0N5VDhPdlZTZjh2RFRZZG4yeEhEdDhJRzR6TnNaY2JlbkFOUmQyUjhfMWRvS2FEVGNnVV9BY0VJWFgwWnY0WVR6UWQ0TTJjd2U5R19qeDRRa2FPenF3ZjItRHRHbmoybU5kaWlwYlNlRWNkY0lCdjlqTVJsWG9MQnlwZGdjOXk3eGJBcXVZWDlpT2pwRzJ1a2ZESGtWUU9JT0hmY000NHp4RG4ybmVtVFg1QU10WUFfSlRid280VlNSbWs4NNIB0AFBVV95cUxQRXNiM0FhelNhTXVZeDBPQjh4MWp4enk4d0p5OGV2M2RBbUtwYXVVOE02SmNlX1A0YmlvWklNb2JXa2l0Z2ZhRnhEUFB3R1lfbXVOQnVVbVJBUENwT3AzblRNMzJMMWZWdXFNNW1uUGZkczVvYnk2czBPa01tNUVKdkd2akJwNXJYUWM4dHdaU0oyLWlsbDZVNmNkZWUzbW1aZlNNUjR5RTZOM2Z0R01hd2k1Z1ZTM1VKN0lGNmxSN2I5M3NjZ2RuSVVjMWl4bWFD?oc=5",
+          "pubDate": "Fri, 20 Mar 2026 07:00:00 GMT",
+          "source": "ET Infra",
+          "score": 2.5,
+          "sentiment": "Bullish",
+          "impact": "Medium",
+          "reason": "Key signal(s): +safeguard duty.",
+          "sector": "Metals"
+        },
+        {
+          "title": "Steel prices rise as safeguard duty, rising exports push rates up",
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPQ243LURMc2hTWDZ0bjhQQ2wzWExJdDlRU3FFOFdPMUJsdC1ZTjZyZjJSd3hjVFR6bmZDTnZPRnUxbDBORXhVYmxqbWlyZzRnWFUwZFBHUmNXM04zUmdPRFhybHFrTU1Qa0NhdTZxVzYyOW9oZk1HckdMYTBMM3MzRUtaQ2dqN0NSdVVjZVJoLTFTTnVSVW1OSXBmQjhHaU1rZVZYSEg2aUZYWHhXaDBTRTNoM3M4Zi12QXFHNlpsbXdwYTJXbU1kY1hBZG9tZDlK0gHWAUFVX3lxTE9ZallJN1FzZFplT21sajZfMkt6WF85WUpfUkdXNmxUSmNWeTJTWEZOVnNITFFBYWhzNVI0U2c5aGk3UUozWEN4UDBtWkZnb0ZRdXN0WGkzbGFsZjhjNGNORkoybnpGcW16MzMwelV0Y1UwdjBNLVh0S2FJVjVTVm5NSEwtT0Z2SG5TdlBvXzVocVNmUTRzY1RlN3RHeF9VU3ZDTHJwdVhtUGwyU3htd0pkUTM2anJJcmJhak5UUmV0MFJqTWhtTWo4cDd3WW9PVDBKVmcwRXc?oc=5",
+          "pubDate": "Sun, 18 Jan 2026 08:00:00 GMT",
+          "source": "Business Standard",
+          "score": 2.5,
+          "sentiment": "Bullish",
+          "impact": "Medium",
+          "reason": "Key signal(s): +safeguard duty.",
+          "sector": "Metals"
+        },
+        {
+          "title": "Nomura stays bullish on India steel as rebar recovery continues, HRC prices remain firm",
+          "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxORG1BMUpNekE1M0V1b1FWVWY2T1NvX2QxZDRReUxZS1lva3BfdUYyWVVFN2tjcTVGQ3FQTHVIbmt0eWV6MkFWR2x3ZUYtSEp1UlVIbFhpbndPOC1kTFNBdVVfTDF5WW80SEtxd0xBbXB5emVsaVRwc2dSUzR5Y1JLUnpvU3FpcDVtanNpVTQySmhLQVc1VnpVcFA5Z0plZ0tQbWpGQjNfa1F4UzNTOF91d2cwcTlrMWhTdlB4VEF5RjhLREwtS2hQVjJ3ZUhyNlRZR1l5MXM3VXRtQUtiWDFLeHdKdEl5UlNEX2JzV1Rn0gHzAUFVX3lxTE9tc2xiMXphaXhNd2d0NWx3bXNRRldIUHlJRFJLM2xlMVRySGZGeGtHd1FMdzZBRUtzd0NUNkJHWlNIaE1HUGlEWTVXTzNyUTAxNWJCenhWMzRXYmM3M2VxSURKM3g3WW11TnFTZzB5eW9ITk9hX2Y0YU5paEtZc1dGNVNqbkx0blhreW5sTlNGS0pDNlJkZEd5R042bVRvdEduTnVwT2xZc1o0Tk1iWDdGMHNOeFAwMlV2bDRFdWdsTHNtVVlrXzdaRmpKZ2FRYWtiX1FGbi12SWd1QVF5VGVhMnZfUmdyZjZ0UUYxck9Fcmhsbw?oc=5",
+          "pubDate": "Tue, 01 Sep 2026 07:00:00 GMT",
+          "source": "Moneycontrol.com",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "sector": "Metals"
+        }
+      ]
     },
     "Power": {
       "sector": "Power",
@@ -1240,7 +1296,63 @@
       "sentiment": "Neutral",
       "bullishCount": 0,
       "bearishCount": 0,
-      "headlines": []
+      "headlines": [
+        {
+          "title": "\u20b98.81 cr average price for branded homes; Delhi-NCR leads with 47% supply",
+          "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNcGM0ZFNGT0QxU1lHVHpqUWxCek5ySEVQMk52OGdFemotdDVOTXNfOEpJRm9wUUV5bkdyMXBRYm1oSnF0UThnaFByQkU1T3B2SkZfWERTNnM2N01RWnZndWt0c0NLNFhvT1g4d21tNkV1U0MyMTRvWXluT01HWW9sS3RxRDRwckdVWGJ1QXVCNHVBYlljOV9wRDR2WFBJRUtfN3VWTmh2YXpObTNfY3VRWUxFbmJIdDNCekV2dlFqQU1CUWhjWF9fa3RxNFFHNWRCeld4MGJ3REhJdC1wMS01VlJhNNIB6AFBVV95cUxQclc1QWFlWEd3ZFhfdzJNUzVscFc3ci1DTFpNNVRSRkhBTmZmVG1hS2gyS3V5bGFLSGxMRlAzQk1rVE9VdjFaNGhjVmFaNm5lX0x1YjJrTXVDODM0LTFBMWVOVElxTmVfd1NXR2UwMkJFTGx4RnhWeTJZSktZYnJoWDJ5Wk05MEtaRnB4MXNlOWd3RGYyMFRTejl1UC1ZY01pS0Y5QjFveVlwQWl6ekRvbU5Na25ta1luTHJDZF8zMi16QTFFT2libFJVV25lSF9pbjA0RWNRc3dvNXphTFp2bzZyQ1h3aVJJ?oc=5",
+          "pubDate": "Tue, 20 Oct 2026 07:00:00 GMT",
+          "source": "Business Standard",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "sector": "Real Estate"
+        },
+        {
+          "title": "DLF to launch projects worth Rs 58,000 crore in 2-3 yrs in Delhi-NCR, Mumbai amid luxury housing demand",
+          "link": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQcl9ucGdCVFVYem9IODlTN01sVHJUbXIyVjdkMWg1N2ZRa3lsSk1MM0JiX1NBRmgybDNzWll1OVJvTzJwaTBtNkk3OFI3TVFLOG5RTWpRQzlJT3ZMSzV6bFJhTk1FYjZwZzU0XzFVaXBlV2o4MGdZNmpSdE1TcTM2aktUeEZudDROSGlvSkNIVjh5X2ZkekhUMkYxQzBXdDdCc1FpZENQSHJHdEk0ZDZPckhLY3NvTVFncm5uNXkzWHp5WlZqZGh6ZmJyNFVydU4wendDb3pHNnZNNmk4MG9Zck1xTmhycGhUMVpfaV9OVlROeUlrMjR4QUJuWk5mMjRmeXp4bmw3c2lnblNiS2xyamZOek5rVGlYc0NmNWh2TFfSAaYCQVVfeXFMTWpMQl9jX082d1VaWVlrQjBHZkFUMTFqRzh3LWVNbmVuN0piaGpCVVVRY1dWc293eVBrNU9KZmdDTk9paHlaM2xjdThkSTRlaFlBdG5mY1dSelVyQU16T1NFdHRpVmxnUlVYV2dRVmpuWkhDM3lCNmFhdEV5MkhJaWRIY2IyZWo2YzI4c0lqSC1WMkgxc0hqemtMMWJlU3RINVZWVnBZT1B2akZoc1RNTXFaQXNRNFV1dFM4TXdYeDBGZHNHck5KYkVMTGFJZ1RNdUhjWmRGUlZFaE9SRzJvREwwS3d3RjVGbld5YzV0YUdPZHphUW1RWUtVY2thV1JZbHZqeHBNX1JnczBON2hZSXA1cHRid2xmckFwaE41bG93Wkc1WHRB?oc=5",
+          "pubDate": "Sun, 18 Oct 2026 07:00:00 GMT",
+          "source": "The Economic Times",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "sector": "Real Estate"
+        },
+        {
+          "title": "DLF Ltd Plans \u20b958,000 Crore Luxury Launches in Delhi-NCR, Mumbai",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQX1E1WjFQUUlIUDcxVkljeUhGS3NWOVRqWC05RmUwWlZHYXNfM016c0VmRlBrd0FqSE5SdDh1WGNoeVB6c010WUg4b3YxNDBBdk92NWNocWQ0NmxValRYQkdNakRuUEVreERtR0xJaHRaaGxkT3ZkbDJWZXFJRTh0eU9ieFVQaUNwRXhyY2VqWkVPeXc2VjdySjJERnVON3RJUmZtR054cHQ?oc=5",
+          "pubDate": "Fri, 06 Nov 2026 08:00:00 GMT",
+          "source": "Multibagg AI",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "sector": "Real Estate"
+        },
+        {
+          "title": "DLF Plans Rs. 58,000 Crore in Luxury Housing Launches Over Next 2\u20133 Years",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdlJVTlJHR3F2TU8wM1kxTTktMkdJbXJ4MVN5dFNrRDVIbk9sMXNfcHQyb0lpaVc0clR0MGxxNXN3ejNjMjVILTZrczk1eHdpV0NHMld3M0VwRjhFdWhFZ1pfRVI5c3dCMUlwVTQtQVVlTFNrZjBvR01RVVNBRi1QVlFPX2FadnZ4Xy1YbFpmUDRoX3p0STVlZmlCLU53RmJmRF92SVJ5d0Q2RG9LaWdVYWJsMlY?oc=5",
+          "pubDate": "Mon, 19 Oct 2026 07:00:00 GMT",
+          "source": "The Realty Today",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "sector": "Real Estate"
+        },
+        {
+          "title": "DLF vs Lodha: Two realty giants, two opposite bets. Which one wins?",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNYS0yUktVWS1xdnZ4S0dLYTZMTFhXSXVxVGlYa29nTGlzXzlFLVZDeEtVXzRqbjhwZVhfVkM2S1ctdU54RW5fODFyeThrS1VlSUZmWjVVMTktMmJvZ2RmUDNsOXpjbDljWloxSU5RN0NfcGw4aDh0T2ZzY2JKVnEwUnBuSlhiN09pWFV0bTBpSlNOZ0MxTHdZZHA4OFFnVnZObTR5OWJPVTE0aXZjbUdWckNoampHdkZ2NE5LUThfaHNhcVoyeWfSAcwBQVVfeXFMTXE4aDA3RU04R245ZFpJOHN4R3c5MncxNDVlNzV2Nk1LYlA5QUtxb2VldHFzZlhZMFdBX295SmRDYVVLMnh3RnJ2ZlFoVnFwOHRfRWF1ZDdodmFoTXB5cFB2QVZ4MUIwY1NVSk1Md0FBUWI4ZUlmTVRaN0NjRDRTQnFmYUQ0SUxQM3VITURLNDFybmZwR2dzU2RvbGdlVG9jd2ZNdkFMc2s4Y0VQTU5kaVNzTzdaSkVWOGpfRkR3YWg0Qks2dDZRVUo4Ri1G?oc=5",
+          "pubDate": "Sat, 01 Aug 2026 07:00:00 GMT",
+          "source": "The Financial Express",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "sector": "Real Estate"
+        }
+      ]
     },
     "Aviation": {
       "sector": "Aviation",
@@ -1249,6 +1361,17 @@
       "bullishCount": 0,
       "bearishCount": 0,
       "headlines": [
+        {
+          "title": "India aviation traffic growth likely to turn positive in December as fuel costs ease: Jefferies",
+          "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQcjBYaGxnWjF6bGR0cEYyM1QtcWhGZnowTmVwT2JCU2dxYWlTZG9Wa1NEeWxSSmdIamowOTVkbFNkcktfSnpyeHNNYWc0VER5dnJjYUlJS0FGc3FPNkgwVXUwaUs2dC1sbmZLSTc4RUJmb0c5N1FwWXFEQkxucEV2ZHZYTGFXQVJmODdxcXR2emdXbEtoTkt5VlBVT3Q0dWFXc0o0bHc0aG1HQWdRcnFIY0x6N2dxU1FGZC14NEdOUUNEaE9CXzc0cnh1cW51VmdOZGE0VmZWOGgyOWszaThsMTZoT0VKdXA2MXhXdkJEcjdfYWFWQnRES0EwTnZUN2tV0gGGAkFVX3lxTE9TTlhwaEE4TGkxMUQyUGYzZ1lzX2FqLTZ2M1IydzJybHVsVHc4cmlJTXNhZU0zM3FPTk1Id2E4bmFpby1zb3VfZ25hbXpKaTZqeXV1OFZiQkg5MW4xamZvQWZHU2ZpZlZVVjctNTFLWHBwUjdWSzNDT1VtY1dOcE41bFI0YXMwQlB0clJoYVpZcE9pS05kbnNVd21RNmRrZGVKTFNpQXVNTjMza2xDTmhrSnNIOWlGcFJ1X1lWa21PMWhrNi1va3g0REluMlhFU21yQnRTM0M1UmQ5LTVqR1ZkeHhTZ2lRQ0p5NE8xU2JhajdUVFlwRm5EeEV4SWJLYjNfVG9GM0E?oc=5",
+          "pubDate": "Tue, 22 Dec 2026 08:31:28 GMT",
+          "source": "ET TravelWorld",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "sector": "Aviation"
+        },
         {
           "title": "IndiGo, Air India, SpiceJet: Falling ATF Costs Offer Relief, But Where Is The Passenger Growth?",
           "link": "https://news.google.com/rss/articles/CBMilAJBVV95cUxNYmJtcmtGaUJDMTN5U1M1WTZwb3ZtekkwUXhSbkxJbnZFX2NoSkEya2l5NTdnX09fZU9LSzY4cjctZDFPaHZpeFJqMDBzZHFQeUp6N042QVRadVhBeWNpbnQtTkZINUVjNWRrNENnVDZIMzdJMkpYb0RpT2hXTS12VFAzTjJENTcyU3YxSHRSRy1kYTRGWlBrZnFlNF9tRWdaRENQRDN3RnFMenpETDBXaVh0dVFvSU1PRDlIVmc5elpjeWpveVdaVktUVGctMzdjRThGZzBFMUhyeDh2dVVwWXFfNmlRTUwxb25ySjhfTGR3TmFHR0tDc21rNnV3MGRROFlhOHNUZXFzbjFURU8zMVliOVXSAZwCQVVfeXFMTU9Pb29VWEVRTXg0Y0oxQ2gzTGxtTVdsM054ZUxCQ2tHYU1paWZiTWI2S1ZBYWpYVHQ5X0poQ2pvRjVDWE1KUEpJdm03ZFR5Slp2QXRyUFZnODZmYk5EbE9yOHpRNXFkcWJVX3o2QXd5Nk0tUmRQY016cWMwUUxOWFlaZWJheEZoVTZBTEJ1U2FfZlBGLVFjN0VuSHlGRk5HdGN6aHJtVWlqdnh5QmdBR1J1bWRlcV9nRlFaeE13LVM1cm9wX1YyY29wVl9KREYtRUFQR0w0dEJKRFlEWk5rRWQ2UmQ4N25ROTlCS3E5cTJvY3QyaGwtYmZDWXNiLVJuWDVLb1F2RGxHWnhJRUpvRXBDWHMyVm1RTElOOHI?oc=5",
@@ -1283,21 +1406,10 @@
           "sector": "Aviation"
         },
         {
-          "title": "IndiGo, Akasa Air in focus: 5 reasons Indian airlines face Rs 42,000 crore FY27 losses",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNNzNaVy1CdlA2cklsTGRBOEwyY3liaUVFZ05ya01LODJWSUp5Mm1MRHZhWjlRX3AyTmFhc3hPSktYZGFtUHFIRzBRMkJST1RldnNxb0NQekhzSXRUV25EMC1Jdi1ueHJGTG5DeWFqZW5iZkhhVUlubFF6bFhZZUpWV04yaEU2dS1TLUlTM2hRMF9QWVlzLU9fSXl0eFoxc1NldG9wREROcmtmV3ZTMjBYb2FtMGlybDBLOXB2Zjl6X3BwQdIByAFBVV95cUxQSjVKcUhLeERKSHNxTUZRMlRZVlNfaXc4Mzl2VXpfbVIydHlKQXJzU3hwaVhHQUVJUXVOWjR1X1hqblBlUWpCSUZ6emwyYm9EU05zQ3YxUUZHZmxocWw5UUdZMVFFZ2pQUEp6OTdCNWRJdWR5VHNCcHB4VzRnOTNrbS1faUZlSXAyU3JXRGV5LU80OUJ2eFpfaHQyNi1IOGpUQTBMYURCUEJpNlNpbFY5bm8tU0JDSFhVMXNQRWVfellGa3RHZGNCNQ?oc=5",
+          "title": "InterGlobe Aviation Faces Passenger Volume Pressure Amid Weak Domestic Air Traffic Trends",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWWg5dXQ5MFBkMHhjWHdqamo5SjVodDY2N1E4dFlJV3lCdkRrMzQ5NXdSdXRQT0JuMFNmYTd6RWQ4S1ZoV0VSeHlqYmI4WERfTGhwYmNFSV9UTEFkTXdfSGdLX3laM1dyLVF2dlprWHRYQ29LSzlRb1Y3SmhjbkpaaXRRYmdiYVBRTEl1OEdZRE1mQV8tR1lmUDF6RFpydG5URXI1bXUtZkJfZFdHQk56cnJJSF9NUQ?oc=5",
           "pubDate": "Tue, 01 Dec 2026 08:00:00 GMT",
-          "source": "The Financial Express",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
-          "sector": "Aviation"
-        },
-        {
-          "title": "How Air India and IndiGo are tiding over the fuel hike crisis",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQdG9nRnpSVXdsTXVXTzdueXoxczBIN3BrdHd0b3QteEdyam1iVUNiNks3eEVGcDk1ODJ2YXhnX1dUOVFla2pCOExKbXVRV0JxVGd6SFp6a3dMdFRhbl96N2Znd2xUSFFDNkttNjdFVFV1MTM3a3FQRklFNTNlNTh2LVhmaEV1MllXbFpHV2FpYzhpcFpDRHcwdkxvQV9rOWVzSXlMdzBvamnSAbYBQVVfeXFMUDdGN2laX2h6SUQ0QmNQV3BVaC1XeVA4Q2wyc3NqS1dtSUY2cVU2TGZ0MVB4VEZNd05qdG45RFJYc1NpeFJEY19wYkhUT0g1WUUyMldTWG1mcGx0NHpJVUs5LVBBeXdnanB5OHM2cFZvczlOZWtJRC1fTngxYXFEdERIRW9qVEJ3aFRwUXZOUk16eVdSTURpamNwS0VadE9yc0w1NHFpTm9RblFpT2lhU0lvUnVYdEE?oc=5",
-          "pubDate": "Sun, 31 May 2026 07:00:00 GMT",
-          "source": "Fortune India",
+          "source": "Sahi",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -1439,10 +1551,10 @@
           "symbol": "LT"
         },
         {
-          "title": "Larsen & Toubro to Acquire 100% Ownership of Two Power Equipment JVs for \u20b9661.50 Crore by March 2027",
-          "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNRE1rXzZtWTByNXM2dS02UHFHazFTZWdBZXVWR0pObXpnRjh5a2xoZ3F4eTdJRldMbWkyX3oxeXF0b0hMdkY4QzJibTM1U21iNERMV3ZPeDh6NzdhemhYVmo2TTBWX3BwYW9GM0o4S2RQUkZPNU1KV0FYeGp1U2JXZnh3UlNuc0JFODZnSmR3dGpFY2Y0VVJOb1R3Y2pmRjA5Y09wSmdmVlc5SldkWVp2bUpNOXV1YTM0RzhfcVg5TDh6bzdMa3UweDQyYXJjWW5CQUVrSFVRTmVLWEFI?oc=5",
-          "pubDate": "Tue, 22 Dec 2026 13:47:49 GMT",
-          "source": "Kotak Neo",
+          "title": "Stocks in news: NSE, BSE, L&T, Vedanta Aluminium, Jio Financial, Maruti Suzuki, Can Fin Homes and BLS Inte",
+          "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOcElGMld5dUxxeUxPbThIdk01ZDVNOVNHdjJLclVtQ2pLZHdVTl9sMUU2LWNjUnpIWGE4QzNyR29ucjJUdXduV1dJTU5IODUtSEJuS2xzWXlxak1PUHBMUTFYR3Y5aVpHLTJuV2RTM3NMYmRLVHFsZ2hINWxqbF95a0ZhZk1ZTEZWZzh5cmNObjlWamdjcUFRd1lLSldlZ2tZUk5Kb3BaQ0Mxb1NPMkJlamlnYWJrSGRLRlM4RGVGcmo0eF95b3pqTzZBR3g2SHI3Y2pNdDBYWVE0azVHMXFSYmI4RXhhM0Ytc0M0Q18tSzVTWklmbW1kT3pWWEtzckltemdRWnRqTUdycHpXREHSAZMCQVVfeXFMUDFna3RYZV8yT1ZaZVMycEM2cS1IZkIwZ01tbUhmM1JtaHJWZThtRHpIakVqVFRjWWYzMFFUeTAwbzlZS21KR21oUldpaFpCeEJXZHFnazBlbmFmZ1dldGpqQzRvWEx5YnQtUUNETmpSMlpYWFIxLTFGblpsZmRiXzRGd1MxVTR0ZjhjQ0QtM0h6NGFrVk1zNHJlR1VDeDd0Y1pQY0V4YWV4Y2Y2Tnd2QXc3dFA0Z3c0N3hmbUVyUUtWVV9Cbm5NZGtJMkQxYzBxSlcwNXRtak9ROEVTQjhxWDdyWXdONTR5NHpkdm9hc2xiMHlFY0NFWHdaaWFNRTcyRzdwQ0x3aWFjOENYOUd3d09jMjQ?oc=5",
+          "pubDate": "Wed, 23 Dec 2026 00:30:00 GMT",
+          "source": "The Economic Times",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -1450,10 +1562,10 @@
           "symbol": "LT"
         },
         {
-          "title": "Stocks in news: NSE, BSE, L&T, Vedanta Aluminium, Jio Financial, Maruti Suzuki, Can Fin Homes and BLS Inte",
-          "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOcElGMld5dUxxeUxPbThIdk01ZDVNOVNHdjJLclVtQ2pLZHdVTl9sMUU2LWNjUnpIWGE4QzNyR29ucjJUdXduV1dJTU5IODUtSEJuS2xzWXlxak1PUHBMUTFYR3Y5aVpHLTJuV2RTM3NMYmRLVHFsZ2hINWxqbF95a0ZhZk1ZTEZWZzh5cmNObjlWamdjcUFRd1lLSldlZ2tZUk5Kb3BaQ0Mxb1NPMkJlamlnYWJrSGRLRlM4RGVGcmo0eF95b3pqTzZBR3g2SHI3Y2pNdDBYWVE0azVHMXFSYmI4RXhhM0Ytc0M0Q18tSzVTWklmbW1kT3pWWEtzckltemdRWnRqTUdycHpXREHSAZMCQVVfeXFMUDFna3RYZV8yT1ZaZVMycEM2cS1IZkIwZ01tbUhmM1JtaHJWZThtRHpIakVqVFRjWWYzMFFUeTAwbzlZS21KR21oUldpaFpCeEJXZHFnazBlbmFmZ1dldGpqQzRvWEx5YnQtUUNETmpSMlpYWFIxLTFGblpsZmRiXzRGd1MxVTR0ZjhjQ0QtM0h6NGFrVk1zNHJlR1VDeDd0Y1pQY0V4YWV4Y2Y2Tnd2QXc3dFA0Z3c0N3hmbUVyUUtWVV9Cbm5NZGtJMkQxYzBxSlcwNXRtak9ROEVTQjhxWDdyWXdONTR5NHpkdm9hc2xiMHlFY0NFWHdaaWFNRTcyRzdwQ0x3aWFjOENYOUd3d09jMjQ?oc=5",
-          "pubDate": "Wed, 23 Dec 2026 00:30:00 GMT",
-          "source": "The Economic Times",
+          "title": "Larsen & Toubro to Acquire 100% Ownership of Two Power Equipment JVs for \u20b9661.50 Crore by March 2027",
+          "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNRE1rXzZtWTByNXM2dS02UHFHazFTZWdBZXVWR0pObXpnRjh5a2xoZ3F4eTdJRldMbWkyX3oxeXF0b0hMdkY4QzJibTM1U21iNERMV3ZPeDh6NzdhemhYVmo2TTBWX3BwYW9GM0o4S2RQUkZPNU1KV0FYeGp1U2JXZnh3UlNuc0JFODZnSmR3dGpFY2Y0VVJOb1R3Y2pmRjA5Y09wSmdmVlc5SldkWVp2bUpNOXV1YTM0RzhfcVg5TDh6bzdMa3UweDQyYXJjWW5CQUVrSFVRTmVLWEFI?oc=5",
+          "pubDate": "Tue, 22 Dec 2026 13:47:49 GMT",
+          "source": "Kotak Neo",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -1478,14 +1590,14 @@
       "company": "HDFC Bank",
       "sector": "Banking",
       "sentiment": "Bearish",
-      "netDelta": -5.83,
+      "netDelta": -6.0,
       "highImpactBearish": true,
       "highImpactBullish": false,
       "headlines": [
         {
           "title": "HDFC Bank Share Price - Live NSE: HDFCBANK Stock Price & Chart",
           "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1haXVDV2V3Wm5yQXBKZFJjZjkyQ0syd3BZWnRJZmo5UEdhckVTeTViZWtfVnkyRF9LVGRwSXZwMEo4Q1lUSDZfUzFlQmM1bEJhaFZEMXhSRHQ3S0h0THNBdXBB?oc=5",
-          "pubDate": "Tue, 22 Dec 2026 10:44:42 GMT",
+          "pubDate": "Thu, 01 Jan 1970 00:00:00 GMT",
           "source": "Upstox",
           "score": -2.8,
           "sentiment": "Bearish",
@@ -1496,7 +1608,7 @@
         {
           "title": "HDFC Bank Limited (HDFCBANK.NS) stock price, news, quote and history",
           "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1WdkJlRjNJZE9HNjlMcXd2U25qbnUtMFhSRXRscVA3UW9nRElrZ0oxTWdEaENMS1J1YWNsU2xUTG9uMV9GZkhaeU0zcmtoV1B1RjA1bExTNE1sNDA?oc=5",
-          "pubDate": "Mon, 21 Dec 2026 18:28:46 GMT",
+          "pubDate": "Thu, 01 Jan 1970 00:00:00 GMT",
           "source": "Yahoo Finance Singapore",
           "score": -2.8,
           "sentiment": "Bearish",
@@ -1516,14 +1628,14 @@
           "symbol": "HDFCBANK"
         },
         {
-          "title": "HDFC Bank, SBI, Eicher Motors, Eternal, Paytm: Emkay's Top Stock Picks For 2027 As It Sees 15% Nifty Upside | Check Full List",
-          "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNMnY1T204bTNXRkZwRUdPcGZZR19iZ21uM293dmVKVmZLRkxoYjFBem9ySW5YQzFFMmxydFAxUGp4T2RkamFDYmtEYVhGN1VXMks5VUxaQWVjYVR6RlJBc01tc2twZEk1Z3hGazRXZ1hsZDlBN2RCcE5GNGJIN3BsazdCbEVfanFEdzFhYlNUbFpIMVYyZlZ2RElqQWY1V2pPaXJfYmliT1NaSkxKbU5lWWQ2c1JqWHd4MDRfa01CSHpNUzllVktlSE1fWGgteUNYT2pZZjBkdnctbUpqUGtJZkFmRUF4aHY3X2tzZFBiczVzUERNd01JWlZMRklRUDdDRTNFN0JlckJWdnZOSkRvUWd0aWJmVDRiNXhTX1Q1NNIBpwJBVV95cUxONVgwT09MREY5UXIzSlFuY2wwZ2l1am1XM3Z3WUVUaG5vTzZFVDh5RUlMbVJBajV4QmwwVS1GREE2N1liUTZwb1ZLN3N1Zl81SlN5clFfRFluSllHRXVwRHQyRld6ZW1sVHQ1eU43VDVhSzJCWlcwMmVUSnF0R0ZNazhuZ01LR1hvYndmY2ZtdllZdkVMSjROU1dyeWdjaUNGOHozUGVwSEJKUVhFTTJ0TmtPNDFvVjRjN3JsWVYzWmhDbTdXQWE0UmdRM2ZKTHBxVXZ6U3pWdGNraXBlN0RudzkwbWdfVHJZNUpPT2Jtc1VMUVBZZDZMeUM4STlkdjFpRWxlLVdnQU0wLXBfRmw2R2tKMUJtWjlkOE93eWVqVGRYM2JlWVJV?oc=5",
-          "pubDate": "Wed, 23 Dec 2026 01:40:07 GMT",
-          "source": "NDTV Profit",
-          "score": -2.8,
+          "title": "HDFC Bank Stock Price Slips as Senior Executive Rakesh Singh Resigns After 15 Years Amid Leadership Changes",
+          "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOemZocGxCUkJLNFNJWlNlejNNQTViOTNtSkkxMU9zXzFFaW1zOUZSWG5zRl9sQUFReC1KR2w2d01iTG0zTmVyUmZGaDR1VmxnWEZKRndhS3YxN0NxT3hESWo2Y05wVlhlbG1CTGktb3Fob1F2TmRGTGxVWVI0SktrNXRvaTZPUzEzUlN4c3IzWWxrN1dYbVl2LUdhRkk4X2Q2T1pjUlhtdW02aDNVdGJ6VE9vNDFaUGpqVldkTGptV3JhQXJqRV9QaDBUWFNBVDZzcnY3R0p0WHdMaFhmcVE?oc=5",
+          "pubDate": "Wed, 09 Dec 2026 08:00:00 GMT",
+          "source": "Kotak Neo",
+          "score": -4.8,
           "sentiment": "Bearish",
           "impact": "High",
-          "reason": "Key signal(s): ban.",
+          "reason": "Key signal(s): ban, resigns.",
           "symbol": "HDFCBANK"
         }
       ]
@@ -1591,7 +1703,52 @@
       "netDelta": 0.22,
       "highImpactBearish": false,
       "highImpactBullish": false,
-      "headlines": []
+      "headlines": [
+        {
+          "title": "Mahindra & Mahindra Ltd. Share Price Today - Mahindra & Mahindra Ltd. Stock Price Live NSE/BSE",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMWUyUjFfbVU4NUo5dEVWZ2EzNF9oRFNuM1hPUi1uMWpmOV8xYUJadDRlUkN3YzVHNkJfeWtCVG5SWVpjZlhCRWh3NGx4Q2x3d25xTmgzZkFPVUlMcmhLbXFqeUNCNjB4WFowdGJ4S0F1RTY4ai1KeWN4U1lBTFNZclRR?oc=5",
+          "pubDate": "Fri, 18 Dec 2026 10:28:00 GMT",
+          "source": "CNBC TV18",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "M&M"
+        },
+        {
+          "title": "Mahindra & Mahindra Limited (M&M.NS) stock price, news, quote and history",
+          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5aSlRBY2xOY3VGa0h5VkR2YmxIaVd5R1haX0tNRVQzYTVvckJpZXhXZk9nbmxfVl9aMjBlRUZwLXQyYmdaQ0ZYd0YydkpzNU1WSEh2ZnprYw?oc=5",
+          "pubDate": "Fri, 18 Dec 2026 10:09:20 GMT",
+          "source": "Yahoo Finance UK",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "M&M"
+        },
+        {
+          "title": "Sensex, Nifty Close At Lowest Levels In Nearly 3 Months: 10 Things To Know",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPYWl4REIxM1RmczByU09TMy11aUhaczFFUnd6SW53MUN1WWZfRkdpMmp3VXhhMUxUVnlrSEhra3NMSUJaTW1EUGF4MUs5empKU0ZITmU3Y2k4NzU5UHhtc3dqa2k1UU9NNFBRSzAyVElsS2s5UzZvS3FUQ0daaUNjdFhsMWlfd0hqdTN6d25nSFhlNS1hanBpMk91My1mSXJtS0I2bGZLak1qM3JocTNCaWlJeWhscnpXX0hua1pVYm5hUldJckxBY2F3?oc=5",
+          "pubDate": "Sat, 19 Dec 2026 17:06:39 GMT",
+          "source": "NDTV Profit",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "M&M"
+        },
+        {
+          "title": "M&M shares tank 4%, turn top Sensex loser after Nov auto sales disappoint",
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVG9YOW9EQ1FiamJ0Ry1zRm9xT2lRZFUybkRLN2Y3SFZjcFdhUVNERUI4MzY0aE1mY2x1LUNyeVVfS1I0T0t5ek1Pb2tOT2NFS1ZDQVpwU092ZDNVQmFUczl3Y251cVd6XzJUWjdESDliNlB6ZFBiZTFNOGpRQm9oVGo3aG42ckFoazNNNE5OM2Zkc0Y5ZjhDVnFYNzB6b1BUZWVzakx1Smw1TEpmdmlaNzNrUHNTd29YZUlVSXQzY2h5bEhIZ0l4Qzd0WDNfTXppWG9FOdIB2gFBVV95cUxNazYyVWlFSTRybzNzVWtuMmFkQWFHOF9vbkRoc1lHVWVxYkljNy1SQjdsQ3dMc2o1ZERVU3pIVzFtcW1vREQ5bHJ5blZkekVHWGpyMXI1bkFDQjhRV25nelhsUTY5U3VQdXNhMGp6UWVtYkFnZTRSTlNvN29GaGFleUNyQ0RsaXVrUVdwRDU2WndjR1ZOOTMtT0N1Z2prTWJVVElhbXZLaHo5R1E1TmdEZkg4b0NJemZyQ3ZsUVBkYkRvdm56Ml92WmVRZ3J6VGpFV0J5MkdwbW90UQ?oc=5",
+          "pubDate": "Tue, 01 Dec 2026 08:00:00 GMT",
+          "source": "Business Standard",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "M&M"
+        }
+      ]
     },
     "EICHERMOT": {
       "symbol": "EICHERMOT",
@@ -1660,7 +1817,7 @@
         {
           "title": "Sun Pharmaceutical Industries Limited (SUNPHARMA.NS) Stock Price, News, Quote & History",
           "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA0SFg1cUYzVVBWT19FYVBESDBQTkc1UmdzZkhjeDlFUkRZV0ZRYWpHc2hsQ20xdzhyZjBFY0pxRHZJckN2ckxJMUxfZ1JPdHR4R1l0TFJ6N1I3SHhm?oc=5",
-          "pubDate": "Tue, 22 Dec 2026 04:39:41 GMT",
+          "pubDate": "Wed, 23 Dec 2026 10:41:37 GMT",
           "source": "Yahoo! Finance Canada",
           "score": 0.0,
           "sentiment": "Neutral",
@@ -1713,6 +1870,17 @@
       "highImpactBullish": false,
       "headlines": [
         {
+          "title": "Hindustan Unilever Limited Market Cap \u2013 NSE:HINDUNILVR",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1hdWJRZGJ3aDVzNEM5aHV0eDZhMzA5MzZzdnlVY2s4VER6WDhtdUxSQkZ5Wmc4WmYtLXkzdEZnWlNiRFB1MFpObmw5NHdFTjBhc3lpckJJdkJHM1Z1Z1JaSDhiUzV1UlMtWFJ4X1FIMUdiT2RHcHkxTlRueHZadw?oc=5",
+          "pubDate": "Tue, 22 Dec 2026 20:36:27 GMT",
+          "source": "TradingView",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "HINDUNILVR"
+        },
+        {
           "title": "Hindustan Unilever slips 3%, hits over 6-year low ahead of Q2 results",
           "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQaFVidWxrb2Y0VWNJNnhXUHBjbUZ2Q2hGbFRjeXZta3d1cThkdEdvMkFGTjh5SjB2d1JBLURhbU5LcHF3SFlIVXZ5Qk5fVDVGWV9TTC1rNGxxUHdvVm1rclNjUDZyaktkN1ZCUjNBRV9TVWRWeU9seFE1U2VZNGt6TTM4S241NnVoVmZfdGlBNUtkZXVKYnJzVmZteHI5bHBNTkJnUFZfbEw5Ql9Rb0JxdG14cE44ZUk0dTVWazFPTUxzN1NiYXVFV0tScTB6OXfSAdQBQVVfeXFMTkdYeWs2SGhVcHlHclZoZVM5ZW1TdVJjbFJGUEJ0V19tZE5VSVpqTUFqTjFReVVObkY1UTNlUXNYTGwtczMzLUl5UkNfbHl5WmNFQmFQQWVQNHhDS1U4OTBEdDVWenpwWE5ZNzZRTkt6Z2Zjb1RCSUFVTUVkZDhiVndPdW0zbmgxODItOUt0ZDRsaXJnTGx2LW5DLXo2eW9GbGFhX1BVVVVrRVFWR21ocHFWVG9YOGxuQ3oyVE1mNXBQRlJKM2ktZE93bjF5ZGZIUkZadlE?oc=5",
           "pubDate": "Tue, 27 Oct 2026 07:00:00 GMT",
@@ -1743,17 +1911,6 @@
           "sentiment": "Bullish",
           "impact": "Medium",
           "reason": "Key signal(s): +dividend.",
-          "symbol": "HINDUNILVR"
-        },
-        {
-          "title": "Hindustan Unilever shares drop 7% after Q1 results; should you buy, sell or hold?",
-          "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQenZhSDViWnNteE9SUG1TeXFtX0JLTEVxZnktY1FndjdkZEhDQm0yMU5BV3VUcUF4bEphU3p1d3pGX2hINnhmYk84Y1NYMjNHZlRsOE1VanAzdGJKRWhTNVZiSkFLN2FEMHZLTlpMUDRobmdNdC1NcVJWblJoYjNtOGtyTUVBaE9XSDVDSUdlU3pJZDVHOTNnNHcxUjlJUWJUdEtSWkRVTFc3SWpMcUV2MVYzTTRPcVQ4SUNONVBWU0d1N3c3Y200SXYybk5MdkdkOHdSdFRkM2ZCYlZl0gHiAUFVX3lxTFBpc0VCQzhWMWh6SlliSC1mUHlyUFNqLVpNSE5LS1ZsX3EzSlFXWU5TSlExMFVBeGRPUk02X1FyMkIwaTVfdHNXS0QtWlBnampaQW1wS2hNN1hmY0tBbFlPWE1ZbEFQSjFEQkVWSDAxaDZNd3YxNDh1SV80b2V3aUN0bERxaHpJNmFtX19FVnppZFlXN2VRaU9XOXJNQVJjVi1VQlRYbFdBd1lRYXo3NlFVOFZEWDRTQjBDTEtXcF9ESkNvZnNzS3FZMk5feUVmc1RtR3EwbGZLY3hfa0t4UnhOUEE?oc=5",
-          "pubDate": "Tue, 28 Jul 2026 07:00:00 GMT",
-          "source": "Moneycontrol.com",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
           "symbol": "HINDUNILVR"
         }
       ]
@@ -2098,10 +2255,10 @@
       "highImpactBullish": false,
       "headlines": [
         {
-          "title": "Bajaj Finance Share Price - Live NSE: BAJFINANCE Stock Price & Chart",
-          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9uWDYwYU9rV1lTNktHU2ZCaFBmU3p2OWIxTjZJNWZ3dVpZU0F3bG1wTVQ1QzFta3RNbGlKam1rV3NPd0ZsUDVGMm9mX2JVZkUyZWRwckVSRWxTNmFzbzFJak5BRDY1VU1qblFtSQ?oc=5",
-          "pubDate": "Tue, 22 Dec 2026 13:46:35 GMT",
-          "source": "Upstox",
+          "title": "Bajaj Finance Ltd. Share Price Today - Bajaj Finance Ltd. Stock Price Live NSE/BSE",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNODU5Y2xkN1gxcTZKUkw3RUVvVzFwQlFXcHBKZmlUa2lSbmpfVnlkc0JEWHZGdWZJX3hYdy1TRllhQXRCdVJBTTctUmYzV1lQRm4wSnEzdUhjbkl5dzRyRGVpRmt5ZlljY05DenZzdnJ3X2d1M2Z6MXZsOTJzVU83cnNn?oc=5",
+          "pubDate": "Mon, 21 Dec 2026 10:28:00 GMT",
+          "source": "CNBC TV18",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -2109,10 +2266,10 @@
           "symbol": "BAJFINANCE"
         },
         {
-          "title": "Bajaj Finance Ltd. Share Price Today - Bajaj Finance Ltd. Stock Price Live NSE/BSE",
-          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNODU5Y2xkN1gxcTZKUkw3RUVvVzFwQlFXcHBKZmlUa2lSbmpfVnlkc0JEWHZGdWZJX3hYdy1TRllhQXRCdVJBTTctUmYzV1lQRm4wSnEzdUhjbkl5dzRyRGVpRmt5ZlljY05DenZzdnJ3X2d1M2Z6MXZsOTJzVU83cnNn?oc=5",
-          "pubDate": "Mon, 21 Dec 2026 10:28:00 GMT",
-          "source": "CNBC TV18",
+          "title": "Bajaj Finance Share Price - Live NSE: BAJFINANCE Stock Price & Chart",
+          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9uWDYwYU9rV1lTNktHU2ZCaFBmU3p2OWIxTjZJNWZ3dVpZU0F3bG1wTVQ1QzFta3RNbGlKam1rV3NPd0ZsUDVGMm9mX2JVZkUyZWRwckVSRWxTNmFzbzFJak5BRDY1VU1qblFtSQ?oc=5",
+          "pubDate": "Tue, 22 Dec 2026 13:46:35 GMT",
+          "source": "Upstox",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -2313,7 +2470,7 @@
       "company": "Axis Bank",
       "sector": "Banking",
       "sentiment": "Bearish",
-      "netDelta": -5.83,
+      "netDelta": -4.85,
       "highImpactBearish": true,
       "highImpactBullish": false,
       "headlines": [
@@ -2351,14 +2508,14 @@
           "symbol": "AXISBANK"
         },
         {
-          "title": "Canara Bank Share Price - Live NSE: CANBK Stock Price & Chart",
-          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5WRFh4d2VXcmV1N083elQyNWo0Zllrd1FYZFZ5M0R5bVJXc2dscTJ1MUxZLWJxXzBnUmRaZEc2TTV2YS1HME9Sby02cXBKcHFURWNkV1BiQjFNWE56TTZN?oc=5",
-          "pubDate": "Tue, 22 Dec 2026 17:53:43 GMT",
-          "source": "Upstox",
-          "score": -2.8,
-          "sentiment": "Bearish",
-          "impact": "High",
-          "reason": "Key signal(s): ban.",
+          "title": "Top Losers Today - NSE Top Losers Stocks Live, BSE Top Losers Shares Today",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1pdllieG9walJtZS01eEV5TXozT2d4aHZtby1TSEJ2WHM2ZDVCVG5kOEk2V3VDemRWd0tqajBYOGlILTJncTV4eU1XSUVUU3ljOXNzOFBXUkx6TTN3cTRrTHh3aS1BRE5SUWM5RGxqZTBQQlk0?oc=5",
+          "pubDate": "Mon, 21 Dec 2026 16:19:00 GMT",
+          "source": "The Economic Times",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
           "symbol": "AXISBANK"
         }
       ]
@@ -2395,10 +2552,10 @@
           "symbol": "MARUTI"
         },
         {
-          "title": "Top stocks to watch today: Jio Financial, Vedanta Aluminium, BSE shares in focus on Wednesday, Dec 23 | Full list here",
-          "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQU1FCdzNubU96Sm01RTQ2aFVCTVdYZVIwd3RoZ2tQQ0Rpc0JsR3BzQmRoZzF2U2dtUU1KcXJUNG9ObUJqd2lYSjFGeTlJU2UxY2hfRi1rTjgxcXczdVduV29JaTZaSmU0Tm1oVEpZaHJfYThOUGNIQmg1UVlObUk3bnhrVS1GMk5XYTlMeEZxeEdfWWRZSzRkNTgzcHc3a3dKbEpWYjBzamZkaG5wWmVKTk0yb1FaYjlMQnAya0lZZmhhZWFRSkVkZ2ZZMEdjRnRIYmpvS04yVHBwVFRDMk5GeTRZUXo2elV4ZUE2N1B2c3RjNG9qNEF2MEJYZ2dta1ZhUk5YZUpuRWcxeDR1c2Jz0gGUAkFVX3lxTFBvUF8zdzh3dVQ2aUtMRF9NN0c4QUdyYVZERnRvQ2Q1RHk4bExrb0RvNFVMdU42VWUtU2QwakdIcHJDX2hWdy1rQXpuUkhQVERpRGVhSHdrSEFkeWhlVVAxRjJzNW1IU1diQl90SzdOa0haMWlpbURJUkN2OXJBZjdtWVkweS1MODc2c3gza3drbkRzUDc2SnpoUDNpX05hb2ZOS2t5RmRGREpBbjY0N04tZVBWUXF0czhzcmJyRHc2dEFnQUdTdTRzNlo4NnV4SElIS3Zma2U2Y0dGbmR2dXd6dXU3dTh0a1AtaEVDMmxhSEhNUm4tbEVhTGdRZDlYRThrZkEtOXNySVRuQzA3WGhQRDVIdg?oc=5",
-          "pubDate": "Wed, 23 Dec 2026 01:55:39 GMT",
-          "source": "Livemint",
+          "title": "Svatantra Microfin shares debut at nearly 2% premium on NSE; here's how much investors made per lot",
+          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQ3pRemZ5QmZvUUJtNHZSbWN6TWJJU1BjNTZubFBPdFNMM0p6Vk9mN2tjZ1dUYUNJSVJmdTlsM1ZDQldOM0FEQlhUWUlkTFN3V20xRVo1WTJtdGR4djJqM1B2Tmc2VXdCMk9FdWw5OThWZ3RsNHJXamRYdW9oMV9saEdwcWVtTVljcHJBUWUwMExTc2QzVk5qZkRrUGFycHRETXBSMVZicTRWNVRWaHZDajg4X3pUQjlPRjNyanpKQ3ptdXdlYUp5MGgyWGd1R3N2SXZFbnBFcmdtejllTnMwMUV2MDJzUmxz?oc=5",
+          "pubDate": "Wed, 23 Dec 2026 04:14:53 GMT",
+          "source": "Upstox",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -2406,10 +2563,10 @@
           "symbol": "MARUTI"
         },
         {
-          "title": "Maruti Suzuki shares fall 2% despite robust July sales; here's what weighed on the stock",
-          "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPUjNTak4yLVphTGVxMExsakNsd1cxWTZ2MHhDYnk4NzVnazhkTXZGNlJkaHZOYXNtLW85VUcyZVU4enNXY1JkVDAzakNjZ2E0TWt3YkV3WUhPSjhkcm85QnhiSUdNR1JTaVNjYm5oTnc3OE1PYmloV0QtVXNPa3VpSi1rblJtY0toZ3pwVFR4X0dnN1BPZXVJcGd6Y3R1bVhOUHdod1JvMGRYY1NzTEtSTlcyLVB2Q0ZCSWhySjZNenZVckN1eVAyQWEwX0tBYmlERkYtaGU5RUZVREdvbVhzdkFsMno3dw?oc=5",
-          "pubDate": "Sun, 02 Aug 2026 07:00:00 GMT",
-          "source": "Upstox",
+          "title": "Top stocks to watch today: Jio Financial, Vedanta Aluminium, BSE shares in focus on Wednesday, Dec 23 | Full list here",
+          "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQU1FCdzNubU96Sm01RTQ2aFVCTVdYZVIwd3RoZ2tQQ0Rpc0JsR3BzQmRoZzF2U2dtUU1KcXJUNG9ObUJqd2lYSjFGeTlJU2UxY2hfRi1rTjgxcXczdVduV29JaTZaSmU0Tm1oVEpZaHJfYThOUGNIQmg1UVlObUk3bnhrVS1GMk5XYTlMeEZxeEdfWWRZSzRkNTgzcHc3a3dKbEpWYjBzamZkaG5wWmVKTk0yb1FaYjlMQnAya0lZZmhhZWFRSkVkZ2ZZMEdjRnRIYmpvS04yVHBwVFRDMk5GeTRZUXo2elV4ZUE2N1B2c3RjNG9qNEF2MEJYZ2dta1ZhUk5YZUpuRWcxeDR1c2Jz0gGUAkFVX3lxTFBvUF8zdzh3dVQ2aUtMRF9NN0c4QUdyYVZERnRvQ2Q1RHk4bExrb0RvNFVMdU42VWUtU2QwakdIcHJDX2hWdy1rQXpuUkhQVERpRGVhSHdrSEFkeWhlVVAxRjJzNW1IU1diQl90SzdOa0haMWlpbURJUkN2OXJBZjdtWVkweS1MODc2c3gza3drbkRzUDc2SnpoUDNpX05hb2ZOS2t5RmRGREpBbjY0N04tZVBWUXF0czhzcmJyRHc2dEFnQUdTdTRzNlo4NnV4SElIS3Zma2U2Y0dGbmR2dXd6dXU3dTh0a1AtaEVDMmxhSEhNUm4tbEVhTGdRZDlYRThrZkEtOXNySVRuQzA3WGhQRDVIdg?oc=5",
+          "pubDate": "Wed, 23 Dec 2026 01:55:39 GMT",
+          "source": "Livemint",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -2423,7 +2580,7 @@
       "company": "State Bank of India",
       "sector": "Banking",
       "sentiment": "Bearish",
-      "netDelta": -4.39,
+      "netDelta": -3.87,
       "highImpactBearish": true,
       "highImpactBullish": false,
       "headlines": [
@@ -2461,14 +2618,14 @@
           "symbol": "SBIN"
         },
         {
-          "title": "National Stock Exchange of India (NSE) | History, Trading, Indexes, & Facts",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1KUk1mZDI3ZXVkVkYtc3RGMHJKeUIwTENiOGNtWWtYRGVrMDM3NEtjS2pWX1FRV01OU2xjeVkwY3FNRDRac3ZjandwaFMtTF9RRUF3blQxZHdGc00zMXpUMV9zY0Z3TmsxMFU1U1hzT253aFU?oc=5",
-          "pubDate": "Tue, 01 Dec 2026 08:00:00 GMT",
-          "source": "Britannica",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
+          "title": "NSE Market Capitalisation Crosses Rs 6 Lakh Crore as Shares Rally Over 40% in Two Months",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOY21zb3FjQkdieWFua3RQMjNuczdIcTEzRDFXOHhNZS1WM3ZKeFJhQWZfVlhoR2Rhd0RsRTRoXzI4bW9uZUZ3NzctSEVaZlhNU0pyME9fcTJlSkxKLWo0ako2azU0OV82SmxwVEl2MGYtcTkxSmpEbF8yRUk0ZjM0UnUzclV0Q3lKSHk3RG5BVk1BZjNicGc4VkRXNGloTG5oSzlXZi1FZ1BfZkFyZk50eHUxTQ?oc=5",
+          "pubDate": "Thu, 10 Dec 2026 08:03:30 GMT",
+          "source": "DD News",
+          "score": 1.5,
+          "sentiment": "Bullish",
+          "impact": "Medium",
+          "reason": "Key signal(s): +rally.",
           "symbol": "SBIN"
         }
       ]
@@ -2698,7 +2855,7 @@
       "company": "JSW Steel",
       "sector": "Metals",
       "sentiment": "Neutral",
-      "netDelta": 0.0,
+      "netDelta": 0.9,
       "highImpactBearish": false,
       "highImpactBullish": false,
       "headlines": [
@@ -2835,10 +2992,10 @@
           "symbol": "WIPRO"
         },
         {
-          "title": "Wipro (NSEI:WIPRO) Stock Forecast & Analyst Predictions",
-          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBScG9tZFdwX1oxZmJ6bDNYWW02M0ZOV1lYVHVsMFFUVi02Tm4zSlBrelB0OFB0SExfQ3l0cUZpakkzSlp5V0I1MWl2OFBBbXI0dGJ2dmJHYTBMT1hfRmlGTFV6ZlIyR3FMeGQ3NEYyUU10OG5hVlRRY3B3?oc=5",
-          "pubDate": "Fri, 18 Dec 2026 08:00:00 GMT",
-          "source": "Simply Wall St",
+          "title": "NSE Rebalancing 29 September: BSE, Wipro Among Stocks With Big Flows",
+          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNTGZPY0FsSC1xckNtdEcwMzUyb2s1aGpKcWRCc1o5bTNscnZSVmZlQXRnaEc1eWlPQUQwdEtBY0pWREl2dWxPSmRXR3hMZUVPR1pMcUcwNnVJTWJReHBXRDJveWF2ZzBxQmxHbGxXYUpZTUk5cnNaOGkyYTFPeUFJdUhJbThBeW1ldkE?oc=5",
+          "pubDate": "Tue, 29 Sep 2026 07:00:00 GMT",
+          "source": "Kotak Neo",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -2846,10 +3003,10 @@
           "symbol": "WIPRO"
         },
         {
-          "title": "NSE Rebalancing 29 September: BSE, Wipro Among Stocks With Big Flows",
-          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNTGZPY0FsSC1xckNtdEcwMzUyb2s1aGpKcWRCc1o5bTNscnZSVmZlQXRnaEc1eWlPQUQwdEtBY0pWREl2dWxPSmRXR3hMZUVPR1pMcUcwNnVJTWJReHBXRDJveWF2ZzBxQmxHbGxXYUpZTUk5cnNaOGkyYTFPeUFJdUhJbThBeW1ldkE?oc=5",
-          "pubDate": "Tue, 29 Sep 2026 07:00:00 GMT",
-          "source": "Kotak Neo",
+          "title": "Wipro, MCX, Action Construction: 3 stock recommendations by Anand James",
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOcjhnN2xBVXo2Nk1XX3dacVFqcHZGeGh2cVRxQWdxYkFqSHdrOXZyT29uMURJTXRBSTAycTRpZWxwRE1laGZvQnhZZnQ1cDBNRTQ3WlIxX21majFzZmcyMnRMNVM0R0xGTG9haS1mNk1KVnVVaUxOalZUODRDNEZlbm1vbHFxZ0I3RnBIZ1ZNeGRVOEUyUmI0c3dfRG5rQnNfX3o2QkNvLWs2ZEhiZVBYV0xIM2t6SEpwcDR6b052LU1iVXE1V19RcTNIMVRFRTUz0gHWAUFVX3lxTE1odTd2eUxzd2FFWlVEazh3TE1sSDdnTEdRTmNEZnROSmVZSWJLVlJwb2xxUi1UUlQyckJvNEZ3N2V4b1VLSTZJNHFZZGFOUG0wdVlBcF9xZmVaU1U0YVFSazRLSUVGMFFPLXB0ZnRMQ0JYNzdkR1RaejJtRHhtMmJIa2I0NTR2X1IxR2YwUjc3MUFtRXc2ZEFvejc2dVBnV0E2RER0bHdyVUxPeVhEV05KaHJOOXlHN2NLVEFUTWpoWDNKa094WWgyMi15cnp0cV9zTXFnVlE?oc=5",
+          "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
+          "source": "Business Standard",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -2918,7 +3075,7 @@
       "company": "Asian Paints",
       "sector": "Consumer Durables",
       "sentiment": "Neutral",
-      "netDelta": 0.36,
+      "netDelta": 0.88,
       "highImpactBearish": false,
       "highImpactBullish": false,
       "headlines": [
@@ -2956,14 +3113,14 @@
           "symbol": "ASIANPAINT"
         },
         {
-          "title": "Asian Paints (NSEI:ASIANPAINT) - Stock Analysis",
-          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxORTktQVdsSndEckRPdVMyeDliSS1fTGlxYUFkLXh6QjV0Qmh6LVB1SWdmREFDbW5FZUNrS0N3R0M5cWtFVEN0cndFaUZ6YVNXYWVHX3djUm16dWNqcUpKemlUQmlRakJkSnB6elZyV2VRc2wwdXNlZ29yMEFfZUpQTjF3?oc=5",
-          "pubDate": "Sat, 19 Dec 2026 08:00:00 GMT",
-          "source": "Simply Wall St",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
+          "title": "Weekly Recap: Asian Paints top pick and shares rise before dividend date",
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNNWZBemNVWWpsbVF2dHozeVluQkxQWHZVcVNvWUVYbWNVN3RVTUlBR0VNM01veHhVYVpUREFSRlAxbGx4UkU5Nk1VVWNqYmFiV3F6dzY2X2FycDFrb3R2R2tjQVpheDFLcjNkZFJYVlRJR3I1RHhTRW52bXhVODhaR3RJYjJ1Sk5TSnR3dVZSRF9Ub0VwVEl6XzJGY29aSU84S0pVVVh2dGprTklyNHBZNFhhM1ZvaXFwN2RtZGFzaV9jTFBubm44UVBjZTEzdw?oc=5",
+          "pubDate": "Sun, 08 Nov 2026 08:00:00 GMT",
+          "source": "TradingView",
+          "score": 1.5,
+          "sentiment": "Bullish",
+          "impact": "Medium",
+          "reason": "Key signal(s): +dividend.",
           "symbol": "ASIANPAINT"
         }
       ]
@@ -3027,11 +3184,22 @@
       "symbol": "BHARTIARTL",
       "company": "Bharti Airtel",
       "sector": "Telecom",
-      "sentiment": "Bearish",
-      "netDelta": -1.65,
-      "highImpactBearish": true,
+      "sentiment": "Neutral",
+      "netDelta": -0.67,
+      "highImpactBearish": false,
       "highImpactBullish": false,
       "headlines": [
+        {
+          "title": "BHARTIARTL Share Price Today - Bharti Airtel on NSE/BSE",
+          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1NenFfV0tfelcwTUZ5SVFva2hGZUdqekowbmVqMXpIQnFRVkgwakU4MlpTUHNSVzU0Z2dXQzRpNW1zVl9pVndxWFVSRzhKTnhPWnVqa09hbUk?oc=5",
+          "pubDate": "Tue, 22 Dec 2026 17:43:33 GMT",
+          "source": "scanx.trade",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "BHARTIARTL"
+        },
         {
           "title": "Bharti Airtel closes 1.75% lower at \u20b92,002.40 on NSE",
           "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5YaU04R19Uc1VwOXQ1WGM5TXNVVE5xd3BUNEU3cWY3TGZ0SElsbEpGQ19JQUkwMnVvVFpEd0p0dkFsanJocnVXWGJXcURBam9scUV5VjVfUzNVRmVHTzRwR2NKLUFISnViVklFQzRvbVlwUWNBMlBMZkdOclc?oc=5",
@@ -3044,9 +3212,9 @@
           "symbol": "BHARTIARTL"
         },
         {
-          "title": "Airtel Q2 Results: Shares Trading Higher After Net Income Before Exceptional Items Jumps 32.7% As Customer Base And ARPU Increase In FY27",
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQkIzVEk2VnAtaE1ZS0xxMk04R1NvY0k0Z2F4RlVBVE9PMTNHaVprUWdZVzczOGFFWGdNaHVjUGZodlYyZjRVTEZtUWgyOXc1enlZaGotbE1YblBZc05HLXBsc25zd0V6V2RDVXN1dnRKS1l2N3NENTRuQjBxWXY4SXI5NDl4ZzQ0UjBEUEczNjRJWkRQcWVn?oc=5",
-          "pubDate": "Fri, 06 Nov 2026 08:00:00 GMT",
+          "title": "Jio Platforms IPO Puts Telecom Stocks In Focus As Bharti Airtel Shares Jump 3%, Vodafone Idea And Reliance Rise",
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZlJIRWRnWnpTRkhvaWZCeFF6c1J1RDNydjNEXzktRXdTbVB0cVN3dk9lLWlHekNUZS1FSDlIN2RkVWF2ZUg1WDlvdVVxR095cnEyaFVVQV9KcXFuNHBvS0pTSC11bVd2M3Nib19ydmlEbUFlRkUtWS1KeTI5WC1iNW5IOFJsc1haRElsQWJ4dG9qUk5nNktGc2xvQ0VmQnJpdGZ1bEdtSFo3eC1KdDZGYXk2MW5TcHVKR3c?oc=5",
+          "pubDate": "Thu, 15 Oct 2026 07:00:00 GMT",
           "source": "Kotak Neo",
           "score": 0.0,
           "sentiment": "Neutral",
@@ -3064,17 +3232,6 @@
           "impact": "Low",
           "reason": "Informational sector/company update with muted directional catalyst.",
           "symbol": "BHARTIARTL"
-        },
-        {
-          "title": "Bharti Airtel shares rise after postpaid tariff hike, Motilal Oswal retains buy",
-          "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPNUNwR2R2djd4QmVQM3AtS3YtaTJtNGo5VDk5cy1FSEMyMkh2ME44aHltUFJ6NW5PMkZFU3lPaDA4dVNfbTZtZlVPb3VpWmpUM0EtU1dtU09xcVVBTlBINWNydTZLZ082b25KbFVzaVIxWDZwSHdHZWRRWlRudllpcXpuNUxXTGoxTjAwWHlHbnM2Y3ZmZ2ZxLUZZc3VnMDdHZFdxM0hPVDM2bG1TQ0pYVnY5SF80QXFENk9lTGdSNDdjaUFuWEx2MlFRLXlWNGtIbDNVLVdGUnQ3SkQ2LUp5R1FraFJRRENRdDlmUzlVQnppR1MxX2RZ0gH-AUFVX3lxTE9NUHpYNGZkVXRPdFdhSlFkaTZzTWJSdTZ4ZmZjdGVFMFpzd2ZzLUo3aG4zN21LcUwxZEx3bS1qWVc4Q2V3djFac0h6aUVMTXVlbmJDYlA1UFZQWjlaYzZjN3ZBRGJOa0xDdDRWVnJieVhSOEZaTHRjaVpJZ3dLQ0ZpX0UtZlFpZkY0U05Ob0xpam9OM09HUE9fS3pkQmN4VjhQcWVvbUZuSTd0ZTRKVWVWUUpwcnE2SGFwd01JTTVTNXpqY1dWN2h4WWE2cTFmSjF0Rzh6dGEwMHZoUHQ4UW5MY1BPeGZLZHVoSHF0NVdhSS05N09rVEZPb1VVZWZn?oc=5",
-          "pubDate": "Thu, 08 Oct 2026 07:00:00 GMT",
-          "source": "BusinessLine",
-          "score": -2.8,
-          "sentiment": "Bearish",
-          "impact": "High",
-          "reason": "Key signal(s): tariff hike.",
-          "symbol": "BHARTIARTL"
         }
       ]
     },
@@ -3088,21 +3245,10 @@
       "highImpactBullish": false,
       "headlines": [
         {
-          "title": "Hero MotoCorp, TVS Motor skid up to 7%; why are two-wheeler stocks down?",
-          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPT0k1R1cxZUFUWWw0ckI3TG9Xd2FUTi1sTXlZT1p5RElNa3U4VjlROFEzN1YxTl9fZ2stTFNxNndrZ09TWnVsZEx4bDV3OGVRNFRXQWdxY1hsWV9vU1ZvNlgzMkpad3lqVDBBZVZMSjE0dTBzc05RX3NzNmh3YURPSEN5MWhoazBFLWlUcE5jTGQydFEtM3dqelVRWVhkV3BfY3U5aUhwa1ZRUjk0aldreU5XTjlIMzUwaVhWdDczaEpGZ0FHMGNjSW0yODFsVllF0gHWAUFVX3lxTFBZdE1ITnFRb3lyRUtEa2xiYXUwTWhyMTVYNnFIQjFTelAxQmxIYXJwWlNRRExnWmtQbU52WGZYOFdzRTNGTmpwbEZkYnZsMHp4RGljNmJNMl9kSlRYMzhSMkIzaExNMTF4NmlaMUloV0syaFpSVEp2V3p4dF9kb0FOQklwQWE5UWl2RVIxb1NHWGlEc0pnMUpYOEEzUjFFQjJGeWtoUFB3QlBIOVZOUm5kd19xS0tTdXE0MC1BTHItNVhGZy1IYXZEcnotNjhmX3FTVFhhQVE?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 08:00:00 GMT",
-          "source": "Business Standard",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
-          "symbol": "TVSMOTOR"
-        },
-        {
-          "title": "TVS Motor shares plunge over 6%, Maruti and M&M also decline; 3 reasons why auto stocks are under pressure",
-          "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPN2ZveWhFYWluNGhUbFpSMm14S1RhWm5fX2xva3VNWVBHMGVQaFFHZEl2UTJNZnY3aDE2aHRJb0lRM0hZcC16eWJjcjJTdG5PUTBmT0dLRFZldk5lQUtXTU5WdkwtVmd5eGJ4MFVLVHNzTnRxSUo0LTJPYk1GMWhpVWYxMlNiakZBeVBUV200R09MUkxmSy15eXhkZDYzbTZUdW1XUDR0TUZ2c0hkeTJNcEI0c3RXczVDeWZYOFExQ1hTNjRrVjdYLVZXQVZmZHZybWVUYkxUZmtaeHNzME1uWWlyOXlGYmVwT29QZDFRQXNmTlJNZF8yaQ?oc=5",
-          "pubDate": "Tue, 01 Dec 2026 08:00:00 GMT",
-          "source": "Upstox",
+          "title": "TVS Motor Company Limited (TVSMOTOR.NS) stock price, news, quote and history",
+          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9DRG1xZXRVZW53Z3dWT0RWNnNXMW9Td0dLUGhoQXRiLThTRWRSMGFFNDNRSkU4VHpocjZKWGt5aHRCZVM0QWhxekphSS1ZUUUzckdXS3IzSHBRSkE?oc=5",
+          "pubDate": "Tue, 22 Dec 2026 05:11:54 GMT",
+          "source": "Yahoo Finance UK",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -3121,10 +3267,21 @@
           "symbol": "TVSMOTOR"
         },
         {
-          "title": "Auto stocks slide as November sales miss estimates; TVS Motor, M&M, Hero MotoCorp fall up to 5%",
-          "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQdGtyWUduSHBuX21fV1liTEFBMFNLZVhld2xSWDdHVlhqYXJZN24xUDFVQTBidWZ6YTBIYVFaVjVha2tINlhDVS1qWGQyMTJfWWVVRHJnNl9iVXhNUzlZWm0zUjRlanFBV2JpODFQZUlxcGFxX0V4M3AxUXEtOXpaNE9sZ2ZFTDVERnRMQkE5LUZ2S2FVWGtBTmRSaFY1SmNtb0FmN3Mxamt3cWJnbXhaczZaZFNDbE5sQ2NkOWtMOE1aeUVRVzJ1ZF9rVjh3a3Mzb19tT2tlUmhsck02UHhVSFdNSDJVOGstZHFqa9IB8gFBVV95cUxPbnNBTkkzdW5NNFRRUERET3dPRjgzc3lwMnF3Qy1GMzBGNUozbk9fRHZWX2FvQ2ljM29zaWVIRjJjWXk1enN3ZlVIdXNUa21HUXRkTE4yQXlTdjhlX2J3UXhIVVl5MWJ4U3JwanNGdmlnVXJELTdFZWViMTVHdlBmVXZDbUxhaTk0NmxOaWw4c3VOWklDZWh1M0NTSU5IUzNXMWN3ZzRBVTNCa3dpRlBFbTJfNF90RGJkVl9wMVBJWUIzZjdpRjM3OElmeW1waEMtR2hHVnZyOXhYMldienBqTnNuTEE1cXNmUEppMTI4cGJhUQ?oc=5",
+          "title": "Hero MotoCorp, TVS Motor skid up to 7%; why are two-wheeler stocks down?",
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPT0k1R1cxZUFUWWw0ckI3TG9Xd2FUTi1sTXlZT1p5RElNa3U4VjlROFEzN1YxTl9fZ2stTFNxNndrZ09TWnVsZEx4bDV3OGVRNFRXQWdxY1hsWV9vU1ZvNlgzMkpad3lqVDBBZVZMSjE0dTBzc05RX3NzNmh3YURPSEN5MWhoazBFLWlUcE5jTGQydFEtM3dqelVRWVhkV3BfY3U5aUhwa1ZRUjk0aldreU5XTjlIMzUwaVhWdDczaEpGZ0FHMGNjSW0yODFsVllF0gHWAUFVX3lxTFBZdE1ITnFRb3lyRUtEa2xiYXUwTWhyMTVYNnFIQjFTelAxQmxIYXJwWlNRRExnWmtQbU52WGZYOFdzRTNGTmpwbEZkYnZsMHp4RGljNmJNMl9kSlRYMzhSMkIzaExNMTF4NmlaMUloV0syaFpSVEp2V3p4dF9kb0FOQklwQWE5UWl2RVIxb1NHWGlEc0pnMUpYOEEzUjFFQjJGeWtoUFB3QlBIOVZOUm5kd19xS0tTdXE0MC1BTHItNVhGZy1IYXZEcnotNjhmX3FTVFhhQVE?oc=5",
+          "pubDate": "Mon, 14 Dec 2026 08:00:00 GMT",
+          "source": "Business Standard",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "TVSMOTOR"
+        },
+        {
+          "title": "TVS Motor shares plunge over 6%, Maruti and M&M also decline; 3 reasons why auto stocks are under pressure",
+          "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPN2ZveWhFYWluNGhUbFpSMm14S1RhWm5fX2xva3VNWVBHMGVQaFFHZEl2UTJNZnY3aDE2aHRJb0lRM0hZcC16eWJjcjJTdG5PUTBmT0dLRFZldk5lQUtXTU5WdkwtVmd5eGJ4MFVLVHNzTnRxSUo0LTJPYk1GMWhpVWYxMlNiakZBeVBUV200R09MUkxmSy15eXhkZDYzbTZUdW1XUDR0TUZ2c0hkeTJNcEI0c3RXczVDeWZYOFExQ1hTNjRrVjdYLVZXQVZmZHZybWVUYkxUZmtaeHNzME1uWWlyOXlGYmVwT29QZDFRQXNmTlJNZF8yaQ?oc=5",
           "pubDate": "Tue, 01 Dec 2026 08:00:00 GMT",
-          "source": "Moneycontrol.com",
+          "source": "Upstox",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -3253,10 +3410,32 @@
       "highImpactBullish": false,
       "headlines": [
         {
-          "title": "Reliance Industries Share Price Gains as RIL Agrees to Pay \u20b916,371 Crore to Settle KG Basin Gas Dispute",
-          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNaGlKV05EQWc1NFlsay1KNzhhc3htOEgtMnFSQXJPYjRyNjh1ZWRLcFREaEMxMHE4dWxvLVg1andsV0lERXI2ZnN2Qy14WkFOVDBVNHl3N2JGNGZadFZjMFd3NXRFam5iUE1DT2hBZndhV3Y5bmZ6cjBhWFhiN3FoUEJWU1ZJN2FvQVpZX3JsNmtGU0pkUkQ0WUh1b1JpRm83UTBCNjBDRVFnM202emwtckJwYmZseEstZlBpd3liMVREcXB1TzkxMXpvSHNlU2JneUJNTnRn?oc=5",
-          "pubDate": "Fri, 11 Dec 2026 08:00:00 GMT",
+          "title": "Reliance Share Price Faces Its Steepest Annual Decline in 15 Years; Crude Oil and Retail Competition Weigh on Sentiment",
+          "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOWUR1QUM3RVdqZG1xRE5FaUtFUlF1UUY5WC1mUmRSR19tQjRfdGVMZHB1WWxHWUdXeWdUUVRaazRCb25OM2hRMlJGWE1Ya25KM2dqTDlXS25nQVhlSVRWdlJpTHRKWDlWM2xvSEhyNDB3VEk5enZQdVhfYUhRZXdiN1Q2aEtvTWNtcmNqeFNDaDNUczFOMjBqSHNSa1JXcUE0Tm8weGVFaDB3QnBVZ3hFUThEVFRRV1FTT1Zxa2FpbXc1QkZGV0p3R2gxcFRfWS1NZFNjcGp0S1NJTk9kVWswM0xpUjhhS2ZZM2tV?oc=5",
+          "pubDate": "Wed, 23 Dec 2026 13:09:50 GMT",
           "source": "Kotak Neo",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "RELIANCE"
+        },
+        {
+          "title": "Reliance Industries Buys 785.6 Million Shares In Network18 Media & Investments Via Bulk Deal On NSE At 22.65 Rupees/Share - Exchange Data",
+          "link": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxPT1Joc0hQOHIxRVpVcEN3ZTN2NXlBMEt6T0ROTUxPNk1DdGZtNUhTODlUVXhvZFRjZk9Kc1dpZXk0OHRfc0l6c2dKLUxyb1FiY2lGVjRZb2pfUUdob1BoWUhqQlVMUnFTQnZnRVZSTFJkRlFvQnJNN19mWFk4TTFya0VPY084NHhSX1BTZmR5OVlJMGNRS3N2V0dWTHJEY1ZkWHZBU2hWdlU1ejlDZjhMeDh2bzBzcEh4SmlyRjEtbDRzY0EtZEJuZjFGRjVHZGpPTktRZllwSXF0dGpkdm9nV0UyeVhja0VtLWtucnNweGgyd1pFN1RtSlVVcWRuTnpySEJJZ0RiUUotOXpoT2JwN2RzREhRa2JDOTg0U1BVbi1VUHFLNjJxUnFOSQ?oc=5",
+          "pubDate": "Wed, 23 Dec 2026 13:22:28 GMT",
+          "source": "TradingView",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "RELIANCE"
+        },
+        {
+          "title": "Reliance Industries directlyacquires50.94% stake in Network18 through Rs 1,779-crore block deal",
+          "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPSFR5RWRYaDN1dUxrYnhKN0hST2cwVml1SXdsMGc1bmozLVdxWVRYQzRzQl8xdzdyY1QzaWVfcnFrNEprc3ZxUmthVkpGenlwaWZzVXBMSXdidHBjX2puN0VKemZfTS1rWldlOG0xWE9FQ0otVnJaNzhLSE8tZzU4dGhtV1kyWUVPQzFVWUlwM2FjWGJub3RyV2dzZmxVNHRnQzdaSEliU01fZlJRNmNoSGJrZUxqSlA4aVJYRGwzNXd4ME1fTjU5UENBeXdmUmRTU2tBN21lTG5YZGpYWTg0NWViWDVsSldIX3A3dUlOM3Z3S3VmR2o3RVZVc9IBgAJBVV95cUxON3VLcWRDZGtaS0NpLTh3NEJTeERReUVuYXVwS1lCVGRTQk5wY1dieHdNNGVMaG1OMkJ2dVl3WjM4cUl4NDUxbVA1Z04tUVp6QXcxcnZPNDluaXNkZzhrWjN6Rl9jU1JBVFJTMmlKMkhVOThBRGQtdTA3U1FHdkJyRFJXbXZPaWRKODBSQ0xOUDZKbkxhYTd6RHlRT0dncklVc3FGS0xac2Q3elBGbjVzNHJfcXIzT05QemFpUlVuRnBVTXV1aGdpMXY4YVpMODRkcU9HM01XOWtudm1hQW44bFhOdVprUUVjOVZNdFZJb25pdFR4cGhSeFFkU05tT0NJ?oc=5",
+          "pubDate": "Wed, 23 Dec 2026 14:41:49 GMT",
+          "source": "The Economic Times",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -3268,28 +3447,6 @@
           "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOcVFReFZZMlpSWVJZcjNKUE81dmdCYkhLY05JNU5xLWgySVN2c0lzR09nMjN4bVQ2VnEtUWR3blNydUg4THBremhsSXNBVHB5WS0zNE9XWnlBXzh2OG9NY3lqNmQ5SDMzbmh5SzA5N0MySl8wTFp5X2Vaa2F6NVVUU2dBVFIzVm9JMG1ReXd2ZWR3eGhCUERJTEpzOE5wYUFqcmthVEh4TFM1WXhKUmJtSERxZUFjeDhGZkpYT0dnM3p2SjRCdGFBcUdadkRzYllmcV9Kemx1Qk4wUkJKSVlHY3Itb25YZw?oc=5",
           "pubDate": "Tue, 27 Oct 2026 07:00:00 GMT",
           "source": "Facebook",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
-          "symbol": "RELIANCE"
-        },
-        {
-          "title": "Reliance Industries Share Price, Stock Price Today - NSE/BSE Live",
-          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOd2tRQmJSVDl3aTJXc3ZUUHJXSnZwMlhKWVUxamV0RnY4dk83YkpmZEplbHYwZk9BYzR1Uk1QVmJPNjRIaUs2bWxmR0dlRkV1SUdpeFowNTJvT1pnVFdiZEV0dlFQVWdGemxuZlRGRUVaM2pLUmtJckFtRnhJSjljZW5VLWE?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 08:00:00 GMT",
-          "source": "NDTV Profit",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
-          "symbol": "RELIANCE"
-        },
-        {
-          "title": "Reliance Industries shares drop 21% from Jan peak, but Motilal Oswal sees 18% upside as a key overhang cle",
-          "link": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPa2VPbnlNSXlvWnFDTmlsM0dnZnJmVmZ2NFA5RGtsTWU4MGV2ZjAtcHFyQmxvOF9aUlpfdUNXSEV6b2lJQkJiV1dEU29vYkJKXzZRUXA4QlVZSUZjUmVLMWhBQ3pHcnNGTUlTNTRzU05mdHQ3YWFpbk9KRS1TblluRVloMjhqY1pobXF5SG9QeEFzZTd3dVY0V2c3Tkd2YmVJeXNaN3NjSHBBWGVmS3M0dGRrS0FGV0FqaWhFU1dVVDJFOGJjU1B2SklfTm0tS0d6SGJQc2pqdzFOQnVyclhsdFJEQ29hYk1kY3ZSak9NbkFOejRCLXZiVUZkaXFfWFJiZ1FrX3FqcmdEeEoxZTU0dXgwZ1JWU1VIZmxUYXNMTlJiUdIBpwJBVV95cUxPOTRzc0pzYVVvUm5pbXA3b1hjUWtQdlZNYklVS3FEZUxuRFBIMUUxNDdicnpoNG4waXdTMDJySGp5NUk5OXhLZ1Y0QnVHU1RZWHNSQ3E1akhLX3dJTzNwbXd3c0hRMUowYU84anRhY3NVRnNGdmhzWHc1OVFaT3h5LWZjS3JsMEdqQ3ZERWp3T1JBczBXa2FWRi1yMzlwM1BicjlkZ3YxbjQ2SUVua2FvRW9uYlNrSS1ETDI1ZkxxM3VmSy1sX1lST1BtdEVrTXEtR2hCWmFoaEhkSV9hT05maThNYThTWktybXU4SXJkSkwyLTRpMnF4LU52U1AwZDBwUVFra2QtTVBDT0c0SVF2M3hKeUVwVnBwQWxFQlU0b2lWRHhWNVBv?oc=5",
-          "pubDate": "Mon, 14 Dec 2026 08:18:54 GMT",
-          "source": "The Economic Times",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -3429,17 +3586,6 @@
           "symbol": "ONGC"
         },
         {
-          "title": "ONGC Forecast \u2014 Price Target \u2014 Prediction for 2027",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1pT2NvbkM2NWE5ajRTbk5MYzZ0V2lHNThDZlBxSUVjU1ExLUREbmg1QlhiT1Q5NmFLdVFPNzR0X1BFSVhsaGVGdVMzcldCYUZPaUR1N05TT2JIWVFjdjlCWnJDVnl1ZW5MdERaZXZFM2JlMlBfLXc?oc=5",
-          "pubDate": "Thu, 25 Jun 2026 12:11:49 GMT",
-          "source": "TradingView",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
-          "symbol": "ONGC"
-        },
-        {
           "title": "Should You Buy Oil and Natural Gas Corporation Limited (NSE:ONGC) For Its Upcoming Dividend?",
           "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBsSWhnZjd0VzlieWdqTlBzUlFqYzNSSnVtbkpNUmRlbnVPaHJhMDRRLUpFbEFhZjJwaUF3MklncldRMlFKeXE4YUNvTkRXU3FiUUZtUHdoTFU?oc=5",
           "pubDate": "Sat, 07 Nov 2026 08:00:00 GMT",
@@ -3448,6 +3594,17 @@
           "sentiment": "Bullish",
           "impact": "Medium",
           "reason": "Key signal(s): +dividend.",
+          "symbol": "ONGC"
+        },
+        {
+          "title": "ONGC Forecast \u2014 Price Target \u2014 Prediction for 2027",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1pT2NvbkM2NWE5ajRTbk5MYzZ0V2lHNThDZlBxSUVjU1ExLUREbmg1QlhiT1Q5NmFLdVFPNzR0X1BFSVhsaGVGdVMzcldCYUZPaUR1N05TT2JIWVFjdjlCWnJDVnl1ZW5MdERaZXZFM2JlMlBfLXc?oc=5",
+          "pubDate": "Thu, 25 Jun 2026 12:11:49 GMT",
+          "source": "TradingView",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
           "symbol": "ONGC"
         },
         {
@@ -3468,7 +3625,7 @@
       "company": "Bajaj Auto",
       "sector": "Auto",
       "sentiment": "Neutral",
-      "netDelta": -0.13,
+      "netDelta": -0.66,
       "highImpactBearish": false,
       "highImpactBullish": false,
       "headlines": [
@@ -3506,14 +3663,14 @@
           "symbol": "BAJAJ-AUTO"
         },
         {
-          "title": "Eternal overtakes ITC, Bajaj Auto in market cap; nears Rs 4 lakh crore after 42% rally in 2026",
-          "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQSUNFcnlfOFZPbEF6MUlzS1M4OFR0XzBZV2NJbUwzYU0tT3Z4RV9WakItQzZ2TjZQUHFBYWFvZ0hjU0dUSElrUG10QWlNRjRTZnBUWG14RHpZYVV4VXhxX2Jyclh2VURUQjNaTVU1LVBqVXdxd1dyYkVxaEJ5R0o4QWVjY2JwaWxNMTB6NUgySGY3SVk0bm5ZSlM5em5LaGt3WXdKLUEzc21acm85MUZzUEFOc2M0c0NQbGJWdnNpN3NRaW1GUTN3ZnlIT1l4TURXOXVHaXBHMlk2aWhTT0JpcDdra0FhTGRGVnY1RXhOdV9fZV8xZTFfMtIB_gFBVV95cUxPX2xhc2pUZHE1N1liaXBWd2ItWHdzbzFTRGhMS2RiM0FSZy16UHlpd2lBZ25HZndRall1cV92VG9mdkpsazBHQVZkbGxmTi02S1F2UERudDByaTBpM0trT3dwc1ROWEI1N0pjdGttaXFZZ3NhWGQzc0g4bFhFMzZLNDMybzRrZ18tNm1QeEYxd1U3TWtYTjYwejlha1NDVERXSEFWQWFHNEltZEcycGV1MGZSSFFsZVlJX2xTSzlXNWFhUXBvZEdlb2J3SXNLOV9EeDY1UDdPdEdGaTRORHF1QkluOFRyZEdrTlA0djBzX1VFSF81M0J3TXE2QTR6QQ?oc=5",
-          "pubDate": "Wed, 09 Dec 2026 08:00:00 GMT",
+          "title": "Hero MotoCorp, TVS Motor, Bajaj Auto shares plunge up to 7% on mandatory ABS draft rules for two-wheelers.",
+          "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNM2tublpFeFpVTDFtUVhaaWZEQkxOVUNaMEtabGxZdHBjVEltY3N2c1pPbmxHSndTQTBfdkFyWUlVYWJNTG0tMVp1S3kybFh1cERFS3llYmdjMm5qUGl1bTg2cE9hZTZRbXQzTGJSSlBrQlNHYzZsQ0taOTZVVmJjdnBEY2k4RHVqVVRMZUowX1BZM2k5Y2RJSjY1RTBCQ09CSGQxZ1djNHBCTEg3YWx4aU04WmNyVUhJU2hEN2ViMG0zMXdzVVlGaDAydXZ6NG9nX1V1YVNodGJZZjNnTHVUcWJVV2hpa2dEcl9rbldpdHJLaEVrdVh4aUxDblQ4NHd0b3pfTE1ydTBZaWYwaFR4ckx5QzQ3U3FabnZJ0gGgAkFVX3lxTE1QZDA5Q0dBYUhtanNTdHRlaW5mMGQ5NHBfUlRzMHM0endBbTFKQjRfWEFuTFl3VEdldkUwT21WdnFDb080RzZDSDZtamY0YnVGRDVta1ZsTjhOeHNBUXlFcURiRWFzLTg4cUpnMndvVmhPdkVtTDBUR3pFdm5GUS1YNUI1VFpmc1FRakViNUNBelFfUGJTTnUweFBjTWo3dEZac3E5S0dodnNfYkNwTkFld1hRUnZBeXh0TjUxUmlZYlZlcDNxX1dUQWVSUmpFeFh5V2xhUUhaa19HdFJjcFZfOC1XTkllLWx5d0xucTlvRXhIUGhXUksxQ3o3Q0FCWHVrcndmR1ZyN2tIZUJKXy14U0E0M3VES0thdHIzblE1bw?oc=5",
+          "pubDate": "Mon, 14 Dec 2026 08:00:00 GMT",
           "source": "The Economic Times",
-          "score": 1.5,
-          "sentiment": "Bullish",
-          "impact": "Medium",
-          "reason": "Key signal(s): +rally.",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
           "symbol": "BAJAJ-AUTO"
         }
       ]
@@ -3584,8 +3741,8 @@
       "headlines": [
         {
           "title": "Adani Enterprises Limited",
-          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5mTGo1SzRIdTBsODY0dzVKZ3RpekY4M2pTNDN0SWc5dFhja3FUVlJBclRlcFF2LUlFTVJ2VzR5QkRFTm5SblF0QWVHdlNCLU5uLS01WVFtTW91aXZiU3d5N1luQU56cHpYTUE?oc=5",
-          "pubDate": "Fri, 18 Dec 2026 10:09:20 GMT",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5yLUI5cWxNdTd3Q1hnWlZnYXNPVVFwbHgtQmNsMlF2dDlfWmVuWEM5cTktVll2a2liWkJueUlzM0thaWZhMlZVZEJ4SGF0b081MjE1bEZZNDNSZ3VBUVVSUk95emk3Zw?oc=5",
+          "pubDate": "Tue, 22 Dec 2026 16:57:06 GMT",
           "source": "Google",
           "score": 0.0,
           "sentiment": "Neutral",
@@ -3614,17 +3771,6 @@
           "impact": "Low",
           "reason": "Informational sector/company update with muted directional catalyst.",
           "symbol": "ADANIENT"
-        },
-        {
-          "title": "Adani Enterprises shares tank 9% after Rs 10,682 crore block deal as nearly 5 crore shares change hands",
-          "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOdllOOXc1YnpuTnUzYmtUSFc3OHpIdFJQN1hzdFkxRDM5ZHlhZnhmS2VOWUctaFB0bWZiRmNYaHJSSDM1NEt0dVhIRGU0UFYtUGs1d2poeXhmUXNiZzU0OHFzSG8yN2hJUnMyTmNUY1dmT3c0OFBmR1ZRQ1Zsa05lNzRqbjJqajd3blZJNEpBRWxnVVRhOWoyMlc3bWlCN09tWGJjOVJ6UEZPSWQ4dXlOU3VINnhWNzU3VFJNN0ttWmxWakRINGlWTjBJMUZFdDVmUmlfMlp1d080UndsSThmbmVMLUtwdE5COGVweVNxZDZoTFMzdk5yQWl4bnBVOVdwNGpMMFJR0gGLAkFVX3lxTFBsNDNKcnFoT1JRck1SOC12VHI4WkNhNWNwRW9nV0dUTkJjQkxzTkxmVlpYR0laWkRxM1gtb1NJeVQ1aXRrZUJvTC1PVTNFMXUzc0NNd0t6OFFJUEdnRUU5SUltY3ZzZXowdUhiVGMtTW9QUS1wSS05aml3akRUM0dHaVBIR0pBeTJ6Ym41NHZIb284QnNsS29TVTI1TzhVWmRlUHhTRjRoeWpRWVFKdGhoWkVvdkRDRlQ0a0NfdjdtWXhCR0p3MU9MbWhIM2REWEVqZklZNlhnRElSc1RITE9aQ3c0Q2FXS0FKYjFiVVZxV2tYSzFJUXJBSDFlLWJhMUYtX0R5MW5zSVlldw?oc=5",
-          "pubDate": "Mon, 21 Dec 2026 04:34:27 GMT",
-          "source": "The Economic Times",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
-          "symbol": "ADANIENT"
         }
       ]
     },
@@ -3640,7 +3786,7 @@
         {
           "title": "Jio Platforms Share Price",
           "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE4zTkFaaXgySXdfWkdtVEZGdDR6MnlveXpsdmt0TUp6emFuZWE5OEhMYkt2ckUxUmp3RnQ3Q1hPZ0hLckNQTjlFTWMyNFcwZDF0TUVqT2xHUU81MFZPQVJDNU5R?oc=5",
-          "pubDate": "Wed, 23 Dec 2026 03:46:13 GMT",
+          "pubDate": "Wed, 23 Dec 2026 11:49:50 GMT",
           "source": "Upstox",
           "score": 0.0,
           "sentiment": "Neutral",
@@ -3660,10 +3806,10 @@
           "symbol": "JPL"
         },
         {
-          "title": "Jio Platforms Ltd Share Price Today,, JPL Share Price NSE, BSE",
-          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQX01LRDJJcmZ0N0dmNnh3cTA5c2ZXU2pFSlVYeXM2eUw3US02V1dWdTRnelkxTDBIS1ZUcllxUV9rZnBObFdndk1RUm1xaFlPME1OYWR6OUU2a0ZDd2gzNThhdGZJSnVxTjR2UXBVWHpXU1N2d1RSMTBndU5USFlYNk5n?oc=5",
-          "pubDate": "Tue, 22 Dec 2026 22:04:06 GMT",
-          "source": "Business Today",
+          "title": "AMFI Rejig 2027: NSE and Jio Platforms Eye Large-Cap Status While Vedanta, IRFC and HDFC AMC May Slip to Mid-Cap",
+          "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNZUdUNHVqazk4NklIbkR0MkpoTEF6SHZ2cHdsZFdMTTR3ZC1qdkFsb1ZLOTlXZ3VnMDJFNEV1MmVmOGk0M3I5VVp3bGdtSmlURkRFMjJzVDBCQlkyVWhuSWRsUkFORTdydC1ic2tSb2FxRVVwcVpVNl9xckVIWXRwNkVWcTcwand3S1lqeFFXb2NnTXhrU2dCVC0xRktnQ0oxZW1pMHBDSUtRMEM5ZnBqSU9NWVk5WE1DUngzekhfd3h1aUJ2VXpGeThHc01kRGFYdW9pR2NIbHp6a3l2czNrWGRCOA?oc=5",
+          "pubDate": "Mon, 21 Dec 2026 11:24:19 GMT",
+          "source": "Kotak Neo",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -3671,10 +3817,10 @@
           "symbol": "JPL"
         },
         {
-          "title": "AMFI Rejig 2027: NSE and Jio Platforms Eye Large-Cap Status While Vedanta, IRFC and HDFC AMC May Slip to Mid-Cap",
-          "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNZUdUNHVqazk4NklIbkR0MkpoTEF6SHZ2cHdsZFdMTTR3ZC1qdkFsb1ZLOTlXZ3VnMDJFNEV1MmVmOGk0M3I5VVp3bGdtSmlURkRFMjJzVDBCQlkyVWhuSWRsUkFORTdydC1ic2tSb2FxRVVwcVpVNl9xckVIWXRwNkVWcTcwand3S1lqeFFXb2NnTXhrU2dCVC0xRktnQ0oxZW1pMHBDSUtRMEM5ZnBqSU9NWVk5WE1DUngzekhfd3h1aUJ2VXpGeThHc01kRGFYdW9pR2NIbHp6a3l2czNrWGRCOA?oc=5",
-          "pubDate": "Mon, 21 Dec 2026 11:24:19 GMT",
-          "source": "Kotak Neo",
+          "title": "Jio Platforms Ltd Share Price Today,, JPL Share Price NSE, BSE",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQX01LRDJJcmZ0N0dmNnh3cTA5c2ZXU2pFSlVYeXM2eUw3US02V1dWdTRnelkxTDBIS1ZUcllxUV9rZnBObFdndk1RUm1xaFlPME1OYWR6OUU2a0ZDd2gzNThhdGZJSnVxTjR2UXBVWHpXU1N2d1RSMTBndU5USFlYNk5n?oc=5",
+          "pubDate": "Tue, 22 Dec 2026 22:04:06 GMT",
+          "source": "Business Today",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -3692,6 +3838,17 @@
       "highImpactBearish": false,
       "highImpactBullish": false,
       "headlines": [
+        {
+          "title": "Hindalco Industries Share Price",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LanFkeG95aGdQRGNtS2RLWTRfUkx0VnFNNmVIQ0pXWXFXUGZXcXFkYnF5YUhfS1hCNnR0QmhhazlPYmowNmdGclp6U3RqRDk5WjRwZmkyeUg4QWJGWXc3eGdZV2otYzFsZ05JWkp6WQ?oc=5",
+          "pubDate": "Tue, 22 Dec 2026 17:41:04 GMT",
+          "source": "Upstox",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "HINDALCO"
+        },
         {
           "title": "Hindalco Industries Share Price, Stock Price Today - NSE/BSE Live",
           "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPb2VmNDdIeEtCWW5Vak9SNFVOdjAyZFVnVTZ2OXZWbnJVWVNsekhKcVo3bXpPQXZkUE9OTnVsTGdaRlhzMjhlSlRFOUNQeG1RN3R5UkZtMEVOX2ZCYUlTZzRCY2JRTWJNTFp3NzhxUURVbXZWS01yR0xCb3pDeUhldmFSeG4?oc=5",
@@ -3719,17 +3876,6 @@
           "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcVJZeTJwQnBfZ29GY3h6SHFSclhwdWdZZkFrVmMwWkt2RWVVWDRBLV94ZFU4T3VhWEFlTU1za3NYQUlpSzk2dmhEU196LVhnV3RDNkJyTjB2dDhGNHZwMDJiTm1oSmFoNms0T05xc2dGQ0hhdFdSUE0wNFFRMEd6Zmo3SXduZ3B4eTBaLVI0S0czSDRk?oc=5",
           "pubDate": "Thu, 16 Jul 2026 07:00:00 GMT",
           "source": "Kotak Neo",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
-          "symbol": "HINDALCO"
-        },
-        {
-          "title": "LIC crosses 5% stake in Hindalco Industries after buying 7.11 lakh shares",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeDNEZnZGMVBfZEdwZEtnLXRvTVRQWGMwSDdwUlU5S2RJQW51VWJ5QU4wS0d5U3J1SDdXNWpveXpPeF9OMmdydWppLUQ1SkE1LUE2aWlHay0wU09iRjZIS25VTHBIMVlLSk1SNHREZXF1UEMyMmxwSVVENkZ0UzZMVDNmTE03VGEwZl9MMWhTTldjMDZZWHVaME1rMTh5QUxKSGtndEhla1BqMWJRRUQ3a0xrNnVnN1ljc2lFUw?oc=5",
-          "pubDate": "Tue, 15 Dec 2026 07:34:55 GMT",
-          "source": "scanx.trade",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -3858,17 +4004,6 @@
       "highImpactBullish": false,
       "headlines": [
         {
-          "title": "Avenue Supermarts Ltd. Market Cap \u2013 NSE:DMART",
-          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE02Z3l6NUFYWG5MTGlucjI1YWhKR1BmUzd6MGVVQUNadEprQjExM29xb003M1RzX20wTjR0aVh4MFRZSEFrMU9fQ2dBN3NJdWJyNUFYdHZqQ2VtYTdxUU9JdUZLZGpGdjdYakJWeVF2Yy1wWXNQMlo0?oc=5",
-          "pubDate": "Tue, 22 Dec 2026 15:30:44 GMT",
-          "source": "TradingView",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
-          "symbol": "DMART"
-        },
-        {
           "title": "Radhakishan Damani-owned stock gets bearish call; brokerage sees shift in consumer habits as threat | Avenue Supermarts",
           "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOeHdzYmM3YV93UjZCT2o4Wk1FV2VJWTFKR2Q1cW5MUlJhUFZNb29BcHNPdy1xM2hnX2hGNjlObWpuS3hxYml6cXhCVFVOektpMnU5YWhMRzRzLUtGUE5CVEVXcWRpelNKb29BLXdUdkFwWWZGajhUdENTQ05xMFFuZUxOd0lqQ2x5RzMxbGVlT1RrR3JYeDNyY05PSkEyNUJtS21nMDZGOTkzT2ZMOXZVNEJOdzd0enJFUHFxaWFseXluVllsekg5WmVHbUlwQ2QwVlNYcnJfdVBpZ01VU20tSHdYcTRTUTYzd3NJbmtvM3NZOHpadjdJYVl1SHNZQ2cwR0tadWhQVy1wN01OUWpLS1pYQdIBmAJBVV95cUxOaFFZRjdBOF8yd2ZuQ3RHaHdLMnZxcm1kVWNEUFlSVDdQbzRvRkl0MEdtU051cWlRRXNvcUx6TnFLVHZqcmUyWDVYOUZSaTFsUDM4cXNQeWVKZEhUTGMzb1hhWUFjam5xSU5GTXNQY3AyM2Z1UDF1QVN5VWlNM2dEZDNETFBRdWxoYjBQa1FpV0hGRHRYOXh1NEhxQnQxZjVFSDQ0MEoyOV9INGpPRUpYMHd4MHVVZVM0NXlUVllYdEY0eUVxRFRQZm5JMEExVHB0OTc5Q2g2QzVPSnI3MWdfOXJ6cnVGT0kxWm8zUUFmeWpWY0tiYjVtVkQtQmJoc0FHU3hCZkxJQV9RaWNudmxNQlRRWUIzYWhT?oc=5",
           "pubDate": "Fri, 18 Dec 2026 09:05:40 GMT",
@@ -3900,6 +4035,17 @@
           "impact": "Low",
           "reason": "Informational sector/company update with muted directional catalyst.",
           "symbol": "DMART"
+        },
+        {
+          "title": "Nykaa shares jump 5.5%, Avenue Supermarts slips after Q2 updates; key takeaways for festive season",
+          "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNQ1QyTG5wczlFblprZ0pndjFnNzlWTXJqNDBIYWkzUUwtQzczYXUxNDNQT0VLcy1zay1RR0NLM1dqM04takJvT3U2NXZtWW95eFFxNGQ5RlhpaUNiTzBkSUYyRENsZWRwdVZFSm5nTjg5dU1GZFFMSHlaVVUzVExVdTdCd2hWaWdxc0swWGd3d3l3bmNjdG01ZWU4cV9IX3huRGpoTzhTaXhvVkp3bFFENXcyR3l1UFQ5dUlxZGNiUDVnLTZXRV9sTElMdG5zMjJ4c0c4V1J3SVNid3RoSy1BUGl5NHd0eWw4T3V1Q2NSOXlKZw?oc=5",
+          "pubDate": "Sun, 04 Oct 2026 07:00:00 GMT",
+          "source": "Upstox",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "DMART"
         }
       ]
     },
@@ -3913,10 +4059,10 @@
       "highImpactBullish": false,
       "headlines": [
         {
-          "title": "Hindustan Zinc and MCX Shares Fall as Silver Hits 14-Month Low Amid Dollar Strength and Tariff Concerns",
-          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWURDS01IdmFGcU1JZ21OQXdTempaZ0JYQXpFSEhnQ3RRdDM5ZjJMd2F4aWxIUWMxTVZjeW1HOGhmWU1lSnZSQ0FtWGJGTEV5a0x6WFNaUE9lNDZtU3RzdVdyQTh5anJCS0dnV2tlLVhUSTRFX2tTWDgxbURRS0otX3lTb2pZcFpKYWZ5MWR6bXd5SWxJZS1naDE0UEV4anBJaTY2NHlqb2IwRzRjZ1p3cGd3?oc=5",
-          "pubDate": "Wed, 25 Nov 2026 08:00:00 GMT",
-          "source": "Kotak Neo",
+          "title": "Hindustan Zinc Limited Market Cap \u2013 NSE:HINDZINC",
+          "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE50ZzVFRlQyTFRXYXV1QnljUEtBRjBQSUFTVUozS2FPSjlXaHR6eW9rM3VLRHNGdkdqS3ZWWjVWUGtQV3BoSDdDT0VFeFRiR2Y3T25kb1FxQU4yZVZoTnRjV2tTcnJNWGh6ZDZoRF9ZdENrbGpBYjhZa0FIUQ?oc=5",
+          "pubDate": "Tue, 22 Dec 2026 12:11:59 GMT",
+          "source": "TradingView",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
@@ -3935,6 +4081,17 @@
           "symbol": "HINDZINC"
         },
         {
+          "title": "Hindustan Zinc and MCX Shares Fall as Silver Hits 14-Month Low Amid Dollar Strength and Tariff Concerns",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWURDS01IdmFGcU1JZ21OQXdTempaZ0JYQXpFSEhnQ3RRdDM5ZjJMd2F4aWxIUWMxTVZjeW1HOGhmWU1lSnZSQ0FtWGJGTEV5a0x6WFNaUE9lNDZtU3RzdVdyQTh5anJCS0dnV2tlLVhUSTRFX2tTWDgxbURRS0otX3lTb2pZcFpKYWZ5MWR6bXd5SWxJZS1naDE0UEV4anBJaTY2NHlqb2IwRzRjZ1p3cGd3?oc=5",
+          "pubDate": "Wed, 25 Nov 2026 08:00:00 GMT",
+          "source": "Kotak Neo",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "HINDZINC"
+        },
+        {
           "title": "Hindustan Zinc shares pare gains after 4% rally on strong Q2; what are the headwinds ahead?",
           "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPTHg1RXBRV2Rja0RRckVXdlJLeWp4dEJXYUpVanplOG5ZNFQtcmFucWdYYkFFSnlYbDRQTFVrYnlKS2FpMVBpMjRERC04NmhQUVRWS1lDMnRXWG41Uzg5UHg0a1NiUXRKMVpFTER5ZXNHQ3BnUlFhYVo0QXZHaHgxRWJlRGp0dkxGU1BPcGZ0SG4xZjRzQ1l1YjQxUzNTNXpMNnFPRFpEX0hKYkJ5N2ZvU05PVHlNUkJDZ0UwYnlCZ0N0cjFSOTRMNWRRQjF1MmFsODV5QWFDVmduQ0VuQ2NGYQ?oc=5",
           "pubDate": "Tue, 20 Oct 2026 07:00:00 GMT",
@@ -3943,17 +4100,6 @@
           "sentiment": "Bullish",
           "impact": "Medium",
           "reason": "Key signal(s): +rally.",
-          "symbol": "HINDZINC"
-        },
-        {
-          "title": "Hindustan Zinc shares fall 3% post-Q2 results; Motilal Oswal gives 'neutral' rating for Vedanta...",
-          "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOUUprc2pRbVdQMHh0UXBmUl9RZVp4TEhHblZISEk3LXBPTnhOUFp3cWQxZDdwUkJCT0VtY25BdVNHWUpVTDVKdmVkd1dLV1ZlMjlOc2Fwd3JhNGlrWFZIMzRjbUJKS09lR2VOc3A5MVBocWpLMXNiZmMxZ29RSTdaV2lZbXN2RFNzMmFoQzFwb1E3b1BmY3FMR3BlYTRJd21fakZoVmF3VFBvakxlVkZnc1ZaYlVOY04zZDhrTjFvTFJWMWRfOWdyVzVwRy1vRUo5TDlIVXVjMzd4WlRkYlZVRUJVY0w2WlVsOGt4MTF3WmJvSGxDWnU2T2V3OTfSAYICQVVfeXFMUEJKMmpoSF9kQWRXOEM5aVlwWGpHQ3AtelNIRXdmdzBTdWluWVpEU2V2YkNNR0JQTlIwV2ZVMFB0VVhqdlRFUG5mMnFRTm1DZkQySWlmLUJRdzZYSndFZnc3c240TVhicW8yLVNMUk1HazN1TVlFa2tpbjMtd2R1cS11Z1RMakxnRzJfZE12cVUyNmZFOTRzMnZPSHU5WURZa21lRDF1SVpUSmEzOG9iNUYzNGRtOE9JbWZURVdYNDZmSlVFTG5qdkpMR2lBXzVyZmN6YUNRUUltLU1WSDBfREl0Yi1NREIteUlFRjgtOHNDSmRtOXYwMnRRX3o3MkJNTnRn?oc=5",
-          "pubDate": "Wed, 21 Oct 2026 07:00:00 GMT",
-          "source": "Moneycontrol.com",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
           "symbol": "HINDZINC"
         }
       ]
@@ -3967,6 +4113,17 @@
       "highImpactBearish": false,
       "highImpactBullish": false,
       "headlines": [
+        {
+          "title": "Shriram Finance Share Price - Live NSE: SHRIRAMFIN Stock Price & Chart",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0xN1FGVXR0dkdvclBYVVNyRlJoU0tDLWU1NlFPeUZ6RGsweEx4S2szNzZHdHJXRTJmWWRQVk4yTUxOdHdXelRMN0hfSHZmbnZmQnVvRkxNZ0Q4UE1UR1V6LWZxeUpmcnpjZmdqRC1DRQ?oc=5",
+          "pubDate": "Tue, 22 Dec 2026 23:01:53 GMT",
+          "source": "Upstox",
+          "score": 0.0,
+          "sentiment": "Neutral",
+          "impact": "Low",
+          "reason": "Informational sector/company update with muted directional catalyst.",
+          "symbol": "SHRIRAMFIN"
+        },
         {
           "title": "Shriram Finance Bonus Shares: Check Bonus History, Ratio Announcement, Record Record & Bonus Date",
           "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBrRm84Y0hDTVZ6c2lReFlSZTA5dk00V213XzdxMnBETDBUSS1YamM4aXVmNXhOaEJHay1KQVMzUzV3cFFwUTFheE93Q0JjLUxUY2w0Zm1SeXAxWXFjWDQ2aW1OMXRzZXBMSVpwd2dvRlRFcTlCREo0bEFXd0pGQQ?oc=5",
@@ -3994,17 +4151,6 @@
           "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPRFZmY3VIUl9NUEtHZlFkelppOGQyc1ROY3ZIWEFUdDBEdFhQQjl6amZ4REZTMVE5WWlSUFBTc25nQS05T3VqOFlGYWdfdl9QY2lYVzZIdS1ld0lFSXh2RXlicDBMVWRMbVpINWhhUEh4QVZlZjZEb2tZY0tFUFZUcTVLY18tOVRIOEE1MlotTHlyQlN2WEtJVWpVR1c0WjlpUWhYdUFKVVNZVC1Rbk1zbEtpLVZPOU9qRzdtZnl6VXBQSTM0dTdLeXNmSTBRYWZTaEY0Z2l5cHJ3Yk5hQWRkMXlVU0tZb0lCQUhRdFhRZ25IT2_SAfoBQVVfeXFMTUFfYXRyWDNqbzZPRi16bTE5di1ncnFkZXVGSVh6ZVprQWNrLXVrbi1sYVVQc2YwSk5pOGxTa3BnZEhCNi1ScDFkTTFlLVIwUHowQl9TNExKR1lzN2NITXNldWJjSENmUjh2RDhqeERUaHhIbzJ1eWF1UVkzV1FMVFBKUVRweDhUYUpkOXppUDlxd2huNFE5MEhJMUN6MXRaWllLMlZZX1FiQnFXUzZzOU1Xcjh5b055ZVpYNy02YzRDb2c3YnRJby1pMkdBdTktNEdoNzZudG1BaFNWRExGVWhMelp3U2dWREJaRDBRWldTa0tMcXY3YlVXZw?oc=5",
           "pubDate": "Thu, 05 Nov 2026 08:00:00 GMT",
           "source": "BusinessLine",
-          "score": 0.0,
-          "sentiment": "Neutral",
-          "impact": "Low",
-          "reason": "Informational sector/company update with muted directional catalyst.",
-          "symbol": "SHRIRAMFIN"
-        },
-        {
-          "title": "Shriram Finance Share Fall 4% over Slow Growth Outlook",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNV2VnYVVCbXU4NW1DbUVSVjBXS1ExN3ZZeFJpTjgwQm9KRGllek5McnM2RWlZNjhEazVOTDZjVnlQN3czRXBWMkIzUUp3MUUxOWVOWXVkeWVrbkgtWDdQcGtZVDF2ajlxNTJ4VTFGY3F5eE12djNPeXBObmV6MVhwVlNHUVpMc3RTcl9n?oc=5",
-          "pubDate": "Fri, 27 Nov 2026 08:00:00 GMT",
-          "source": "Equitypandit",
           "score": 0.0,
           "sentiment": "Neutral",
           "impact": "Low",
