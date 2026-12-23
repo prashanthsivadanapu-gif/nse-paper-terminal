@@ -1,4 +1,4 @@
-name: Refresh NSE Top 50 Data (Every 30m)
+name: Refresh NSE Top 50 Data & News (Every 30m)
 
 on:
   schedule:
@@ -27,10 +27,13 @@ jobs:
       - name: Fetch NSE quotes, 3M OHLCV & Top 50 market-cap rankings
         run: python scripts/fetch_nse_data.py
 
-      - name: Commit updated data/nse_data.json
+      - name: Run Global, Sector & Stock News Intelligence Agent
+        run: python scripts/fetch_news.py
+
+      - name: Commit updated data/nse_data.json & data/news_intel.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/nse_data.json
-          git diff --staged --quiet || git commit -m "chore: 30m NSE Top 50 data refresh"
+          git add data/nse_data.json data/news_intel.json
+          git diff --staged --quiet || git commit -m "chore: 30m NSE prices & news intelligence refresh"
           git push
