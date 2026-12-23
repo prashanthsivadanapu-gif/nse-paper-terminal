@@ -445,6 +445,29 @@
 
         <label class="flex items-start justify-between gap-4 cursor-pointer">
           <div>
+            <div class="text-sm font-medium text-white">High-Conviction News Catalyst Auto-Buy &amp; Swap</div>
+            <div class="text-xs text-slate-400">Auto-buys only when a stock hits High-Impact Bullish news (Δ ≥ +3.5 pts), Score ≥ 78, RSI ≤ 68, &amp; Uptrend. Uses cash first; only swaps the weakest non-winning holding (excluding active trailing stops) if the new idea scores ≥ +15 pts higher with Δ ≥ +4.0 pts (max 1 swap/day).</div>
+          </div>
+          <input id="rule-news-autobuy" type="checkbox" class="mt-1 w-4 h-4 accent-teal-500">
+        </label>
+
+        <div class="pt-2 border-t border-slate-800 space-y-2">
+          <label class="flex items-start justify-between gap-4 cursor-pointer">
+            <div>
+              <div class="text-sm font-medium text-white">Sideways Time-Stop (Max Holding Window)</div>
+              <div class="text-xs text-slate-400">Auto-exits stagnant positions held beyond this window if profit is still below +1.0× ATR (active trailing-stop winners keep running).</div>
+            </div>
+            <input id="rule-timestop" type="checkbox" class="mt-1 w-4 h-4 accent-teal-500">
+          </label>
+          <div class="flex items-center justify-between text-xs text-slate-300">
+            <span>Max Hold Window (Calendar Days)</span>
+            <span id="timestop-days-val" class="font-mono-num text-amber-400 font-semibold">21 days (~15 trading)</span>
+          </div>
+          <input id="rule-timestop-days" type="range" min="10" max="45" step="1" value="21" class="w-full accent-teal-500">
+        </div>
+
+        <label class="flex items-start justify-between gap-4 cursor-pointer">
+          <div>
             <div class="text-sm font-medium text-white">Deduct NSE Delivery Statutory Charges (0.115%)</div>
             <div class="text-xs text-slate-400">Applies realistic STT (0.10%) + NSE/SEBI/Stamp/GST (~0.015%) on executed sells.</div>
           </div>
@@ -769,6 +792,10 @@
           autoExit: true,
           trailingStop: true,
           autoRotate: true,
+          useNewsFeed: true,
+          newsAutoBuy: true,
+          timeStopEnabled: true,
+          maxHoldDays: 21,
           applyCharges: true,
           ddLimitPct: 5.0,
           pollSec: 1800
@@ -785,7 +812,13 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.universe) && parsed.universe.length > 0) {
-            if (parsed.rules && typeof parsed.rules.autoRotate === "undefined") parsed.rules.autoRotate = true;
+            if (parsed.rules) {
+              if (typeof parsed.rules.autoRotate === "undefined") parsed.rules.autoRotate = true;
+              if (typeof parsed.rules.useNewsFeed === "undefined") parsed.rules.useNewsFeed = true;
+              if (typeof parsed.rules.newsAutoBuy === "undefined") parsed.rules.newsAutoBuy = true;
+              if (typeof parsed.rules.timeStopEnabled === "undefined") parsed.rules.timeStopEnabled = true;
+              if (typeof parsed.rules.maxHoldDays === "undefined") parsed.rules.maxHoldDays = 21;
+            }
             return parsed;
           }
         }
@@ -955,13 +988,23 @@
           }
         }
 
-        // Auto-sell on Target or Stop-Loss
+        // Auto-sell on Target, Stop-Loss, or Sideways Time-Stop
         if (state.rules.autoExit) {
           if (p.ltp >= p.target) {
             closePosition(i, p.ltp, "AUTO-TARGET", `Target ₹${p.target.toFixed(2)} hit — auto-sold`);
           } else if (p.ltp <= p.stopLoss) {
             const lbl = p.trailingActive ? "Trailing Stop" : "Initial Stop";
             closePosition(i, p.ltp, "AUTO-STOP", `${lbl} ₹${p.stopLoss.toFixed(2)} breached — auto-sold`);
+          } else if (state.rules.timeStopEnabled !== false && !p.trailingActive && p.openedAt) {
+            const openedMs = Date.parse(String(p.openedAt).replace(" IST", " GMT+0530").replace(" ", "T"));
+            const maxDays = Number(state.rules.maxHoldDays || 21);
+            if (!Number.isNaN(openedMs)) {
+              const heldDays = (Date.now() - openedMs) / (1000 * 60 * 60 * 24);
+              const stagnant = p.ltp < p.entry + 1.0 * (p.atr14 || 0);
+              if (heldDays >= maxDays && stagnant) {
+                closePosition(i, p.ltp, "AUTO-TIME-STOP", `Held ${Math.floor(heldDays)} days (≥${maxDays}d limit) below +1×ATR — freed stagnant capital`);
+              }
+            }
           }
         }
       }
@@ -1602,6 +1645,13 @@
       document.getElementById("rule-trailing").checked = state.rules.trailingStop;
       document.getElementById("rule-auto-rotate").checked = Boolean(state.rules.autoRotate);
       const nfEl = document.getElementById("rule-news-feed"); if (nfEl) nfEl.checked = state.rules.useNewsFeed !== false;
+      const nabEl = document.getElementById("rule-news-autobuy"); if (nabEl) nabEl.checked = state.rules.newsAutoBuy !== false;
+      const tsEl = document.getElementById("rule-timestop"); if (tsEl) tsEl.checked = state.rules.timeStopEnabled !== false;
+      const tsdEl = document.getElementById("rule-timestop-days");
+      const maxD = Number(state.rules.maxHoldDays || 21);
+      if (tsdEl) tsdEl.value = String(maxD);
+      const tsvEl = document.getElementById("timestop-days-val");
+      if (tsvEl) tsvEl.textContent = `${maxD} days (~${Math.round(maxD * 5 / 7)} trading)`;
       document.getElementById("rule-charges").checked = state.rules.applyCharges;
       document.getElementById("rule-dd-limit").value = state.rules.ddLimitPct;
       document.getElementById("dd-limit-val").textContent = `−${Number(state.rules.ddLimitPct).toFixed(1)}%`;
@@ -1620,9 +1670,13 @@
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ["portfolio", "scanner", "ledger", "rules"].forEach(t => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+      ["portfolio", "scanner", "ledger", "news", "rules"].forEach(t => {
+        const el = document.getElementById("tab-" + t);
+        if (el) el.classList.toggle("hidden", t !== tabName);
       });
+      if (tabName === "news" && typeof renderNewsTab === "function") {
+        renderNewsTab();
+      }
       document.querySelectorAll(".nav-tab").forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.classList.toggle("tab-active", active);
@@ -1888,6 +1942,26 @@
         saveState();
         renderHeaderAndKPIs();
         showToast(state.rules.autoRotate ? "Auto-Rotate Cash enabled for future exits." : "Auto-Rotate Cash disabled — freed proceeds stay in cash.", "teal");
+      });
+      const nabEv = document.getElementById("rule-news-autobuy");
+      if (nabEv) nabEv.addEventListener("change", e => {
+        state.rules.newsAutoBuy = e.target.checked;
+        saveState();
+        showToast(state.rules.newsAutoBuy ? "High-Conviction News Auto-Buy & Swap enabled." : "High-Conviction News Auto-Buy paused.", "teal");
+      });
+      const tsEv = document.getElementById("rule-timestop");
+      if (tsEv) tsEv.addEventListener("change", e => {
+        state.rules.timeStopEnabled = e.target.checked;
+        saveState();
+        showToast(state.rules.timeStopEnabled ? "Sideways Time-Stop enabled." : "Sideways Time-Stop disabled — holds until SL/Target.", "amber");
+      });
+      const tsdEv = document.getElementById("rule-timestop-days");
+      if (tsdEv) tsdEv.addEventListener("input", e => {
+        const d = Number(e.target.value || 21);
+        state.rules.maxHoldDays = d;
+        const tsv = document.getElementById("timestop-days-val");
+        if (tsv) tsv.textContent = `${d} days (~${Math.round(d * 5 / 7)} trading)`;
+        saveState();
       });
       document.getElementById("rule-charges").addEventListener("change", e => { state.rules.applyCharges = e.target.checked; saveState(); });
       document.getElementById("btn-rotate-now").addEventListener("click", () => {
@@ -2930,7 +3004,116 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         renderNewsTab();
         renderHoldings();
         renderScanner();
+        if (state.rules && state.rules.newsAutoBuy !== false && state.rules.useNewsFeed !== false) {
+          evaluateHighConvictionNewsBuy();
+        }
       }
+    }
+
+    function evaluateHighConvictionNewsBuy() {
+      if (!newsIntel || !newsIntel.stocks || state.ddBreakerTripped) return false;
+      const heldSyms = new Set(state.positions.map(p => p.symbol));
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const alreadySwappedToday = (state.ledger || []).some(e =>
+        (e.type === "NEWS-SWAP-SELL" || e.type === "NEWS-AUTO-BUY") && String(e.time || "").includes(new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" }))
+      );
+
+      // Build ultra-strict catalyst candidates
+      const cands = [];
+      for (const s of state.universe) {
+        if (heldSyms.has(s.symbol)) continue;
+        const ni = newsIntel.stocks[s.symbol];
+        if (!ni || ni.highImpactBearish) continue;
+        const highBull = (ni.headlines || []).find(h => h.sentiment === "Bullish" && String(h.impact).toLowerCase() === "high");
+        const delta = Number(ni.netDelta || 0);
+        if (!highBull || delta < 3.5) continue;
+        const adjScore = Number(s.score || 0) + Math.min(6, Math.max(-6, delta));
+        if (adjScore < 78.0) continue;
+        if (Number(s.rsi14 || 0) > 68) continue;
+        if (s.regime === "Downtrend" || s.regime === "Oversold Bounce") continue;
+        cands.push({ stock: s, delta, adjScore, headline: highBull.title, source: highBull.source || "News" });
+      }
+      if (!cands.length) return false;
+      cands.sort((a, b) => (b.adjScore - a.adjScore) || (b.delta - a.delta));
+      const best = cands[0];
+
+      // Path A: Deploy free cash directly (no selling needed)
+      const maxQtyCash = Math.floor((state.cash * 0.96) / best.stock.ltp);
+      if (state.cash >= 1500 && maxQtyCash >= 1 && !alreadySwappedToday) {
+        const qty = maxQtyCash;
+        const cost = Number((qty * best.stock.ltp).toFixed(2));
+        const sl = Math.max(1, Number((best.stock.ltp - 2.0 * best.stock.atr14).toFixed(2)));
+        const tgt = Number((best.stock.ltp + 4.0 * best.stock.atr14).toFixed(2));
+        state.cash = Number((state.cash - cost).toFixed(2));
+        state.positions.push({
+          id: "pos_" + best.stock.symbol + "_" + Date.now(),
+          symbol: best.stock.symbol, company: best.stock.company, sector: best.stock.sector,
+          qty, entry: best.stock.ltp, ltp: best.stock.ltp, hwm: best.stock.ltp,
+          atr14: best.stock.atr14, stopLoss: sl, initialStop: sl, target: tgt,
+          trailingActive: false, openedAt: nowIST()
+        });
+        state.ledger.unshift({
+          id: "nbuy_" + Date.now() + "_" + best.stock.symbol,
+          time: nowIST(), type: "NEWS-AUTO-BUY", symbol: best.stock.symbol,
+          qty, price: best.stock.ltp, charges: 0, pnl: 0,
+          note: `High-Impact Bullish Catalyst (+${best.delta.toFixed(1)} Δ, Adj Score ${best.adjScore.toFixed(1)}, RSI ${best.stock.rsi14.toFixed(1)}) — "${best.headline}" (${best.source})`
+        });
+        saveState();
+        renderAll();
+        showToast(`NEWS AUTO-BUY: ${qty} ${best.stock.symbol} @ ₹${best.stock.ltp.toFixed(2)} (Catalyst +${best.delta.toFixed(1)} Δ)`, "emerald");
+        return true;
+      }
+
+      // Path B: Swap weakest non-winning holding only under extreme conviction (Δ ≥ +4.0 & score gap ≥ +15)
+      if (best.delta < 4.0 || alreadySwappedToday) return false;
+      const eligibleWeak = state.positions
+        .map((p, idx) => {
+          const u = state.universe.find(x => x.symbol === p.symbol);
+          const pnlPct = ((p.ltp - p.entry) / p.entry) * 100;
+          const uNi = newsIntel.stocks[p.symbol];
+          const uDelta = uNi ? Number(uNi.netDelta || 0) : 0;
+          const effScore = (u ? Number(u.score || 0) : 60) + Math.min(6, Math.max(-6, uDelta));
+          return { p, idx, pnlPct, effScore };
+        })
+        .filter(x => !x.p.trailingActive && x.pnlPct < 3.0)
+        .sort((a, b) => (a.effScore - b.effScore) || (a.pnlPct - b.pnlPct));
+      if (!eligibleWeak.length) return false;
+      const weakest = eligibleWeak[0];
+      if ((best.adjScore - weakest.effScore) < 15.0) return false;
+
+      // Execute swap (sell weakest, buy catalyst)
+      const prevAutoRotate = state.rules.autoRotate;
+      state.rules.autoRotate = false; // prevent double auto-rotate
+      closePosition(
+        weakest.idx, weakest.p.ltp, "NEWS-SWAP-SELL",
+        `Replaced for extreme-conviction catalyst ${best.stock.symbol} (Score ${best.adjScore.toFixed(1)} vs ${weakest.effScore.toFixed(1)}, +${(best.adjScore - weakest.effScore).toFixed(1)} pt edge)`
+      );
+      state.rules.autoRotate = prevAutoRotate;
+
+      const qty = Math.floor((state.cash * 0.96) / best.stock.ltp);
+      if (qty >= 1) {
+        const cost = Number((qty * best.stock.ltp).toFixed(2));
+        const sl = Math.max(1, Number((best.stock.ltp - 2.0 * best.stock.atr14).toFixed(2)));
+        const tgt = Number((best.stock.ltp + 4.0 * best.stock.atr14).toFixed(2));
+        state.cash = Number((state.cash - cost).toFixed(2));
+        state.positions.push({
+          id: "pos_" + best.stock.symbol + "_" + Date.now(),
+          symbol: best.stock.symbol, company: best.stock.company, sector: best.stock.sector,
+          qty, entry: best.stock.ltp, ltp: best.stock.ltp, hwm: best.stock.ltp,
+          atr14: best.stock.atr14, stopLoss: sl, initialStop: sl, target: tgt,
+          trailingActive: false, openedAt: nowIST()
+        });
+        state.ledger.unshift({
+          id: "nswap_" + Date.now() + "_" + best.stock.symbol,
+          time: nowIST(), type: "NEWS-AUTO-BUY", symbol: best.stock.symbol,
+          qty, price: best.stock.ltp, charges: 0, pnl: 0,
+          note: `Swapped from ${weakest.p.symbol} (+${(best.adjScore - weakest.effScore).toFixed(1)} pts edge) · Catalyst (+${best.delta.toFixed(1)} Δ) — "${best.headline}"`
+        });
+        showToast(`NEWS SWAP: Sold ${weakest.p.symbol} → Bought ${qty} ${best.stock.symbol} @ ₹${best.stock.ltp.toFixed(2)}`, "emerald");
+      }
+      saveState();
+      renderAll();
+      return true;
     }
 
     function sentBadge(sent) {
