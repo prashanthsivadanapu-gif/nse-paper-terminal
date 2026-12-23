@@ -71,7 +71,7 @@ def safe_num(val, scale=1.0, ndigits=2):
         return None
 
 
-def pick_row(df, candidates):
+def pick_row(df, candidates, scale=1e7, ndigits=2):
     if df is None or df.empty:
         return {}
     idx_map = {str(k).strip().lower(): k for k in df.index}
@@ -82,7 +82,7 @@ def pick_row(df, candidates):
             out = {}
             for col in df.columns:
                 yr = str(col)[:4]
-                v = safe_num(row.get(col), scale=1e7, ndigits=2)  # INR Crores
+                v = safe_num(row.get(col), scale=scale, ndigits=ndigits)
                 if v is not None:
                     out[yr] = v
             if out:
@@ -90,70 +90,188 @@ def pick_row(df, candidates):
     return {}
 
 
-def compute_cf_score(cfo_pat, fcf_margin, roe_pct, debt_eq, fcf_yield, pe, is_fin=False):
-    score = 50.0
-    # 40% weight on Cash Flows (inordinate importance!)
+def pct_cagr(series_dict, years_asc):
+    if not series_dict or len(years_asc) < 2:
+        return None
+    vals = [(y, series_dict.get(y)) for y in years_asc if series_dict.get(y) is not None]
+    if len(vals) < 2:
+        return None
+    y0, v0 = vals[0]
+    y1, v1 = vals[-1]
+    n = max(1, int(y1) - int(y0))
+    if v0 <= 0 or v1 <= 0:
+        return None
+    return round(((v1 / v0) ** (1.0 / n) - 1.0) * 100.0, 2)
+
+
+def pct_yoy(series_dict, years_asc):
+    if not series_dict or len(years_asc) < 2:
+        return None
+    vals = [series_dict.get(y) for y in years_asc if series_dict.get(y) is not None]
+    if len(vals) < 2:
+        return None
+    prev, curr = vals[-2], vals[-1]
+    if prev is None or prev == 0 or curr is None:
+        return None
+    return round((curr - prev) / abs(prev) * 100.0, 2)
+
+
+def compute_balanced_score(
+    rev_cagr, rev_yoy, pat_cagr, pat_yoy, margin_delta,
+    cfo_pat, fcf_margin, fcf_yield,
+    roe_pct, debt_eq, pe, forward_pe, div_yield,
+    is_fin=False
+):
+    """
+    Balanced Shareholder-Return Score (100 pts max):
+      - Growth & Positive Delta:   35 pts  (Rewards real expansion & accelerating momentum)
+      - Cash Flow Quality:         25 pts  (Real earnings backing, cannot carry stagnant firms alone)
+      - Returns & Balance Sheet:   20 pts  (ROE + leverage sanity)
+      - Valuation vs Growth (PEG): 20 pts  (Penalizes high P/E on low growth!)
+    """
+    # 1. Growth & Positive Delta (0..35)
+    g_score = 12.0
+    eff_rev_g = rev_yoy if rev_yoy is not None else rev_cagr
+    eff_pat_g = pat_yoy if pat_yoy is not None else pat_cagr
+    if eff_rev_g is not None:
+        if eff_rev_g >= 20:
+            g_score += 9
+        elif eff_rev_g >= 14:
+            g_score += 6.5
+        elif eff_rev_g >= 9:
+            g_score += 3
+        elif eff_rev_g >= 4:
+            g_score -= 1
+        else:
+            g_score -= 6
+    if eff_pat_g is not None:
+        if eff_pat_g >= 22:
+            g_score += 9
+        elif eff_pat_g >= 15:
+            g_score += 6
+        elif eff_pat_g >= 10:
+            g_score += 2.5
+        elif eff_pat_g >= 4:
+            g_score -= 1.5
+        else:
+            g_score -= 6
+    # Positive / negative momentum delta (acceleration vs multi-year trend)
+    if rev_yoy is not None and rev_cagr is not None:
+        delta = rev_yoy - rev_cagr
+        if delta >= 4:
+            g_score += 3.5
+        elif delta >= 1.5:
+            g_score += 1.5
+        elif delta <= -4:
+            g_score -= 3.5
+    if margin_delta is not None:
+        if margin_delta >= 1.5:
+            g_score += 2.5
+        elif margin_delta >= 0.3:
+            g_score += 1.0
+        elif margin_delta <= -1.5:
+            g_score -= 2.5
+    g_score = round(max(0.0, min(35.0, g_score)), 1)
+
+    # 2. Cash Flow Quality (0..25)
+    cf_score = 12.5
     if not is_fin:
         if cfo_pat is not None:
-            if cfo_pat >= 1.1:
-                score += 16
+            if cfo_pat >= 1.05:
+                cf_score += 5.5
             elif cfo_pat >= 0.85:
-                score += 11
+                cf_score += 3.5
             elif cfo_pat >= 0.6:
-                score += 4
+                cf_score += 0.5
             else:
-                score -= 10
+                cf_score -= 5.0
         if fcf_margin is not None:
             if fcf_margin >= 15:
-                score += 14
+                cf_score += 4.0
             elif fcf_margin >= 8:
-                score += 9
-            elif fcf_margin >= 3:
-                score += 4
+                cf_score += 2.5
+            elif fcf_margin >= 2:
+                cf_score += 0.5
             else:
-                score -= 6
+                cf_score -= 3.5
         if fcf_yield is not None:
             if fcf_yield >= 4.0:
-                score += 10
+                cf_score += 3.0
             elif fcf_yield >= 2.0:
-                score += 6
-            elif fcf_yield >= 1.0:
-                score += 2
+                cf_score += 1.5
             elif fcf_yield < 0:
-                score -= 6
+                cf_score -= 2.5
     else:
-        # Banks/NBFCs/Insurance: CFO is distorted by loan book growth, emphasize ROE & valuation
+        # Banks/NBFCs/Insurance: substitute capital-efficiency & ROE stability proxy
         if roe_pct is not None:
-            score += min(22, max(-8, (roe_pct - 10) * 2.2))
+            cf_score = 12.5 + min(10.0, max(-6.0, (roe_pct - 12.0) * 1.3))
+    cf_score = round(max(0.0, min(25.0, cf_score)), 1)
 
-    # 20% Balance Sheet & Returns
-    if roe_pct is not None and not is_fin:
+    # 3. Returns & Balance Sheet (0..20)
+    bs_score = 10.0
+    if roe_pct is not None:
         if roe_pct >= 20:
-            score += 10
-        elif roe_pct >= 14:
-            score += 6
-        elif roe_pct < 8:
-            score -= 6
+            bs_score += 6.0
+        elif roe_pct >= 15:
+            bs_score += 4.0
+        elif roe_pct >= 11:
+            bs_score += 1.5
+        else:
+            bs_score -= 3.5
     if not is_fin and debt_eq is not None:
         if debt_eq <= 0.25:
-            score += 8
-        elif debt_eq <= 0.8:
-            score += 3
+            bs_score += 4.0
+        elif debt_eq <= 0.7:
+            bs_score += 1.5
         elif debt_eq > 1.5:
-            score -= 8
+            bs_score -= 4.5
+    elif is_fin:
+        bs_score += 2.0  # neutral baseline for leverage-model lenders
+    bs_score = round(max(0.0, min(20.0, bs_score)), 1)
 
-    # 20% Valuation sanity
-    if pe is not None and pe > 0:
-        if pe <= 18:
-            score += 10
-        elif pe <= 28:
-            score += 5
-        elif pe <= 45:
-            score += 0
-        elif pe > 65:
-            score -= 8
+    # 4. Valuation vs Growth / PEG Sanity (0..20)
+    v_score = 10.0
+    use_pe = forward_pe if (forward_pe and forward_pe > 0) else pe
+    ref_growth = None
+    if eff_pat_g is not None and eff_rev_g is not None:
+        ref_growth = max(2.0, (eff_pat_g * 0.6 + eff_rev_g * 0.4))
+    elif eff_pat_g is not None:
+        ref_growth = max(2.0, eff_pat_g)
+    elif eff_rev_g is not None:
+        ref_growth = max(2.0, eff_rev_g)
 
-    return round(max(10, min(98, score)), 1)
+    if use_pe is not None and use_pe > 0:
+        if ref_growth is not None:
+            peg = use_pe / max(3.0, ref_growth)
+            if peg <= 1.2:
+                v_score += 9.0
+            elif peg <= 1.8:
+                v_score += 5.5
+            elif peg <= 2.5:
+                v_score += 1.5
+            elif peg <= 3.5:
+                v_score -= 3.5
+            else:
+                v_score -= 7.5
+        else:
+            if use_pe <= 18:
+                v_score += 6.0
+            elif use_pe <= 28:
+                v_score += 2.0
+            elif use_pe > 45:
+                v_score -= 4.0
+    if div_yield is not None and div_yield >= 2.5:
+        v_score += 1.5
+    v_score = round(max(0.0, min(20.0, v_score)), 1)
+
+    total = round(max(10.0, min(98.0, g_score + cf_score + bs_score + v_score)), 1)
+    breakdown = {
+        "growthDelta": g_score,
+        "cashFlow": cf_score,
+        "balanceSheet": bs_score,
+        "valuation": v_score,
+    }
+    return total, breakdown
 
 
 def fetch_one(symbol, company="", sector=""):
@@ -165,9 +283,7 @@ def fetch_one(symbol, company="", sector=""):
     except Exception:
         info = {}
 
-    fin = pd.DataFrame()
-    bs = pd.DataFrame()
-    cf = pd.DataFrame()
+    fin, bs, cf = pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
     try:
         fin = tk.income_stmt
     except Exception:
@@ -185,15 +301,20 @@ def fetch_one(symbol, company="", sector=""):
         list({str(c)[:4] for df in (fin, bs, cf) if df is not None and not df.empty for c in df.columns}),
         reverse=True,
     )[:5]
+    years_asc = sorted(years)
 
     pnl = {
         "revenue": pick_row(fin, ["Total Revenue", "Operating Revenue"]),
+        "grossProfit": pick_row(fin, ["Gross Profit"]),
         "ebitda": pick_row(fin, ["EBITDA", "Normalized EBITDA"]),
         "ebit": pick_row(fin, ["EBIT", "Operating Income"]),
+        "interestExpense": pick_row(fin, ["Interest Expense", "Interest Expense Non Operating"]),
         "pat": pick_row(fin, ["Net Income", "Net Income Common Stockholders"]),
     }
     balance = {
         "totalAssets": pick_row(bs, ["Total Assets"]),
+        "currentAssets": pick_row(bs, ["Current Assets"]),
+        "currentLiabilities": pick_row(bs, ["Current Liabilities"]),
         "totalEquity": pick_row(bs, ["Stockholders Equity", "Total Equity Gross Minority Interest", "Common Stock Equity"]),
         "totalDebt": pick_row(bs, ["Total Debt", "Long Term Debt"]),
         "cash": pick_row(bs, ["Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"]),
@@ -203,14 +324,47 @@ def fetch_one(symbol, company="", sector=""):
         "capex": pick_row(cf, ["Capital Expenditure"]),
         "fcf": pick_row(cf, ["Free Cash Flow"]),
         "dividends": pick_row(cf, ["Cash Dividends Paid"]),
+        "buybacks": pick_row(cf, ["Repurchase Of Capital Stock", "Common Stock Payments"]),
     }
 
-    # Derive FCF if yfinance didn't return it directly
     if not cashflow["fcf"] and cashflow["cfo"]:
         for y, cfo_v in cashflow["cfo"].items():
             cap_v = cashflow["capex"].get(y, 0.0)
-            # yfinance CapEx is usually negative
             cashflow["fcf"][y] = round(cfo_v + (cap_v if cap_v < 0 else -cap_v), 2)
+
+    # Derived margins per year
+    ebitda_margins = {}
+    net_margins = {}
+    for y in years_asc:
+        rv = pnl["revenue"].get(y)
+        eb = pnl["ebitda"].get(y)
+        pt = pnl["pat"].get(y)
+        if rv and rv > 0:
+            if eb is not None:
+                ebitda_margins[y] = round(eb / rv * 100.0, 2)
+            if pt is not None:
+                net_margins[y] = round(pt / rv * 100.0, 2)
+    pnl["ebitdaMargin"] = ebitda_margins
+    pnl["netMargin"] = net_margins
+
+    rev_cagr = pct_cagr(pnl["revenue"], years_asc)
+    rev_yoy = pct_yoy(pnl["revenue"], years_asc)
+    pat_cagr = pct_cagr(pnl["pat"], years_asc)
+    pat_yoy = pct_yoy(pnl["pat"], years_asc)
+
+    # Live yfinance quarterly growth fallback if annual is sparse
+    yf_rev_g = safe_num(info.get("revenueGrowth"), scale=0.01, ndigits=2)
+    yf_earn_g = safe_num(info.get("earningsGrowth"), scale=0.01, ndigits=2)
+    if rev_yoy is None and yf_rev_g is not None:
+        rev_yoy = yf_rev_g
+    if pat_yoy is None and yf_earn_g is not None:
+        pat_yoy = yf_earn_g
+
+    margin_delta = None
+    if len(years_asc) >= 2:
+        m_vals = [ebitda_margins.get(y) for y in years_asc if ebitda_margins.get(y) is not None]
+        if len(m_vals) >= 2:
+            margin_delta = round(m_vals[-1] - m_vals[-2], 2)
 
     latest_yr = years[0] if years else None
     rev_l = pnl["revenue"].get(latest_yr) if latest_yr else None
@@ -225,22 +379,76 @@ def fetch_one(symbol, company="", sector=""):
 
     ltp = safe_num(info.get("currentPrice") or info.get("regularMarketPrice"))
     pe = safe_num(info.get("trailingPE"))
+    forward_pe = safe_num(info.get("forwardPE"))
     pb = safe_num(info.get("priceToBook"))
     ev_ebitda = safe_num(info.get("enterpriseToEbitda"))
     roe = safe_num(info.get("returnOnEquity"), scale=0.01, ndigits=2)
     div_yield = safe_num(info.get("dividendYield"), scale=0.01 if (info.get("dividendYield") or 0) < 0.5 else 1.0, ndigits=2)
     debt_eq = safe_num(info.get("debtToEquity"), scale=100.0, ndigits=2)
     op_margin = safe_num(info.get("operatingMargins"), scale=0.01, ndigits=2)
-    rev_growth = safe_num(info.get("revenueGrowth"), scale=0.01, ndigits=2)
+    gross_margin = safe_num(info.get("grossMargins"), scale=0.01, ndigits=2)
 
     is_fin = any(k in (sector or info.get("sector") or "").lower() for k in ["bank", "nbfc", "financial", "insurance"])
-    f_score = compute_cf_score(cfo_pat, fcf_margin, roe, debt_eq, fcf_yield, pe, is_fin=is_fin)
+    f_score, breakdown = compute_balanced_score(
+        rev_cagr, rev_yoy, pat_cagr, pat_yoy, margin_delta,
+        cfo_pat, fcf_margin, fcf_yield,
+        roe, debt_eq, pe, forward_pe, div_yield,
+        is_fin=is_fin,
+    )
 
-    # Simple transparent Bear/Base/Bull valuation range anchored to live LTP & score
-    upside_base = round((f_score - 52) * 0.45 + 6, 1)
+    # Growth-anchored valuation estimate (avoids fake upside on stagnant cash cows!)
+    expected_eps_g = 6.0
+    if pat_yoy is not None and rev_yoy is not None:
+        expected_eps_g = max(-5.0, min(28.0, 0.55 * pat_yoy + 0.45 * rev_yoy))
+    elif rev_yoy is not None:
+        expected_eps_g = max(-5.0, min(25.0, rev_yoy))
+    dy = div_yield if (div_yield is not None and div_yield >= 0) else 0.0
+    val_rerate = (breakdown["valuation"] - 10.0) * 1.1  # -8% to +11% rerating adjustment
+    upside_base = round(max(-20.0, min(42.0, expected_eps_g + dy * 0.6 + val_rerate - 2.0)), 1)
+
     est_base = round(ltp * (1 + upside_base / 100), 1) if ltp else None
-    est_bull = round(ltp * (1 + (upside_base + 18) / 100), 1) if ltp else None
-    est_bear = round(ltp * (1 + (upside_base - 20) / 100), 1) if ltp else None
+    est_bull = round(ltp * (1 + (upside_base + 16) / 100), 1) if ltp else None
+    est_bear = round(ltp * (1 + (upside_base - 18) / 100), 1) if ltp else None
+
+    officers = []
+    for o in (info.get("companyOfficers") or [])[:5]:
+        nm = o.get("name")
+        tl = o.get("title")
+        if nm and tl:
+            officers.append({"name": str(nm), "title": str(tl)})
+
+    gov = {
+        "overallRisk": info.get("overallRisk"),
+        "auditRisk": info.get("auditRisk"),
+        "boardRisk": info.get("boardRisk"),
+        "compensationRisk": info.get("compensationRisk"),
+        "shareHolderRightsRisk": info.get("shareHolderRightsRisk"),
+    }
+    gov = {k: v for k, v in gov.items() if v is not None}
+
+    profile = {
+        "industry": info.get("industry") or "",
+        "businessSummary": info.get("longBusinessSummary") or "",
+        "website": info.get("website") or "",
+        "employees": info.get("fullTimeEmployees"),
+        "officers": officers,
+        "governanceRisks": gov,
+        "targetMeanPrice": safe_num(info.get("targetMeanPrice")),
+        "analystCount": info.get("numberOfAnalystOpinions"),
+        "recommendationKey": info.get("recommendationKey") or "",
+        "beta": safe_num(info.get("beta")),
+    }
+
+    growth_metrics = {
+        "revCagr": rev_cagr,
+        "revYoY": rev_yoy,
+        "patCagr": pat_cagr,
+        "patYoY": pat_yoy,
+        "marginDelta": margin_delta,
+        "yfRevGrowth": yf_rev_g,
+        "yfEarnGrowth": yf_earn_g,
+        "revAccelDelta": round(rev_yoy - rev_cagr, 2) if (rev_yoy is not None and rev_cagr is not None) else None,
+    }
 
     return {
         "symbol": symbol,
@@ -249,28 +457,55 @@ def fetch_one(symbol, company="", sector=""):
         "mcapCr": mcap_cr,
         "ltp": ltp,
         "pe": pe,
+        "forwardPe": forward_pe,
         "pb": pb,
         "evEbitda": ev_ebitda,
         "roe": roe,
         "debtEq": debt_eq,
+        "grossMargin": gross_margin,
         "opMargin": op_margin,
-        "revGrowth": rev_growth,
+        "revGrowth": rev_yoy,
         "divYield": div_yield,
         "cfoPatRatio": cfo_pat,
         "fcfMargin": fcf_margin,
         "fcfYield": fcf_yield,
         "fundamentalScore": f_score,
+        "scoreBreakdown": breakdown,
+        "growthMetrics": growth_metrics,
         "isFinancial": is_fin,
         "estBear": est_bear,
         "estBase": est_base,
         "estBull": est_bull,
         "estUpsidePct": upside_base,
+        "profile": profile,
         "years": years,
         "pnl": pnl,
         "balanceSheet": balance,
         "cashFlow": cashflow,
         "synced": bool(years or ltp),
     }
+
+
+def update_custom_index(symbol, company, sector, score, now_ist):
+    idx_path = "data/fundamentals_custom/index.json"
+    entries = []
+    if os.path.exists(idx_path):
+        try:
+            with open(idx_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            entries = data.get("items", []) if isinstance(data, dict) else []
+        except Exception:
+            entries = []
+    entries = [e for e in entries if e.get("symbol") != symbol]
+    entries.insert(0, {
+        "symbol": symbol,
+        "company": company,
+        "sector": sector,
+        "fundamentalScore": score,
+        "updatedAtIST": now_ist,
+    })
+    with open(idx_path, "w", encoding="utf-8") as f:
+        json.dump({"updatedAtIST": now_ist, "items": entries[:50]}, f, indent=2)
 
 
 def main():
@@ -285,10 +520,10 @@ def main():
         payload = {"updatedAtIST": now_ist, "symbol": custom_sym, "data": rec}
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2)
-        print(f"Wrote {out_path}")
+        update_custom_index(custom_sym, rec["company"], rec["sector"], rec["fundamentalScore"], now_ist)
+        print(f"Wrote {out_path} and updated index.json (score={rec['fundamentalScore']})")
         return
 
-    # Load dynamic Top 50 universe from data/nse_data.json if present
     universe = FALLBACK_TOP50
     if os.path.exists("data/nse_data.json"):
         try:
@@ -305,14 +540,15 @@ def main():
         try:
             rec = fetch_one(sym, comp, sec)
             records[sym] = rec
-            print(f"OK {sym}: score={rec['fundamentalScore']} cfo/pat={rec['cfoPatRatio']} fcfY={rec['fcfYield']}%")
+            print(f"OK {sym}: score={rec['fundamentalScore']} ({rec['scoreBreakdown']}) gY={rec['growthMetrics']['revYoY']}%")
         except Exception as exc:
             print(f"SKIP {sym}: {exc}", file=sys.stderr)
 
     os.makedirs("data", exist_ok=True)
     payload = {
         "updatedAtIST": now_ist,
-        "source": "GitHub Actions Fundamental Refresh (yfinance .NS Multi-Year Statements)",
+        "scoringModel": "Growth+Delta 35% | CashFlow 25% | BalanceSheet/ROE 20% | Valuation/PEG 20%",
+        "source": "GitHub Actions Fundamental Refresh (yfinance .NS Multi-Year Statements + Governance/Profile)",
         "count": len(records),
         "companies": records,
     }
