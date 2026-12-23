@@ -1,5 +1,5 @@
 {
-  "updatedAtIST": "23-Dec-2026 15:27 IST",
+  "updatedAtIST": "23-Dec-2026 17:26 IST",
   "scoringModel": "Growth+Delta 35% | CashFlow 25% | BalanceSheet/ROE 20% | Valuation/PEG 20%",
   "source": "GitHub Actions Fundamental Refresh (yfinance .NS Multi-Year Statements + Governance/Profile)",
   "count": 50,
@@ -8,11 +8,11 @@
       "symbol": "RELIANCE",
       "company": "Reliance Industries",
       "sector": "Energy",
-      "mcapCr": 1664367.0,
-      "ltp": 1229.9,
-      "pe": 20.27,
-      "forwardPe": 16.66,
-      "pb": 1.76,
+      "mcapCr": 1671269.0,
+      "ltp": 1235.0,
+      "pe": 20.39,
+      "forwardPe": 16.85,
+      "pb": 1.77,
       "evEbitda": 11.24,
       "roe": 8.76,
       "debtEq": 0.44,
@@ -22,7 +22,7 @@
       "divYield": 49.0,
       "cfoPatRatio": 2.38,
       "fcfMargin": 6.43,
-      "fcfYield": 4.16,
+      "fcfYield": 4.14,
       "fundamentalScore": 70.0,
       "scoreBreakdown": {
         "growthDelta": 23.5,
@@ -41,9 +41,9 @@
         "revAccelDelta": 3.28
       },
       "isFinancial": false,
-      "estBear": 1525.1,
-      "estBase": 1746.5,
-      "estBull": 1943.2,
+      "estBear": 1531.4,
+      "estBase": 1753.7,
+      "estBull": 1951.3,
       "estUpsidePct": 42.0,
       "profile": {
         "industry": "Oil & Gas Refining & Marketing",
@@ -206,10 +206,10 @@
       "symbol": "HDFCBANK",
       "company": "HDFC Bank",
       "sector": "Banking",
-      "mcapCr": 1332607.0,
-      "ltp": 863.3,
-      "pe": 18.87,
-      "forwardPe": 14.06,
+      "mcapCr": 1335231.0,
+      "ltp": 865.0,
+      "pe": 18.91,
+      "forwardPe": 14.09,
       "pb": 2.19,
       "evEbitda": null,
       "roe": 11.0,
@@ -220,7 +220,7 @@
       "divYield": 1.5,
       "cfoPatRatio": 1.59,
       "fcfMargin": 42.71,
-      "fcfYield": 8.0,
+      "fcfYield": 7.98,
       "fundamentalScore": 37.2,
       "scoreBreakdown": {
         "growthDelta": 6.0,
@@ -239,9 +239,9 @@
         "revAccelDelta": -22.22
       },
       "isFinancial": true,
-      "estBear": 707.9,
-      "estBase": 863.3,
-      "estBull": 1001.4,
+      "estBear": 709.3,
+      "estBase": 865.0,
+      "estBull": 1003.4,
       "estUpsidePct": -0.0,
       "profile": {
         "industry": "Banks - Regional",
@@ -375,10 +375,10 @@
       "symbol": "JPL",
       "company": "Jio Platforms",
       "sector": "Telecom",
-      "mcapCr": 1250586.0,
-      "ltp": 1358.0,
-      "pe": 39.42,
-      "forwardPe": 26.75,
+      "mcapCr": 1252889.0,
+      "ltp": 1360.5,
+      "pe": 39.49,
+      "forwardPe": 26.8,
       "pb": 3.45,
       "evEbitda": 18.45,
       "roe": null,
@@ -408,9 +408,9 @@
         "revAccelDelta": -1.23
       },
       "isFinancial": false,
-      "estBear": 1370.2,
-      "estBase": 1614.7,
-      "estBull": 1831.9,
+      "estBear": 1372.7,
+      "estBase": 1617.6,
+      "estBull": 1835.3,
       "estUpsidePct": 18.9,
       "profile": {
         "industry": "Software - Infrastructure",
@@ -549,11 +549,11 @@
       "symbol": "BHARTIARTL",
       "company": "Bharti Airtel",
       "sector": "Telecom",
-      "mcapCr": 1239529.0,
-      "ltp": 1986.6,
-      "pe": 39.58,
-      "forwardPe": 23.92,
-      "pb": 7.84,
+      "mcapCr": 1241650.0,
+      "ltp": 1990.0,
+      "pe": 39.88,
+      "forwardPe": 23.97,
+      "pb": 7.85,
       "evEbitda": 11.94,
       "roe": 21.39,
       "debtEq": 1.0,
@@ -563,7 +563,7 @@
       "divYield": 1.21,
       "cfoPatRatio": 4.58,
       "fcfMargin": 35.79,
-      "fcfYield": 6.09,
+      "fcfYield": 6.08,
       "fundamentalScore": 64.5,
       "scoreBreakdown": {
         "growthDelta": 21.0,
@@ -582,9 +582,9 @@
         "revAccelDelta": 7.08
       },
       "isFinancial": false,
-      "estBear": 1412.5,
-      "estBase": 1770.1,
-      "estBull": 2087.9,
+      "estBear": 1414.9,
+      "estBase": 1773.1,
+      "estBull": 2091.5,
       "estUpsidePct": -10.9,
       "profile": {
         "industry": "Telecom Services",
@@ -752,11 +752,11 @@
       "symbol": "ICICIBANK",
       "company": "ICICI Bank",
       "sector": "Banking",
-      "mcapCr": 1175401.0,
-      "ltp": 1635.4,
-      "pe": 20.37,
-      "forwardPe": 16.65,
-      "pb": 3.01,
+      "mcapCr": 1173030.0,
+      "ltp": 1632.1,
+      "pe": 20.04,
+      "forwardPe": 16.61,
+      "pb": 3.0,
       "evEbitda": null,
       "roe": 16.49,
       "debtEq": null,
@@ -766,7 +766,7 @@
       "divYield": 0.74,
       "cfoPatRatio": 1.24,
       "fcfMargin": 28.47,
-      "fcfYield": 5.41,
+      "fcfYield": 5.42,
       "fundamentalScore": 55.8,
       "scoreBreakdown": {
         "growthDelta": 10.0,
@@ -785,9 +785,9 @@
         "revAccelDelta": -8.98
       },
       "isFinancial": true,
-      "estBear": 1465.3,
-      "estBase": 1759.7,
-      "estBull": 2021.4,
+      "estBear": 1462.4,
+      "estBase": 1756.1,
+      "estBull": 2017.3,
       "estUpsidePct": 7.6,
       "profile": {
         "industry": "Banks - Regional",
@@ -920,11 +920,11 @@
       "symbol": "SBIN",
       "company": "State Bank of India",
       "sector": "Banking",
-      "mcapCr": 1003645.0,
-      "ltp": 1087.3,
-      "pe": 11.1,
-      "forwardPe": 10.23,
-      "pb": 1.49,
+      "mcapCr": 1007799.0,
+      "ltp": 1091.8,
+      "pe": 11.14,
+      "forwardPe": 10.28,
+      "pb": 1.5,
       "evEbitda": null,
       "roe": 14.67,
       "debtEq": null,
@@ -934,7 +934,7 @@
       "divYield": 1.6,
       "cfoPatRatio": 0.46,
       "fcfMargin": 11.43,
-      "fcfYield": 2.96,
+      "fcfYield": 2.95,
       "fundamentalScore": 51.0,
       "scoreBreakdown": {
         "growthDelta": 6.0,
@@ -953,9 +953,9 @@
         "revAccelDelta": -4.8
       },
       "isFinancial": true,
-      "estBear": 1018.8,
-      "estBase": 1214.5,
-      "estBull": 1388.5,
+      "estBear": 1023.0,
+      "estBase": 1219.5,
+      "estBull": 1394.2,
       "estUpsidePct": 11.7,
       "profile": {
         "industry": "Banks - Regional",
@@ -1090,11 +1090,11 @@
       "symbol": "TCS",
       "company": "Tata Consultancy Services",
       "sector": "IT",
-      "mcapCr": null,
-      "ltp": 2495.9,
-      "pe": 17.5,
-      "forwardPe": 15.56,
-      "pb": 7.59,
+      "mcapCr": 904522.0,
+      "ltp": 2500.0,
+      "pe": 17.52,
+      "forwardPe": 15.59,
+      "pb": 7.6,
       "evEbitda": 12.06,
       "roe": 45.57,
       "debtEq": 0.1,
@@ -1104,11 +1104,11 @@
       "divYield": 1.9,
       "cfoPatRatio": 1.06,
       "fcfMargin": 17.96,
-      "fcfYield": null,
-      "fundamentalScore": 50.5,
+      "fcfYield": 5.3,
+      "fundamentalScore": 53.5,
       "scoreBreakdown": {
         "growthDelta": 6.0,
-        "cashFlow": 22.0,
+        "cashFlow": 25.0,
         "balanceSheet": 20.0,
         "valuation": 2.5
       },
@@ -1123,9 +1123,9 @@
         "revAccelDelta": -1.22
       },
       "isFinancial": false,
-      "estBear": 1889.4,
-      "estBase": 2338.7,
-      "estBull": 2738.0,
+      "estBear": 1892.5,
+      "estBase": 2342.5,
+      "estBull": 2742.5,
       "estUpsidePct": -6.3,
       "profile": {
         "industry": "Information Technology Services",
@@ -1293,11 +1293,11 @@
       "symbol": "BAJFINANCE",
       "company": "Bajaj Finance",
       "sector": "NBFC",
-      "mcapCr": 685270.0,
-      "ltp": 1081.2,
-      "pe": 31.09,
-      "forwardPe": 21.39,
-      "pb": 5.46,
+      "mcapCr": 688946.0,
+      "ltp": 1087.0,
+      "pe": 31.25,
+      "forwardPe": 21.54,
+      "pb": 5.49,
       "evEbitda": null,
       "roe": 19.03,
       "debtEq": 3.42,
@@ -1307,7 +1307,7 @@
       "divYield": 0.5,
       "cfoPatRatio": -3.46,
       "fcfMargin": -81.42,
-      "fcfYield": -9.74,
+      "fcfYield": -9.69,
       "fundamentalScore": 70.6,
       "scoreBreakdown": {
         "growthDelta": 17.5,
@@ -1326,9 +1326,9 @@
         "revAccelDelta": -6.41
       },
       "isFinancial": true,
-      "estBear": 1111.5,
-      "estBase": 1306.1,
-      "estBull": 1479.1,
+      "estBear": 1117.4,
+      "estBase": 1313.1,
+      "estBull": 1487.0,
       "estUpsidePct": 20.8,
       "profile": {
         "industry": "Credit Services",
@@ -1461,11 +1461,11 @@
       "symbol": "LT",
       "company": "Larsen & Toubro",
       "sector": "Capital Goods",
-      "mcapCr": 586871.0,
-      "ltp": 4265.4,
-      "pe": 32.86,
-      "forwardPe": 23.65,
-      "pb": 5.19,
+      "mcapCr": 589623.0,
+      "ltp": 4285.4,
+      "pe": 33.01,
+      "forwardPe": 23.76,
+      "pb": 5.22,
       "evEbitda": 18.18,
       "roe": 17.88,
       "debtEq": 1.05,
@@ -1475,7 +1475,7 @@
       "divYield": 0.89,
       "cfoPatRatio": 1.04,
       "fcfMargin": 4.17,
-      "fcfYield": 2.03,
+      "fcfYield": 2.02,
       "fundamentalScore": 48.5,
       "scoreBreakdown": {
         "growthDelta": 10.0,
@@ -1494,9 +1494,9 @@
         "revAccelDelta": -4.17
       },
       "isFinancial": false,
-      "estBear": 3659.7,
-      "estBase": 4427.5,
-      "estBull": 5109.9,
+      "estBear": 3676.9,
+      "estBase": 4448.2,
+      "estBull": 5133.9,
       "estUpsidePct": 3.8,
       "profile": {
         "industry": "Engineering & Construction",
@@ -1663,10 +1663,10 @@
       "symbol": "SUNPHARMA",
       "company": "Sun Pharmaceutical",
       "sector": "Pharma",
-      "mcapCr": 517033.0,
-      "ltp": 2154.9,
-      "pe": 47.15,
-      "forwardPe": 25.4,
+      "mcapCr": 516817.0,
+      "ltp": 2154.0,
+      "pe": 47.13,
+      "forwardPe": 25.39,
       "pb": 5.78,
       "evEbitda": 28.36,
       "roe": 13.1,
@@ -1696,9 +1696,9 @@
         "revAccelDelta": 1.16
       },
       "isFinancial": false,
-      "estBear": 1818.7,
-      "estBase": 2206.6,
-      "estBull": 2551.4,
+      "estBear": 1818.0,
+      "estBase": 2205.7,
+      "estBull": 2550.3,
       "estUpsidePct": 2.4,
       "profile": {
         "industry": "Drug Manufacturers - Specialty & Generic",
@@ -1866,11 +1866,11 @@
       "symbol": "HINDUNILVR",
       "company": "Hindustan Unilever",
       "sector": "FMCG",
-      "mcapCr": 511553.0,
-      "ltp": 2177.2,
-      "pe": 48.34,
-      "forwardPe": 40.81,
-      "pb": 10.48,
+      "mcapCr": 514326.0,
+      "ltp": 2189.0,
+      "pe": 48.6,
+      "forwardPe": 40.99,
+      "pb": 10.54,
       "evEbitda": 33.02,
       "roe": 21.56,
       "debtEq": 0.03,
@@ -1880,7 +1880,7 @@
       "divYield": 1.9,
       "cfoPatRatio": 0.73,
       "fcfMargin": 14.95,
-      "fcfYield": 1.88,
+      "fcfYield": 1.87,
       "fundamentalScore": 72.5,
       "scoreBreakdown": {
         "growthDelta": 21.5,
@@ -1899,9 +1899,9 @@
         "revAccelDelta": 3.02
       },
       "isFinancial": false,
-      "estBear": 2442.8,
-      "estBase": 2834.7,
-      "estBull": 3183.1,
+      "estBear": 2456.1,
+      "estBase": 2850.1,
+      "estBull": 3200.3,
       "estUpsidePct": 30.2,
       "profile": {
         "industry": "Household & Personal Products",
@@ -2060,14 +2060,174 @@
       },
       "synced": true
     },
+    "LICI": {
+      "symbol": "LICI",
+      "company": "LIC of India",
+      "sector": "Insurance",
+      "mcapCr": 255846.0,
+      "ltp": 404.5,
+      "pe": 8.24,
+      "forwardPe": 6.88,
+      "pb": 3.03,
+      "evEbitda": 7.48,
+      "roe": 40.57,
+      "debtEq": null,
+      "grossMargin": 10.93,
+      "opMargin": 6.72,
+      "revGrowth": 8.72,
+      "divYield": 2.44,
+      "cfoPatRatio": null,
+      "fcfMargin": -2.82,
+      "fcfYield": -10.68,
+      "fundamentalScore": 76.5,
+      "scoreBreakdown": {
+        "growthDelta": 17.0,
+        "cashFlow": 22.5,
+        "balanceSheet": 18.0,
+        "valuation": 19.0
+      },
+      "growthMetrics": {
+        "revCagr": 7.26,
+        "revYoY": 8.72,
+        "patCagr": 16.86,
+        "patYoY": 18.9,
+        "marginDelta": null,
+        "yfRevGrowth": 9.8,
+        "yfEarnGrowth": 758.3,
+        "revAccelDelta": 1.46
+      },
+      "isFinancial": true,
+      "estBear": 427.6,
+      "estBase": 500.4,
+      "estBull": 565.1,
+      "estUpsidePct": 23.7,
+      "profile": {
+        "industry": "Insurance - Life",
+        "businessSummary": "Life Insurance Corporation of India provides life insurance products in India, Fiji, Mauritius, and the United Kingdom. The company offers insurance plans, including endowment, whole life, term insurance, money back, and term assurance plans, as well as riders comprising accidental death and disability benefit, critical illness benefit, and premium waiver benefit riders. It also provides pension, unit linked, micro insurance, withdrawn, and health plans, as well as various group schemes. The company was incorporated in 1956 and is based in Mumbai, India.",
+        "website": "https://www.licindia.in",
+        "employees": 84565,
+        "officers": [
+          {
+            "name": "Mr. Doraiswamy  Ramchandran",
+            "title": "MD, CEO & Director"
+          },
+          {
+            "name": "Mr. Ratnakar  Patnaik",
+            "title": "MD & Director"
+          },
+          {
+            "name": "Mr. Ramakrishnan  Chander",
+            "title": "MD & Director"
+          },
+          {
+            "name": "Ms. Sonija M. S.",
+            "title": "Chief Financial Officer"
+          },
+          {
+            "name": "Mr. Arindam Das Gupta",
+            "title": "Chief Investment Officer & Executive Director of Investment \u0096 Front Office"
+          }
+        ],
+        "governanceRisks": {},
+        "targetMeanPrice": 522.26,
+        "analystCount": 23,
+        "recommendationKey": "strong_buy",
+        "beta": 0.52
+      },
+      "years": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022"
+      ],
+      "pnl": {
+        "revenue": {
+          "2026": 968824.68,
+          "2025": 891125.26,
+          "2024": 849030.87,
+          "2023": 785217.08
+        },
+        "grossProfit": {},
+        "ebitda": {},
+        "ebit": {
+          "2026": 57657.19,
+          "2025": 48493.26,
+          "2024": 41184.48,
+          "2023": 36158.37
+        },
+        "interestExpense": {
+          "2026": 133.31,
+          "2025": 142.65,
+          "2024": 127.88,
+          "2023": 77.43
+        },
+        "pat": {
+          "2026": 57453.15,
+          "2025": 48320.33,
+          "2024": 40915.85,
+          "2023": 35996.65
+        },
+        "ebitdaMargin": {},
+        "netMargin": {
+          "2023": 4.58,
+          "2024": 4.82,
+          "2025": 5.42,
+          "2026": 5.93
+        }
+      },
+      "balanceSheet": {
+        "totalAssets": {
+          "2026": 5948556.4,
+          "2025": 5660568.46,
+          "2024": 5316047.42,
+          "2023": 4578491.36
+        },
+        "currentAssets": {},
+        "currentLiabilities": {},
+        "totalEquity": {
+          "2026": 176605.34,
+          "2025": 127226.39,
+          "2024": 82746.87,
+          "2023": 46232.87
+        },
+        "totalDebt": {
+          "2022": 1.29
+        },
+        "cash": {
+          "2026": 63345.12,
+          "2025": 54453.63,
+          "2024": 36165.31,
+          "2023": 30902.33
+        }
+      },
+      "cashFlow": {
+        "cfo": {},
+        "capex": {
+          "2026": -1115.78,
+          "2025": -776.73,
+          "2024": -767.77,
+          "2023": -886.47
+        },
+        "fcf": {
+          "2026": -27327.26,
+          "2025": -10497.3,
+          "2024": 25780.17,
+          "2023": 53632.04
+        },
+        "dividends": {},
+        "buybacks": {}
+      },
+      "synced": true
+    },
     "KOTAKBANK": {
       "symbol": "KOTAKBANK",
       "company": "Kotak Mahindra Bank",
       "sector": "Banking",
-      "mcapCr": 507609.0,
-      "ltp": 510.15,
-      "pe": 23.64,
-      "forwardPe": 20.61,
+      "mcapCr": 508057.0,
+      "ltp": 510.6,
+      "pe": 23.66,
+      "forwardPe": 20.63,
       "pb": 2.6,
       "evEbitda": null,
       "roe": 11.83,
@@ -2078,7 +2238,7 @@
       "divYield": 13.0,
       "cfoPatRatio": 2.16,
       "fcfMargin": 60.77,
-      "fcfYield": 8.01,
+      "fcfYield": 8.0,
       "fundamentalScore": 29.8,
       "scoreBreakdown": {
         "growthDelta": 0.0,
@@ -2097,9 +2257,9 @@
         "revAccelDelta": -15.01
       },
       "isFinancial": true,
-      "estBear": 388.7,
-      "estBase": 480.6,
-      "estBull": 562.2,
+      "estBear": 389.1,
+      "estBase": 481.0,
+      "estBull": 562.7,
       "estUpsidePct": -5.8,
       "profile": {
         "industry": "Banks - Regional",
@@ -2236,11 +2396,11 @@
       "symbol": "INFY",
       "company": "Infosys",
       "sector": "IT",
-      "mcapCr": 446302.0,
-      "ltp": 1102.0,
-      "pe": 14.67,
-      "forwardPe": 13.82,
-      "pb": 4.58,
+      "mcapCr": 448003.0,
+      "ltp": 1106.0,
+      "pe": 14.73,
+      "forwardPe": 13.87,
+      "pb": 4.6,
       "evEbitda": 923.99,
       "roe": 29.95,
       "debtEq": 0.09,
@@ -2269,9 +2429,9 @@
         "revAccelDelta": 1.13
       },
       "isFinancial": false,
-      "estBear": 940.0,
-      "estBase": 1138.4,
-      "estBull": 1314.7,
+      "estBear": 943.4,
+      "estBase": 1142.5,
+      "estBull": 1319.5,
       "estUpsidePct": 3.3,
       "profile": {
         "industry": "Information Technology Services",
@@ -2439,11 +2599,11 @@
       "symbol": "AXISBANK",
       "company": "Axis Bank",
       "sector": "Banking",
-      "mcapCr": 435892.0,
-      "ltp": 1398.8,
-      "pe": 14.85,
-      "forwardPe": 11.96,
-      "pb": 1.88,
+      "mcapCr": 436609.0,
+      "ltp": 1401.1,
+      "pe": 14.62,
+      "forwardPe": 11.98,
+      "pb": 1.89,
       "evEbitda": null,
       "roe": 13.88,
       "debtEq": null,
@@ -2453,7 +2613,7 @@
       "divYield": 7.0,
       "cfoPatRatio": -0.33,
       "fcfMargin": -12.32,
-      "fcfYield": -2.49,
+      "fcfYield": -2.48,
       "fundamentalScore": 33.9,
       "scoreBreakdown": {
         "growthDelta": 1.5,
@@ -2472,9 +2632,9 @@
         "revAccelDelta": -8.15
       },
       "isFinancial": true,
-      "estBear": 1064.5,
-      "estBase": 1316.3,
-      "estBull": 1540.1,
+      "estBear": 1066.2,
+      "estBase": 1318.4,
+      "estBull": 1542.6,
       "estUpsidePct": -5.9,
       "profile": {
         "industry": "Banks - Regional",
@@ -2607,11 +2767,11 @@
       "symbol": "TITAN",
       "company": "Titan Company",
       "sector": "Consumer Durables",
-      "mcapCr": 429779.0,
-      "ltp": 4843.6,
-      "pe": 61.13,
-      "forwardPe": 54.67,
-      "pb": 23.54,
+      "mcapCr": 429903.0,
+      "ltp": 4845.0,
+      "pe": 61.15,
+      "forwardPe": 54.69,
+      "pb": 23.55,
       "evEbitda": 46.08,
       "roe": 45.27,
       "debtEq": 2.19,
@@ -2640,9 +2800,9 @@
         "revAccelDelta": 15.63
       },
       "isFinancial": false,
-      "estBear": 6006.1,
-      "estBase": 6877.9,
-      "estBull": 7652.9,
+      "estBear": 6007.8,
+      "estBase": 6879.9,
+      "estBull": 7655.1,
       "estUpsidePct": 42.0,
       "profile": {
         "industry": "Luxury Goods",
@@ -2810,11 +2970,11 @@
       "symbol": "MARUTI",
       "company": "Maruti Suzuki",
       "sector": "Auto",
-      "mcapCr": 420230.0,
-      "ltp": 13366.0,
-      "pe": 31.27,
-      "forwardPe": 24.35,
-      "pb": 3.86,
+      "mcapCr": 422871.0,
+      "ltp": 13450.0,
+      "pe": 31.47,
+      "forwardPe": 24.5,
+      "pb": 3.88,
       "evEbitda": 20.24,
       "roe": 12.89,
       "debtEq": 0.0,
@@ -2824,7 +2984,7 @@
       "divYield": 1.04,
       "cfoPatRatio": 1.3,
       "fcfMargin": 4.75,
-      "fcfYield": 2.07,
+      "fcfYield": 2.06,
       "fundamentalScore": 58.0,
       "scoreBreakdown": {
         "growthDelta": 16.0,
@@ -2843,9 +3003,9 @@
         "revAccelDelta": 4.2
       },
       "isFinancial": false,
-      "estBear": 11548.2,
-      "estBase": 13954.1,
-      "estBull": 16092.7,
+      "estBear": 11620.8,
+      "estBase": 14041.8,
+      "estBull": 16193.8,
       "estUpsidePct": 4.4,
       "profile": {
         "industry": "Auto Manufacturers",
@@ -3004,213 +3164,15 @@
       },
       "synced": true
     },
-    "ADANIPORTS": {
-      "symbol": "ADANIPORTS",
-      "company": "Adani Ports & SEZ",
-      "sector": "Infrastructure",
-      "mcapCr": 418975.0,
-      "ltp": 1818.5,
-      "pe": 30.35,
-      "forwardPe": 22.79,
-      "pb": 4.1,
-      "evEbitda": 19.34,
-      "roe": 15.63,
-      "debtEq": 0.63,
-      "grossMargin": 64.33,
-      "opMargin": 44.0,
-      "revGrowth": 27.11,
-      "divYield": 41.0,
-      "cfoPatRatio": 1.59,
-      "fcfMargin": 13.0,
-      "fcfYield": 1.2,
-      "fundamentalScore": 87.5,
-      "scoreBreakdown": {
-        "growthDelta": 31.5,
-        "cashFlow": 20.5,
-        "balanceSheet": 15.5,
-        "valuation": 20.0
-      },
-      "growthMetrics": {
-        "revCagr": 22.93,
-        "revYoY": 27.11,
-        "patCagr": 34.11,
-        "patYoY": 15.45,
-        "marginDelta": 0.97,
-        "yfRevGrowth": 23.7,
-        "yfEarnGrowth": 9.2,
-        "revAccelDelta": 4.18
-      },
-      "isFinancial": false,
-      "estBear": 2254.9,
-      "estBase": 2582.3,
-      "estBull": 2873.2,
-      "estUpsidePct": 42.0,
-      "profile": {
-        "industry": "Marine Shipping",
-        "businessSummary": "Adani Ports and Special Economic Zone Limited, together with its subsidiaries, develops, operates, and maintains port infrastructure in India and internationally. The company is involved in the operation of ports and terminals, including bulk and break bulk, container, liquid, dry bulk, general, LPG/LNG, and crude cargo; terminal and ports related infrastructure development activities; and development of infrastructure at contiguous Special Economic Zone at Mundra. It also offers logistic services, which include logistic parks, container rail and bulk cargo logistic solutions, and warehousing, as well as auto, road, and agri logistic services. In addition, the company operates a fleet of dredging and reclamation service equipment comprising cutter suction, trailing suction hopper, water injection, grab, and specialized dredgers; split hopper, flat top, and jack up barges; and multi utility craft, survey vessels, floating crane, drag flow unit, and floating booster, as well as dozers, excavators, loaders, and other equipment. Further, it provides non-scheduled passenger airline services; hospital and related services; and marine services, such as pilotage, laying, mooring of vessels at berth and mid-stream, and maintenance of buoys. Additionally, the company engages in the development, construction, operation, and maintenance of railway corridors; land development activities; integrated textile park and container freight station businesses; develops inland container depots; owns and operates harbour tugs, barges, other port crafts, ocean towage and offshore support vessels; warehousing and storage facilities, hospital, and other related services; and provision of cargo storage-cum logistics services. Adani Ports and Special Economic Zone Limited was incorporated in 1998 and is headquartered in Ahmedabad, India.",
-        "website": "https://www.adaniports.com",
-        "employees": 3372,
-        "officers": [
-          {
-            "name": "Mr. Ashwani  Gupta",
-            "title": "Whole-Time Director & CEO"
-          },
-          {
-            "name": "Mr. Karan Gautam Adani",
-            "title": "MD & Director"
-          },
-          {
-            "name": "Mr. Sreedhar Krishna Menon",
-            "title": "Chief Financial Officer"
-          },
-          {
-            "name": "Mr. Charanjit  Singh",
-            "title": "Head - ESG & IR"
-          },
-          {
-            "name": "Mr. Kamlesh  Bhagia",
-            "title": "Company Secretary & Compliance Officer"
-          }
-        ],
-        "governanceRisks": {},
-        "targetMeanPrice": 2174.88,
-        "analystCount": 24,
-        "recommendationKey": "strong_buy",
-        "beta": 0.45
-      },
-      "years": [
-        "2026",
-        "2025",
-        "2024",
-        "2023",
-        "2022"
-      ],
-      "pnl": {
-        "revenue": {
-          "2026": 38735.77,
-          "2025": 30475.33,
-          "2024": 26710.56,
-          "2023": 20851.91
-        },
-        "grossProfit": {
-          "2026": 23433.14,
-          "2025": 18384.38,
-          "2024": 15398.77,
-          "2023": 11790.15
-        },
-        "ebitda": {
-          "2026": 25114.73,
-          "2025": 19464.09,
-          "2024": 16982.32,
-          "2023": 12432.07
-        },
-        "ebit": {
-          "2026": 18599.93,
-          "2025": 15716.3,
-          "2024": 12805.24,
-          "2023": 8043.95
-        },
-        "interestExpense": {
-          "2026": 3751.37,
-          "2025": 2686.68,
-          "2024": 2711.51,
-          "2023": 2557.06
-        },
-        "pat": {
-          "2026": 12806.21,
-          "2025": 11092.31,
-          "2024": 8110.64,
-          "2023": 5308.85
-        },
-        "ebitdaMargin": {
-          "2023": 59.62,
-          "2024": 63.58,
-          "2025": 63.87,
-          "2026": 64.84
-        },
-        "netMargin": {
-          "2023": 25.46,
-          "2024": 30.36,
-          "2025": 36.4,
-          "2026": 33.06
-        }
-      },
-      "balanceSheet": {
-        "totalAssets": {
-          "2026": 185314.76,
-          "2025": 135332.23,
-          "2024": 118917.87,
-          "2023": 114763.09
-        },
-        "currentAssets": {
-          "2026": 21974.83,
-          "2025": 18944.12,
-          "2024": 17472.36,
-          "2023": 17596.39
-        },
-        "currentLiabilities": {
-          "2026": 15760.35,
-          "2025": 20985.99,
-          "2024": 16462.94,
-          "2023": 12530.12
-        },
-        "totalEquity": {
-          "2026": 96125.3,
-          "2025": 62435.39,
-          "2024": 52944.77,
-          "2023": 45555.92
-        },
-        "totalDebt": {
-          "2026": 63236.16,
-          "2025": 51304.82,
-          "2024": 49166.66,
-          "2023": 52442.84
-        },
-        "cash": {
-          "2026": 5161.55,
-          "2025": 3406.32,
-          "2024": 1575.73,
-          "2023": 1121.11
-        }
-      },
-      "cashFlow": {
-        "cfo": {
-          "2026": 20356.25,
-          "2025": 17226.28,
-          "2024": 15017.58,
-          "2023": 11899.5
-        },
-        "capex": {
-          "2026": -15320.31,
-          "2025": -8048.92,
-          "2024": -7416.3,
-          "2023": -9141.04
-        },
-        "fcf": {
-          "2026": 5035.94,
-          "2025": 9177.36,
-          "2024": 7601.28,
-          "2023": 2758.46
-        },
-        "dividends": {
-          "2026": -1535.4,
-          "2025": -1336.28,
-          "2024": -1079.68,
-          "2023": -1092.91
-        },
-        "buybacks": {}
-      },
-      "synced": true
-    },
     "M&M": {
       "symbol": "M&M",
       "company": "Mahindra & Mahindra",
       "sector": "Auto",
-      "mcapCr": 418778.0,
-      "ltp": 3487.6,
-      "pe": 20.2,
-      "forwardPe": 22.7,
-      "pb": 3.98,
+      "mcapCr": 420819.0,
+      "ltp": 3504.6,
+      "pe": 20.48,
+      "forwardPe": 22.79,
+      "pb": 4.0,
       "evEbitda": 11.77,
       "roe": 20.07,
       "debtEq": 1.33,
@@ -3239,9 +3201,9 @@
         "revAccelDelta": 6.88
       },
       "isFinancial": false,
-      "estBear": 4132.8,
-      "estBase": 4760.6,
-      "estBull": 5318.6,
+      "estBear": 4153.0,
+      "estBase": 4783.8,
+      "estBull": 5344.5,
       "estUpsidePct": 36.5,
       "profile": {
         "industry": "Auto Manufacturers",
@@ -3400,15 +3362,213 @@
       },
       "synced": true
     },
+    "ADANIPORTS": {
+      "symbol": "ADANIPORTS",
+      "company": "Adani Ports & SEZ",
+      "sector": "Infrastructure",
+      "mcapCr": 420219.0,
+      "ltp": 1823.9,
+      "pe": 30.44,
+      "forwardPe": 22.86,
+      "pb": 4.11,
+      "evEbitda": 19.34,
+      "roe": 15.63,
+      "debtEq": 0.63,
+      "grossMargin": 64.33,
+      "opMargin": 44.0,
+      "revGrowth": 27.11,
+      "divYield": 41.0,
+      "cfoPatRatio": 1.59,
+      "fcfMargin": 13.0,
+      "fcfYield": 1.2,
+      "fundamentalScore": 87.5,
+      "scoreBreakdown": {
+        "growthDelta": 31.5,
+        "cashFlow": 20.5,
+        "balanceSheet": 15.5,
+        "valuation": 20.0
+      },
+      "growthMetrics": {
+        "revCagr": 22.93,
+        "revYoY": 27.11,
+        "patCagr": 34.11,
+        "patYoY": 15.45,
+        "marginDelta": 0.97,
+        "yfRevGrowth": 23.7,
+        "yfEarnGrowth": 9.2,
+        "revAccelDelta": 4.18
+      },
+      "isFinancial": false,
+      "estBear": 2261.6,
+      "estBase": 2589.9,
+      "estBull": 2881.8,
+      "estUpsidePct": 42.0,
+      "profile": {
+        "industry": "Marine Shipping",
+        "businessSummary": "Adani Ports and Special Economic Zone Limited, together with its subsidiaries, develops, operates, and maintains port infrastructure in India and internationally. The company is involved in the operation of ports and terminals, including bulk and break bulk, container, liquid, dry bulk, general, LPG/LNG, and crude cargo; terminal and ports related infrastructure development activities; and development of infrastructure at contiguous Special Economic Zone at Mundra. It also offers logistic services, which include logistic parks, container rail and bulk cargo logistic solutions, and warehousing, as well as auto, road, and agri logistic services. In addition, the company operates a fleet of dredging and reclamation service equipment comprising cutter suction, trailing suction hopper, water injection, grab, and specialized dredgers; split hopper, flat top, and jack up barges; and multi utility craft, survey vessels, floating crane, drag flow unit, and floating booster, as well as dozers, excavators, loaders, and other equipment. Further, it provides non-scheduled passenger airline services; hospital and related services; and marine services, such as pilotage, laying, mooring of vessels at berth and mid-stream, and maintenance of buoys. Additionally, the company engages in the development, construction, operation, and maintenance of railway corridors; land development activities; integrated textile park and container freight station businesses; develops inland container depots; owns and operates harbour tugs, barges, other port crafts, ocean towage and offshore support vessels; warehousing and storage facilities, hospital, and other related services; and provision of cargo storage-cum logistics services. Adani Ports and Special Economic Zone Limited was incorporated in 1998 and is headquartered in Ahmedabad, India.",
+        "website": "https://www.adaniports.com",
+        "employees": 3372,
+        "officers": [
+          {
+            "name": "Mr. Ashwani  Gupta",
+            "title": "Whole-Time Director & CEO"
+          },
+          {
+            "name": "Mr. Karan Gautam Adani",
+            "title": "MD & Director"
+          },
+          {
+            "name": "Mr. Sreedhar Krishna Menon",
+            "title": "Chief Financial Officer"
+          },
+          {
+            "name": "Mr. Charanjit  Singh",
+            "title": "Head - ESG & IR"
+          },
+          {
+            "name": "Mr. Kamlesh  Bhagia",
+            "title": "Company Secretary & Compliance Officer"
+          }
+        ],
+        "governanceRisks": {},
+        "targetMeanPrice": 2174.88,
+        "analystCount": 24,
+        "recommendationKey": "strong_buy",
+        "beta": 0.45
+      },
+      "years": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022"
+      ],
+      "pnl": {
+        "revenue": {
+          "2026": 38735.77,
+          "2025": 30475.33,
+          "2024": 26710.56,
+          "2023": 20851.91
+        },
+        "grossProfit": {
+          "2026": 23433.14,
+          "2025": 18384.38,
+          "2024": 15398.77,
+          "2023": 11790.15
+        },
+        "ebitda": {
+          "2026": 25114.73,
+          "2025": 19464.09,
+          "2024": 16982.32,
+          "2023": 12432.07
+        },
+        "ebit": {
+          "2026": 18599.93,
+          "2025": 15716.3,
+          "2024": 12805.24,
+          "2023": 8043.95
+        },
+        "interestExpense": {
+          "2026": 3751.37,
+          "2025": 2686.68,
+          "2024": 2711.51,
+          "2023": 2557.06
+        },
+        "pat": {
+          "2026": 12806.21,
+          "2025": 11092.31,
+          "2024": 8110.64,
+          "2023": 5308.85
+        },
+        "ebitdaMargin": {
+          "2023": 59.62,
+          "2024": 63.58,
+          "2025": 63.87,
+          "2026": 64.84
+        },
+        "netMargin": {
+          "2023": 25.46,
+          "2024": 30.36,
+          "2025": 36.4,
+          "2026": 33.06
+        }
+      },
+      "balanceSheet": {
+        "totalAssets": {
+          "2026": 185314.76,
+          "2025": 135332.23,
+          "2024": 118917.87,
+          "2023": 114763.09
+        },
+        "currentAssets": {
+          "2026": 21974.83,
+          "2025": 18944.12,
+          "2024": 17472.36,
+          "2023": 17596.39
+        },
+        "currentLiabilities": {
+          "2026": 15760.35,
+          "2025": 20985.99,
+          "2024": 16462.94,
+          "2023": 12530.12
+        },
+        "totalEquity": {
+          "2026": 96125.3,
+          "2025": 62435.39,
+          "2024": 52944.77,
+          "2023": 45555.92
+        },
+        "totalDebt": {
+          "2026": 63236.16,
+          "2025": 51304.82,
+          "2024": 49166.66,
+          "2023": 52442.84
+        },
+        "cash": {
+          "2026": 5161.55,
+          "2025": 3406.32,
+          "2024": 1575.73,
+          "2023": 1121.11
+        }
+      },
+      "cashFlow": {
+        "cfo": {
+          "2026": 20356.25,
+          "2025": 17226.28,
+          "2024": 15017.58,
+          "2023": 11899.5
+        },
+        "capex": {
+          "2026": -15320.31,
+          "2025": -8048.92,
+          "2024": -7416.3,
+          "2023": -9141.04
+        },
+        "fcf": {
+          "2026": 5035.94,
+          "2025": 9177.36,
+          "2024": 7601.28,
+          "2023": 2758.46
+        },
+        "dividends": {
+          "2026": -1535.4,
+          "2025": -1336.28,
+          "2024": -1079.68,
+          "2023": -1092.91
+        },
+        "buybacks": {}
+      },
+      "synced": true
+    },
     "HCLTECH": {
       "symbol": "HCLTECH",
       "company": "HCL Technologies",
       "sector": "IT",
-      "mcapCr": 384206.0,
-      "ltp": 1419.5,
-      "pe": 21.0,
-      "forwardPe": 17.72,
-      "pb": 5.13,
+      "mcapCr": 385694.0,
+      "ltp": 1425.0,
+      "pe": 21.08,
+      "forwardPe": 17.79,
+      "pb": 5.15,
       "evEbitda": 1394.33,
       "roe": 24.65,
       "debtEq": 0.08,
@@ -3418,7 +3578,7 @@
       "divYield": 3.33,
       "cfoPatRatio": 1.2,
       "fcfMargin": 14.26,
-      "fcfYield": 4.83,
+      "fcfYield": 4.81,
       "fundamentalScore": 55.5,
       "scoreBreakdown": {
         "growthDelta": 8.0,
@@ -3437,9 +3597,9 @@
         "revAccelDelta": 2.53
       },
       "isFinancial": false,
-      "estBear": 1108.6,
-      "estBase": 1364.1,
-      "estBull": 1591.3,
+      "estBear": 1112.9,
+      "estBase": 1369.4,
+      "estBull": 1597.4,
       "estUpsidePct": -3.9,
       "profile": {
         "industry": "Information Technology Services",
@@ -3603,213 +3763,15 @@
       },
       "synced": true
     },
-    "ITC": {
-      "symbol": "ITC",
-      "company": "ITC",
-      "sector": "FMCG",
-      "mcapCr": 379373.0,
-      "ltp": 302.7,
-      "pe": 20.05,
-      "forwardPe": 18.37,
-      "pb": 5.32,
-      "evEbitda": 14.64,
-      "roe": 26.79,
-      "debtEq": 0.01,
-      "grossMargin": 57.31,
-      "opMargin": 29.58,
-      "revGrowth": 10.17,
-      "divYield": 5.3,
-      "cfoPatRatio": 0.89,
-      "fcfMargin": 18.11,
-      "fcfYield": 4.29,
-      "fundamentalScore": 59.5,
-      "scoreBreakdown": {
-        "growthDelta": 12.5,
-        "cashFlow": 23.0,
-        "balanceSheet": 20.0,
-        "valuation": 4.0
-      },
-      "growthMetrics": {
-        "revCagr": 5.52,
-        "revYoY": 10.17,
-        "patCagr": 2.54,
-        "patYoY": -40.46,
-        "marginDelta": -1.45,
-        "yfRevGrowth": 3.9,
-        "yfEarnGrowth": -18.8,
-        "revAccelDelta": 4.65
-      },
-      "isFinancial": false,
-      "estBear": 216.7,
-      "estBase": 271.2,
-      "estBull": 319.7,
-      "estUpsidePct": -10.4,
-      "profile": {
-        "industry": "Tobacco",
-        "businessSummary": "ITC Limited engages in the fast-moving consumer goods, paperboards, paper and packaging, and agri businesses in India and internationally. The company offers cigarettes and cigars; foods, including staples, spices, biscuits, confectionery and gums, snacks, noodles and pasta, beverages, dairy products, ready-to-eat meals, chocolates, coffee, and frozen foods; personal care products; education and stationery, such as balls, gels and roller pens, mechanical pencils, geometry boxes, erasers, sharpeners and rulers, wax crayons, plastic crayons, and sketch pens and oil pastels; safety matches; and agarbattis and dhoops under various brands, as well as operates a hotel under the ITC Grand Central name in Mumbai. It also provides virgin, recycled, coated barrier, cupstock base, liner, liquid packaging, antifungal, solid, and graphic boards, as well as specialty papers; surfacing, print base, barrier, overlay, and liner papers; plastic substitution products; and packaging products, including cartons, flexible, tobacco, and green packaging products. In addition, the company exports feed ingredients, food grains, marine products, processed fruits, coffee products, leaf tobacco products, and spices; and offers information technology services for the banking and financial services, healthcare, manufacturing, consumer goods, travel, and hospitality industries, as well as produces and commercializes seed potato technology products. Further, it provides property infrastructure maintenance; engineering, procurement and construction management and project management consultancy services; business consulting; and agro-forestry and other related services, as well as engages in the fabrication and assembly of machinery for tube filling, cartoning, wrapping, and conveyor solutions and engineering activities. ITC Limited was incorporated in 1910 and is headquartered in Kolkata, India.",
-        "website": "https://www.itcportal.com",
-        "employees": 22493,
-        "officers": [
-          {
-            "name": "Mr. Sanjiv  Puri",
-            "title": "Chairman & MD"
-          },
-          {
-            "name": "Mr. Supratim  Dutta",
-            "title": "CFO & Whole Time Director"
-          },
-          {
-            "name": "Mr. Rajendra Kumar Singhi",
-            "title": "Executive VP, Company Secretary & Compliance Officer"
-          },
-          {
-            "name": "Mr. Sumant  Bhargavan",
-            "title": "Whole time Director"
-          },
-          {
-            "name": "Mr. Anil K. Rajput",
-            "title": "President of Corporate Affairs"
-          }
-        ],
-        "governanceRisks": {},
-        "targetMeanPrice": 319.91,
-        "analystCount": 33,
-        "recommendationKey": "none",
-        "beta": -0.1
-      },
-      "years": [
-        "2026",
-        "2025",
-        "2024",
-        "2023",
-        "2022"
-      ],
-      "pnl": {
-        "revenue": {
-          "2026": 89913.33,
-          "2025": 81612.78,
-          "2024": 73891.43,
-          "2023": 76518.21
-        },
-        "grossProfit": {
-          "2026": 45211.82,
-          "2025": 42277.22,
-          "2024": 40045.2,
-          "2023": 40784.7
-        },
-        "ebitda": {
-          "2026": 29427.6,
-          "2025": 27898.13,
-          "2024": 27355.15,
-          "2023": 27444.33
-        },
-        "ebit": {
-          "2026": 28118.56,
-          "2025": 26972.0,
-          "2024": 26439.39,
-          "2023": 25958.32
-        },
-        "interestExpense": {
-          "2026": 85.17,
-          "2025": 45.06,
-          "2024": 39.11,
-          "2023": 43.2
-        },
-        "pat": {
-          "2026": 20689.47,
-          "2025": 34746.63,
-          "2024": 20458.78,
-          "2023": 19191.66
-        },
-        "ebitdaMargin": {
-          "2023": 35.87,
-          "2024": 37.02,
-          "2025": 34.18,
-          "2026": 32.73
-        },
-        "netMargin": {
-          "2023": 25.08,
-          "2024": 27.69,
-          "2025": 42.57,
-          "2026": 23.01
-        }
-      },
-      "balanceSheet": {
-        "totalAssets": {
-          "2026": 93792.38,
-          "2025": 88090.68,
-          "2024": 91826.16,
-          "2023": 85882.98
-        },
-        "currentAssets": {
-          "2026": 50708.41,
-          "2025": 43893.28,
-          "2024": 41065.54,
-          "2023": 39670.89
-        },
-        "currentLiabilities": {
-          "2026": 16687.27,
-          "2025": 14334.11,
-          "2024": 13690.4,
-          "2023": 13739.41
-        },
-        "totalEquity": {
-          "2026": 72507.3,
-          "2025": 70030.05,
-          "2024": 74507.0,
-          "2023": 69155.26
-        },
-        "totalDebt": {
-          "2026": 2399.36,
-          "2025": 284.84,
-          "2024": 303.73,
-          "2023": 306.34
-        },
-        "cash": {
-          "2026": 643.46,
-          "2025": 620.0,
-          "2024": 625.89,
-          "2023": 463.35
-        }
-      },
-      "cashFlow": {
-        "cfo": {
-          "2026": 18464.31,
-          "2025": 17627.04,
-          "2024": 17178.86,
-          "2023": 18877.55
-        },
-        "capex": {
-          "2026": -2182.89,
-          "2025": -2278.7,
-          "2024": -3562.53,
-          "2023": -2742.99
-        },
-        "fcf": {
-          "2026": 16281.42,
-          "2025": 15348.34,
-          "2024": 13616.33,
-          "2023": 16134.56
-        },
-        "dividends": {
-          "2026": -18271.44,
-          "2025": -17782.22,
-          "2024": -19899.2,
-          "2023": -15417.53
-        },
-        "buybacks": {}
-      },
-      "synced": true
-    },
     "HAL": {
       "symbol": "HAL",
       "company": "Hindustan Aeronautics",
       "sector": "Defence",
-      "mcapCr": 381871.0,
-      "ltp": 5710.0,
-      "pe": 39.83,
-      "forwardPe": 32.85,
-      "pb": 8.68,
+      "mcapCr": 383007.0,
+      "ltp": 5727.0,
+      "pe": 39.95,
+      "forwardPe": 32.94,
+      "pb": 8.71,
       "evEbitda": 40.17,
       "roe": 23.64,
       "debtEq": 0.0,
@@ -3819,7 +3781,7 @@
       "divYield": 0.78,
       "cfoPatRatio": 1.2,
       "fcfMargin": 25.26,
-      "fcfYield": 2.19,
+      "fcfYield": 2.18,
       "fundamentalScore": 56.5,
       "scoreBreakdown": {
         "growthDelta": 10.5,
@@ -3838,9 +3800,9 @@
         "revAccelDelta": -0.31
       },
       "isFinancial": false,
-      "estBear": 4579.4,
-      "estBase": 5607.2,
-      "estBull": 6520.8,
+      "estBear": 4593.1,
+      "estBase": 5623.9,
+      "estBull": 6540.2,
       "estUpsidePct": -1.8,
       "profile": {
         "industry": "Aerospace & Defense",
@@ -3999,15 +3961,213 @@
       },
       "synced": true
     },
+    "ITC": {
+      "symbol": "ITC",
+      "company": "ITC",
+      "sector": "FMCG",
+      "mcapCr": 380877.0,
+      "ltp": 303.9,
+      "pe": 20.34,
+      "forwardPe": 18.44,
+      "pb": 5.34,
+      "evEbitda": 14.64,
+      "roe": 26.79,
+      "debtEq": 0.01,
+      "grossMargin": 57.31,
+      "opMargin": 29.58,
+      "revGrowth": 10.17,
+      "divYield": 5.3,
+      "cfoPatRatio": 0.89,
+      "fcfMargin": 18.11,
+      "fcfYield": 4.27,
+      "fundamentalScore": 59.5,
+      "scoreBreakdown": {
+        "growthDelta": 12.5,
+        "cashFlow": 23.0,
+        "balanceSheet": 20.0,
+        "valuation": 4.0
+      },
+      "growthMetrics": {
+        "revCagr": 5.52,
+        "revYoY": 10.17,
+        "patCagr": 2.54,
+        "patYoY": -40.46,
+        "marginDelta": -1.45,
+        "yfRevGrowth": 3.9,
+        "yfEarnGrowth": -18.8,
+        "revAccelDelta": 4.65
+      },
+      "isFinancial": false,
+      "estBear": 217.6,
+      "estBase": 272.3,
+      "estBull": 320.9,
+      "estUpsidePct": -10.4,
+      "profile": {
+        "industry": "Tobacco",
+        "businessSummary": "ITC Limited engages in the fast-moving consumer goods, paperboards, paper and packaging, and agri businesses in India and internationally. The company offers cigarettes and cigars; foods, including staples, spices, biscuits, confectionery and gums, snacks, noodles and pasta, beverages, dairy products, ready-to-eat meals, chocolates, coffee, and frozen foods; personal care products; education and stationery, such as balls, gels and roller pens, mechanical pencils, geometry boxes, erasers, sharpeners and rulers, wax crayons, plastic crayons, and sketch pens and oil pastels; safety matches; and agarbattis and dhoops under various brands, as well as operates a hotel under the ITC Grand Central name in Mumbai. It also provides virgin, recycled, coated barrier, cupstock base, liner, liquid packaging, antifungal, solid, and graphic boards, as well as specialty papers; surfacing, print base, barrier, overlay, and liner papers; plastic substitution products; and packaging products, including cartons, flexible, tobacco, and green packaging products. In addition, the company exports feed ingredients, food grains, marine products, processed fruits, coffee products, leaf tobacco products, and spices; and offers information technology services for the banking and financial services, healthcare, manufacturing, consumer goods, travel, and hospitality industries, as well as produces and commercializes seed potato technology products. Further, it provides property infrastructure maintenance; engineering, procurement and construction management and project management consultancy services; business consulting; and agro-forestry and other related services, as well as engages in the fabrication and assembly of machinery for tube filling, cartoning, wrapping, and conveyor solutions and engineering activities. ITC Limited was incorporated in 1910 and is headquartered in Kolkata, India.",
+        "website": "https://www.itcportal.com",
+        "employees": 22493,
+        "officers": [
+          {
+            "name": "Mr. Sanjiv  Puri",
+            "title": "Chairman & MD"
+          },
+          {
+            "name": "Mr. Supratim  Dutta",
+            "title": "CFO & Whole Time Director"
+          },
+          {
+            "name": "Mr. Rajendra Kumar Singhi",
+            "title": "Executive VP, Company Secretary & Compliance Officer"
+          },
+          {
+            "name": "Mr. Sumant  Bhargavan",
+            "title": "Whole time Director"
+          },
+          {
+            "name": "Mr. Anil K. Rajput",
+            "title": "President of Corporate Affairs"
+          }
+        ],
+        "governanceRisks": {},
+        "targetMeanPrice": 319.91,
+        "analystCount": 33,
+        "recommendationKey": "none",
+        "beta": -0.1
+      },
+      "years": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022"
+      ],
+      "pnl": {
+        "revenue": {
+          "2026": 89913.33,
+          "2025": 81612.78,
+          "2024": 73891.43,
+          "2023": 76518.21
+        },
+        "grossProfit": {
+          "2026": 45211.82,
+          "2025": 42277.22,
+          "2024": 40045.2,
+          "2023": 40784.7
+        },
+        "ebitda": {
+          "2026": 29427.6,
+          "2025": 27898.13,
+          "2024": 27355.15,
+          "2023": 27444.33
+        },
+        "ebit": {
+          "2026": 28118.56,
+          "2025": 26972.0,
+          "2024": 26439.39,
+          "2023": 25958.32
+        },
+        "interestExpense": {
+          "2026": 85.17,
+          "2025": 45.06,
+          "2024": 39.11,
+          "2023": 43.2
+        },
+        "pat": {
+          "2026": 20689.47,
+          "2025": 34746.63,
+          "2024": 20458.78,
+          "2023": 19191.66
+        },
+        "ebitdaMargin": {
+          "2023": 35.87,
+          "2024": 37.02,
+          "2025": 34.18,
+          "2026": 32.73
+        },
+        "netMargin": {
+          "2023": 25.08,
+          "2024": 27.69,
+          "2025": 42.57,
+          "2026": 23.01
+        }
+      },
+      "balanceSheet": {
+        "totalAssets": {
+          "2026": 93792.38,
+          "2025": 88090.68,
+          "2024": 91826.16,
+          "2023": 85882.98
+        },
+        "currentAssets": {
+          "2026": 50708.41,
+          "2025": 43893.28,
+          "2024": 41065.54,
+          "2023": 39670.89
+        },
+        "currentLiabilities": {
+          "2026": 16687.27,
+          "2025": 14334.11,
+          "2024": 13690.4,
+          "2023": 13739.41
+        },
+        "totalEquity": {
+          "2026": 72507.3,
+          "2025": 70030.05,
+          "2024": 74507.0,
+          "2023": 69155.26
+        },
+        "totalDebt": {
+          "2026": 2399.36,
+          "2025": 284.84,
+          "2024": 303.73,
+          "2023": 306.34
+        },
+        "cash": {
+          "2026": 643.46,
+          "2025": 620.0,
+          "2024": 625.89,
+          "2023": 463.35
+        }
+      },
+      "cashFlow": {
+        "cfo": {
+          "2026": 18464.31,
+          "2025": 17627.04,
+          "2024": 17178.86,
+          "2023": 18877.55
+        },
+        "capex": {
+          "2026": -2182.89,
+          "2025": -2278.7,
+          "2024": -3562.53,
+          "2023": -2742.99
+        },
+        "fcf": {
+          "2026": 16281.42,
+          "2025": 15348.34,
+          "2024": 13616.33,
+          "2023": 16134.56
+        },
+        "dividends": {
+          "2026": -18271.44,
+          "2025": -17782.22,
+          "2024": -19899.2,
+          "2023": -15417.53
+        },
+        "buybacks": {}
+      },
+      "synced": true
+    },
     "ETERNAL": {
       "symbol": "ETERNAL",
       "company": "Eternal (Zomato)",
       "sector": "Consumer Tech",
-      "mcapCr": 377862.0,
-      "ltp": 410.15,
-      "pe": 773.87,
-      "forwardPe": 131.77,
-      "pb": 11.71,
+      "mcapCr": 378184.0,
+      "ltp": 410.5,
+      "pe": 774.53,
+      "forwardPe": 131.88,
+      "pb": 11.72,
       "evEbitda": 262.02,
       "roe": 1.59,
       "debtEq": 0.18,
@@ -4036,9 +4196,9 @@
         "revAccelDelta": 71.27
       },
       "isFinancial": false,
-      "estBear": 427.0,
-      "estBase": 500.8,
-      "estBull": 566.4,
+      "estBear": 427.3,
+      "estBase": 501.2,
+      "estBull": 566.9,
       "estUpsidePct": 22.1,
       "profile": {
         "industry": "Internet Retail",
@@ -4196,11 +4356,11 @@
       "symbol": "ADANIPOWER",
       "company": "Adani Power",
       "sector": "Power",
-      "mcapCr": 364191.0,
-      "ltp": 188.85,
-      "pe": 19.98,
-      "forwardPe": 23.94,
-      "pb": 4.74,
+      "mcapCr": 364982.0,
+      "ltp": 189.26,
+      "pe": 20.03,
+      "forwardPe": 23.99,
+      "pb": 4.75,
       "evEbitda": 16.29,
       "roe": 27.02,
       "debtEq": 0.8,
@@ -4229,9 +4389,9 @@
         "revAccelDelta": -15.33
       },
       "isFinancial": false,
-      "estBear": 131.6,
-      "estBase": 165.6,
-      "estBull": 195.8,
+      "estBear": 131.9,
+      "estBase": 166.0,
+      "estBull": 196.3,
       "estUpsidePct": -12.3,
       "profile": {
         "industry": "Utilities - Independent Power Producers",
@@ -4393,11 +4553,11 @@
       "symbol": "ULTRACEMCO",
       "company": "UltraTech Cement",
       "sector": "Cement",
-      "mcapCr": 349349.0,
-      "ltp": 11880.0,
-      "pe": 40.17,
-      "forwardPe": 28.97,
-      "pb": 4.75,
+      "mcapCr": 350819.0,
+      "ltp": 11930.0,
+      "pe": 40.34,
+      "forwardPe": 29.09,
+      "pb": 4.77,
       "evEbitda": 21.0,
       "roe": 11.5,
       "debtEq": 0.38,
@@ -4426,9 +4586,9 @@
         "revAccelDelta": 4.67
       },
       "isFinancial": false,
-      "estBear": 14006.5,
-      "estBase": 16144.9,
-      "estBull": 18045.7,
+      "estBear": 14065.5,
+      "estBase": 16212.9,
+      "estBull": 18121.7,
       "estUpsidePct": 35.9,
       "profile": {
         "industry": "Building Materials",
@@ -4596,11 +4756,11 @@
       "symbol": "DIVISLAB",
       "company": "Divi's Laboratories",
       "sector": "Pharma",
-      "mcapCr": 340570.0,
-      "ltp": 12829.0,
-      "pe": 101.23,
-      "forwardPe": 72.64,
-      "pb": 18.91,
+      "mcapCr": 342109.0,
+      "ltp": 12887.0,
+      "pe": 101.69,
+      "forwardPe": 72.97,
+      "pb": 18.99,
       "evEbitda": 73.25,
       "roe": 20.13,
       "debtEq": 0.0,
@@ -4629,9 +4789,9 @@
         "revAccelDelta": 2.04
       },
       "isFinancial": false,
-      "estBear": 13213.9,
-      "estBase": 15523.1,
-      "estBull": 17575.7,
+      "estBear": 13273.6,
+      "estBase": 15593.3,
+      "estBull": 17655.2,
       "estUpsidePct": 21.0,
       "profile": {
         "industry": "Drug Manufacturers - Specialty & Generic",
@@ -4794,11 +4954,11 @@
       "symbol": "JSWSTEEL",
       "company": "JSW Steel",
       "sector": "Metals",
-      "mcapCr": 318372.0,
-      "ltp": 1303.8,
-      "pe": 11.16,
-      "forwardPe": 17.22,
-      "pb": 2.81,
+      "mcapCr": 319203.0,
+      "ltp": 1307.2,
+      "pe": 11.24,
+      "forwardPe": 17.15,
+      "pb": 2.82,
       "evEbitda": 9.88,
       "roe": 31.93,
       "debtEq": 0.62,
@@ -4808,7 +4968,7 @@
       "divYield": 0.54,
       "cfoPatRatio": 1.13,
       "fcfMargin": 5.66,
-      "fcfYield": 3.3,
+      "fcfYield": 3.29,
       "fundamentalScore": 86.5,
       "scoreBreakdown": {
         "growthDelta": 30.0,
@@ -4827,9 +4987,9 @@
         "revAccelDelta": 6.09
       },
       "isFinancial": false,
-      "estBear": 1541.1,
-      "estBase": 1775.8,
-      "estBull": 1984.4,
+      "estBear": 1545.1,
+      "estBase": 1780.4,
+      "estBull": 1989.6,
       "estUpsidePct": 36.2,
       "profile": {
         "industry": "Steel",
@@ -4993,15 +5153,213 @@
       },
       "synced": true
     },
+    "BEL": {
+      "symbol": "BEL",
+      "company": "Bharat Electronics",
+      "sector": "Defence",
+      "mcapCr": 309898.0,
+      "ltp": 423.95,
+      "pe": 48.45,
+      "forwardPe": 37.94,
+      "pb": 11.78,
+      "evEbitda": 35.36,
+      "roe": 26.75,
+      "debtEq": 0.0,
+      "grossMargin": 45.68,
+      "opMargin": 26.27,
+      "revGrowth": 16.16,
+      "divYield": 0.59,
+      "cfoPatRatio": 0.25,
+      "fcfMargin": 2.01,
+      "fcfYield": 0.18,
+      "fundamentalScore": 55.5,
+      "scoreBreakdown": {
+        "growthDelta": 21.0,
+        "cashFlow": 8.0,
+        "balanceSheet": 20.0,
+        "valuation": 6.5
+      },
+      "growthMetrics": {
+        "revCagr": 15.9,
+        "revYoY": 16.16,
+        "patCagr": 26.64,
+        "patYoY": 13.92,
+        "marginDelta": -0.27,
+        "yfRevGrowth": 26.5,
+        "yfEarnGrowth": 19.9,
+        "revAccelDelta": 0.26
+      },
+      "isFinancial": false,
+      "estBear": 387.5,
+      "estBase": 463.8,
+      "estBull": 531.6,
+      "estUpsidePct": 9.4,
+      "profile": {
+        "industry": "Aerospace & Defense",
+        "businessSummary": "Bharat Electronics Limited designs, manufactures, and supplies electronic equipment and systems for the defense and civilian markets in India. The company's defense products include defense communication products, land-based radars, naval systems, electronic warfare systems, avionics, electro optics, tank and armored fighting vehicle electronic systems, weapon systems, C4I systems, upgrades, shelters and masts, simulators, batteries, components and devices, fuzes and unmanned systems; microwave tubes and power modules, microwave super components, digital multichannel data recorders, and hybrid micro circuits; and micro-electro mechanical systems, such as pressure transducers, and conductivity temperature and depth sensors. Its non-defense products comprise e-governance systems, homeland security products, civilian radars, and telecom and broadcast systems; integrated traffic management systems, real time train information systems, and solar power solutions; and PD and strategic products, silicon radiation detectors, passive vacuum devices, EMI filters, and multichannel voice logging recorder systems. It also provides electronic manufacturing services, including PCB assembly and testing, precision fabrication, microwave integrated circuit assemblies, super components modules, cable assemblies, and antennae manufacturing services; designs and manufactures transformers, coils, chokes, and sub-assemblies; and software services. In addition, the company offers cyber security products, such as data diodes and secure storage products; EV charging stations; and platform screen doors. Further, the company provides security architecture conceptualization and consulting, and information security audit services. It exports its products to the United States, France, Spain, the United Kingdom, Mauritius, Seychelles, Mauritius, the Republic of Armenia, Sri Lanka, Sweden, and Israel. Bharat Electronics Limited was incorporated in 1954 and is headquartered in Bengaluru, India.",
+        "website": "https://www.bel-india.in",
+        "employees": 9420,
+        "officers": [
+          {
+            "name": "Mr. Manoj  Jain",
+            "title": "MD & Chairman"
+          },
+          {
+            "name": "Mr. Damodar S. Bhattad",
+            "title": "CFO, Director of Finance & Whole-Time Director"
+          },
+          {
+            "name": "Mr. Rajnish  Sharma",
+            "title": "Director of Bangalore Complex & Director"
+          },
+          {
+            "name": "Mr. Hari Kumar Raghavan Nair",
+            "title": "Director of R&D and Director"
+          },
+          {
+            "name": "Mr. Kamesh  Kasana",
+            "title": "Director of Other Units & Whole Time Director"
+          }
+        ],
+        "governanceRisks": {},
+        "targetMeanPrice": 496.78,
+        "analystCount": 32,
+        "recommendationKey": "strong_buy",
+        "beta": 0.32
+      },
+      "years": [
+        "2026",
+        "2025",
+        "2024",
+        "2023",
+        "2022"
+      ],
+      "pnl": {
+        "revenue": {
+          "2026": 27610.11,
+          "2025": 23768.75,
+          "2024": 20268.24,
+          "2023": 17734.44
+        },
+        "grossProfit": {
+          "2026": 12759.0,
+          "2025": 10922.69,
+          "2024": 9325.89,
+          "2023": 7566.98
+        },
+        "ebitda": {
+          "2026": 8891.68,
+          "2025": 7717.43,
+          "2024": 5870.35,
+          "2023": 4477.61
+        },
+        "ebit": {
+          "2026": 8059.46,
+          "2025": 7108.39,
+          "2024": 5273.07,
+          "2023": 3937.5
+        },
+        "interestExpense": {
+          "2026": 6.5,
+          "2025": 9.39,
+          "2024": 6.86,
+          "2023": 14.59
+        },
+        "pat": {
+          "2026": 6062.0,
+          "2025": 5321.44,
+          "2024": 3984.52,
+          "2023": 2984.42
+        },
+        "ebitdaMargin": {
+          "2023": 25.25,
+          "2024": 28.96,
+          "2025": 32.47,
+          "2026": 32.2
+        },
+        "netMargin": {
+          "2023": 16.83,
+          "2024": 19.66,
+          "2025": 22.39,
+          "2026": 21.96
+        }
+      },
+      "balanceSheet": {
+        "totalAssets": {
+          "2026": 44537.52,
+          "2025": 40831.86,
+          "2024": 39526.68,
+          "2023": 35491.17
+        },
+        "currentAssets": {
+          "2026": 38056.87,
+          "2025": 34857.88,
+          "2024": 34062.98,
+          "2023": 30047.74
+        },
+        "currentLiabilities": {
+          "2026": 19259.75,
+          "2025": 19752.54,
+          "2024": 22026.73,
+          "2023": 20565.78
+        },
+        "totalEquity": {
+          "2026": 23988.31,
+          "2025": 19973.89,
+          "2024": 16326.47,
+          "2023": 13861.63
+        },
+        "totalDebt": {
+          "2026": 65.46,
+          "2025": 61.23,
+          "2024": 62.51,
+          "2023": 61.34
+        },
+        "cash": {
+          "2026": 1887.96,
+          "2025": 713.45,
+          "2024": 1206.32,
+          "2023": 3945.69
+        }
+      },
+      "cashFlow": {
+        "cfo": {
+          "2026": 1541.37,
+          "2025": 564.27,
+          "2024": 4659.49,
+          "2023": 1199.26
+        },
+        "capex": {
+          "2026": -985.36,
+          "2025": -1011.28,
+          "2024": -652.53,
+          "2023": -590.45
+        },
+        "fcf": {
+          "2026": 556.01,
+          "2025": -447.01,
+          "2024": 4006.96,
+          "2023": 608.81
+        },
+        "dividends": {
+          "2026": -2082.89,
+          "2025": -1680.78,
+          "2024": -1462.09,
+          "2023": -1242.8
+        },
+        "buybacks": {}
+      },
+      "synced": true
+    },
     "NTPC": {
       "symbol": "NTPC",
       "company": "NTPC",
       "sector": "Power",
-      "mcapCr": 307287.0,
-      "ltp": 316.9,
-      "pe": 10.63,
-      "forwardPe": 11.2,
-      "pb": 1.44,
+      "mcapCr": 309712.0,
+      "ltp": 319.4,
+      "pe": 10.62,
+      "forwardPe": 11.29,
+      "pb": 1.45,
       "evEbitda": 9.05,
       "roe": 14.46,
       "debtEq": 1.26,
@@ -5011,7 +5369,7 @@
       "divYield": 3.77,
       "cfoPatRatio": 1.88,
       "fcfMargin": 3.66,
-      "fcfYield": 2.23,
+      "fcfYield": 2.21,
       "fundamentalScore": 61.5,
       "scoreBreakdown": {
         "growthDelta": 13.0,
@@ -5030,9 +5388,9 @@
         "revAccelDelta": -2.47
       },
       "isFinancial": false,
-      "estBear": 311.5,
-      "estBase": 368.6,
-      "estBull": 419.3,
+      "estBear": 314.0,
+      "estBase": 371.5,
+      "estBull": 422.6,
       "estUpsidePct": 16.3,
       "profile": {
         "industry": "Utilities - Regulated Electric",
@@ -5193,213 +5551,15 @@
       },
       "synced": true
     },
-    "BEL": {
-      "symbol": "BEL",
-      "company": "Bharat Electronics",
-      "sector": "Defence",
-      "mcapCr": 308217.0,
-      "ltp": 420.9,
-      "pe": 48.19,
-      "forwardPe": 37.73,
-      "pb": 11.72,
-      "evEbitda": 35.36,
-      "roe": 26.75,
-      "debtEq": 0.0,
-      "grossMargin": 45.68,
-      "opMargin": 26.27,
-      "revGrowth": 16.16,
-      "divYield": 0.59,
-      "cfoPatRatio": 0.25,
-      "fcfMargin": 2.01,
-      "fcfYield": 0.18,
-      "fundamentalScore": 55.5,
-      "scoreBreakdown": {
-        "growthDelta": 21.0,
-        "cashFlow": 8.0,
-        "balanceSheet": 20.0,
-        "valuation": 6.5
-      },
-      "growthMetrics": {
-        "revCagr": 15.9,
-        "revYoY": 16.16,
-        "patCagr": 26.64,
-        "patYoY": 13.92,
-        "marginDelta": -0.27,
-        "yfRevGrowth": 26.5,
-        "yfEarnGrowth": 19.9,
-        "revAccelDelta": 0.26
-      },
-      "isFinancial": false,
-      "estBear": 384.7,
-      "estBase": 460.5,
-      "estBull": 527.8,
-      "estUpsidePct": 9.4,
-      "profile": {
-        "industry": "Aerospace & Defense",
-        "businessSummary": "Bharat Electronics Limited designs, manufactures, and supplies electronic equipment and systems for the defense and civilian markets in India. The company's defense products include defense communication products, land-based radars, naval systems, electronic warfare systems, avionics, electro optics, tank and armored fighting vehicle electronic systems, weapon systems, C4I systems, upgrades, shelters and masts, simulators, batteries, components and devices, fuzes and unmanned systems; microwave tubes and power modules, microwave super components, digital multichannel data recorders, and hybrid micro circuits; and micro-electro mechanical systems, such as pressure transducers, and conductivity temperature and depth sensors. Its non-defense products comprise e-governance systems, homeland security products, civilian radars, and telecom and broadcast systems; integrated traffic management systems, real time train information systems, and solar power solutions; and PD and strategic products, silicon radiation detectors, passive vacuum devices, EMI filters, and multichannel voice logging recorder systems. It also provides electronic manufacturing services, including PCB assembly and testing, precision fabrication, microwave integrated circuit assemblies, super components modules, cable assemblies, and antennae manufacturing services; designs and manufactures transformers, coils, chokes, and sub-assemblies; and software services. In addition, the company offers cyber security products, such as data diodes and secure storage products; EV charging stations; and platform screen doors. Further, the company provides security architecture conceptualization and consulting, and information security audit services. It exports its products to the United States, France, Spain, the United Kingdom, Mauritius, Seychelles, Mauritius, the Republic of Armenia, Sri Lanka, Sweden, and Israel. Bharat Electronics Limited was incorporated in 1954 and is headquartered in Bengaluru, India.",
-        "website": "https://www.bel-india.in",
-        "employees": 9420,
-        "officers": [
-          {
-            "name": "Mr. Manoj  Jain",
-            "title": "MD & Chairman"
-          },
-          {
-            "name": "Mr. Damodar S. Bhattad",
-            "title": "CFO, Director of Finance & Whole-Time Director"
-          },
-          {
-            "name": "Mr. Rajnish  Sharma",
-            "title": "Director of Bangalore Complex & Director"
-          },
-          {
-            "name": "Mr. Hari Kumar Raghavan Nair",
-            "title": "Director of R&D and Director"
-          },
-          {
-            "name": "Mr. Kamesh  Kasana",
-            "title": "Director of Other Units & Whole Time Director"
-          }
-        ],
-        "governanceRisks": {},
-        "targetMeanPrice": 496.78,
-        "analystCount": 32,
-        "recommendationKey": "strong_buy",
-        "beta": 0.32
-      },
-      "years": [
-        "2026",
-        "2025",
-        "2024",
-        "2023",
-        "2022"
-      ],
-      "pnl": {
-        "revenue": {
-          "2026": 27610.11,
-          "2025": 23768.75,
-          "2024": 20268.24,
-          "2023": 17734.44
-        },
-        "grossProfit": {
-          "2026": 12759.0,
-          "2025": 10922.69,
-          "2024": 9325.89,
-          "2023": 7566.98
-        },
-        "ebitda": {
-          "2026": 8891.68,
-          "2025": 7717.43,
-          "2024": 5870.35,
-          "2023": 4477.61
-        },
-        "ebit": {
-          "2026": 8059.46,
-          "2025": 7108.39,
-          "2024": 5273.07,
-          "2023": 3937.5
-        },
-        "interestExpense": {
-          "2026": 6.5,
-          "2025": 9.39,
-          "2024": 6.86,
-          "2023": 14.59
-        },
-        "pat": {
-          "2026": 6062.0,
-          "2025": 5321.44,
-          "2024": 3984.52,
-          "2023": 2984.42
-        },
-        "ebitdaMargin": {
-          "2023": 25.25,
-          "2024": 28.96,
-          "2025": 32.47,
-          "2026": 32.2
-        },
-        "netMargin": {
-          "2023": 16.83,
-          "2024": 19.66,
-          "2025": 22.39,
-          "2026": 21.96
-        }
-      },
-      "balanceSheet": {
-        "totalAssets": {
-          "2026": 44537.52,
-          "2025": 40831.86,
-          "2024": 39526.68,
-          "2023": 35491.17
-        },
-        "currentAssets": {
-          "2026": 38056.87,
-          "2025": 34857.88,
-          "2024": 34062.98,
-          "2023": 30047.74
-        },
-        "currentLiabilities": {
-          "2026": 19259.75,
-          "2025": 19752.54,
-          "2024": 22026.73,
-          "2023": 20565.78
-        },
-        "totalEquity": {
-          "2026": 23988.31,
-          "2025": 19973.89,
-          "2024": 16326.47,
-          "2023": 13861.63
-        },
-        "totalDebt": {
-          "2026": 65.46,
-          "2025": 61.23,
-          "2024": 62.51,
-          "2023": 61.34
-        },
-        "cash": {
-          "2026": 1887.96,
-          "2025": 713.45,
-          "2024": 1206.32,
-          "2023": 3945.69
-        }
-      },
-      "cashFlow": {
-        "cfo": {
-          "2026": 1541.37,
-          "2025": 564.27,
-          "2024": 4659.49,
-          "2023": 1199.26
-        },
-        "capex": {
-          "2026": -985.36,
-          "2025": -1011.28,
-          "2024": -652.53,
-          "2023": -590.45
-        },
-        "fcf": {
-          "2026": 556.01,
-          "2025": -447.01,
-          "2024": 4006.96,
-          "2023": 608.81
-        },
-        "dividends": {
-          "2026": -2082.89,
-          "2025": -1680.78,
-          "2024": -1462.09,
-          "2023": -1242.8
-        },
-        "buybacks": {}
-      },
-      "synced": true
-    },
     "ADANIENT": {
       "symbol": "ADANIENT",
       "company": "Adani Enterprises",
       "sector": "Conglomerate",
-      "mcapCr": 305359.0,
-      "ltp": 2255.7,
-      "pe": 48.09,
-      "forwardPe": 40.1,
-      "pb": 3.11,
+      "mcapCr": 305941.0,
+      "ltp": 2260.0,
+      "pe": 48.18,
+      "forwardPe": 40.17,
+      "pb": 3.12,
       "evEbitda": 23.6,
       "roe": 6.44,
       "debtEq": 1.14,
@@ -5409,7 +5569,7 @@
       "divYield": 6.0,
       "cfoPatRatio": 0.25,
       "fcfMargin": -30.87,
-      "fcfYield": -10.16,
+      "fcfYield": -10.14,
       "fundamentalScore": 40.5,
       "scoreBreakdown": {
         "growthDelta": 19.5,
@@ -5428,9 +5588,9 @@
         "revAccelDelta": 10.27
       },
       "isFinancial": false,
-      "estBear": 2377.5,
-      "estBase": 2783.5,
-      "estBull": 3144.4,
+      "estBear": 2382.0,
+      "estBase": 2788.8,
+      "estBull": 3150.4,
       "estUpsidePct": 23.4,
       "profile": {
         "industry": "Thermal Coal",
@@ -5593,11 +5753,11 @@
       "symbol": "BAJAJFINSV",
       "company": "Bajaj Finserv",
       "sector": "Financial Services",
-      "mcapCr": 291405.0,
-      "ltp": 1821.0,
-      "pe": 28.6,
-      "forwardPe": 19.34,
-      "pb": 3.47,
+      "mcapCr": 292189.0,
+      "ltp": 1825.9,
+      "pe": 27.59,
+      "forwardPe": 19.39,
+      "pb": 3.48,
       "evEbitda": 12.34,
       "roe": 15.22,
       "debtEq": 2.82,
@@ -5607,7 +5767,7 @@
       "divYield": 7.0,
       "cfoPatRatio": -5.64,
       "fcfMargin": -37.71,
-      "fcfYield": -19.47,
+      "fcfYield": -19.42,
       "fundamentalScore": 63.7,
       "scoreBreakdown": {
         "growthDelta": 14.0,
@@ -5626,9 +5786,9 @@
         "revAccelDelta": -9.19
       },
       "isFinancial": true,
-      "estBear": 1886.6,
-      "estBase": 2214.3,
-      "estBull": 2505.7,
+      "estBear": 1891.6,
+      "estBase": 2220.3,
+      "estBull": 2512.4,
       "estUpsidePct": 21.6,
       "profile": {
         "industry": "Financial Conglomerates",
@@ -5769,11 +5929,11 @@
       "symbol": "BAJAJ-AUTO",
       "company": "Bajaj Auto",
       "sector": "Auto",
-      "mcapCr": 283488.0,
-      "ltp": 10316.0,
-      "pe": 22.05,
-      "forwardPe": 20.37,
-      "pb": 7.77,
+      "mcapCr": 284188.0,
+      "ltp": 10350.0,
+      "pe": 22.12,
+      "forwardPe": 20.44,
+      "pb": 7.8,
       "evEbitda": 16.5,
       "roe": 35.56,
       "debtEq": 0.7,
@@ -5802,9 +5962,9 @@
         "revAccelDelta": 3.42
       },
       "isFinancial": false,
-      "estBear": 12255.4,
-      "estBase": 14112.3,
-      "estBull": 15762.8,
+      "estBear": 12295.8,
+      "estBase": 14158.8,
+      "estBull": 15814.8,
       "estUpsidePct": 36.8,
       "profile": {
         "industry": "Auto Manufacturers",
@@ -5972,10 +6132,10 @@
       "symbol": "ONGC",
       "company": "ONGC",
       "sector": "Oil & Gas",
-      "mcapCr": 272363.0,
-      "ltp": 216.5,
-      "pe": 5.5,
-      "forwardPe": 5.24,
+      "mcapCr": 274112.0,
+      "ltp": 217.89,
+      "pe": 5.54,
+      "forwardPe": 5.27,
       "pb": 0.68,
       "evEbitda": 4.25,
       "roe": 12.14,
@@ -5986,7 +6146,7 @@
       "divYield": 9.79,
       "cfoPatRatio": 2.72,
       "fcfMargin": 8.87,
-      "fcfYield": 21.56,
+      "fcfYield": 21.43,
       "fundamentalScore": 67.5,
       "scoreBreakdown": {
         "growthDelta": 11.0,
@@ -6005,9 +6165,9 @@
         "revAccelDelta": 0.96
       },
       "isFinancial": false,
-      "estBear": 226.7,
-      "estBase": 265.6,
-      "estBull": 300.3,
+      "estBear": 228.1,
+      "estBase": 267.4,
+      "estBull": 302.2,
       "estUpsidePct": 22.7,
       "profile": {
         "industry": "Oil & Gas Integrated",
@@ -6166,175 +6326,15 @@
       },
       "synced": true
     },
-    "LICI": {
-      "symbol": "LICI",
-      "company": "LIC of India",
-      "sector": "Insurance",
-      "mcapCr": 508403.0,
-      "ltp": 401.9,
-      "pe": 8.19,
-      "forwardPe": 6.84,
-      "pb": 3.01,
-      "evEbitda": 7.48,
-      "roe": 40.57,
-      "debtEq": null,
-      "grossMargin": 10.93,
-      "opMargin": 6.72,
-      "revGrowth": 8.72,
-      "divYield": 2.44,
-      "cfoPatRatio": null,
-      "fcfMargin": -2.82,
-      "fcfYield": -5.38,
-      "fundamentalScore": 76.5,
-      "scoreBreakdown": {
-        "growthDelta": 17.0,
-        "cashFlow": 22.5,
-        "balanceSheet": 18.0,
-        "valuation": 19.0
-      },
-      "growthMetrics": {
-        "revCagr": 7.26,
-        "revYoY": 8.72,
-        "patCagr": 16.86,
-        "patYoY": 18.9,
-        "marginDelta": null,
-        "yfRevGrowth": 9.8,
-        "yfEarnGrowth": 758.3,
-        "revAccelDelta": 1.46
-      },
-      "isFinancial": true,
-      "estBear": 424.8,
-      "estBase": 497.2,
-      "estBull": 561.5,
-      "estUpsidePct": 23.7,
-      "profile": {
-        "industry": "Insurance - Life",
-        "businessSummary": "Life Insurance Corporation of India provides life insurance products in India, Fiji, Mauritius, and the United Kingdom. The company offers insurance plans, including endowment, whole life, term insurance, money back, and term assurance plans, as well as riders comprising accidental death and disability benefit, critical illness benefit, and premium waiver benefit riders. It also provides pension, unit linked, micro insurance, withdrawn, and health plans, as well as various group schemes. The company was incorporated in 1956 and is based in Mumbai, India.",
-        "website": "https://www.licindia.in",
-        "employees": 84565,
-        "officers": [
-          {
-            "name": "Mr. Doraiswamy  Ramchandran",
-            "title": "MD, CEO & Director"
-          },
-          {
-            "name": "Mr. Ratnakar  Patnaik",
-            "title": "MD & Director"
-          },
-          {
-            "name": "Mr. Ramakrishnan  Chander",
-            "title": "MD & Director"
-          },
-          {
-            "name": "Ms. Sonija M. S.",
-            "title": "Chief Financial Officer"
-          },
-          {
-            "name": "Mr. Arindam Das Gupta",
-            "title": "Chief Investment Officer & Executive Director of Investment \u0096 Front Office"
-          }
-        ],
-        "governanceRisks": {},
-        "targetMeanPrice": 522.26,
-        "analystCount": 23,
-        "recommendationKey": "strong_buy",
-        "beta": 0.52
-      },
-      "years": [
-        "2026",
-        "2025",
-        "2024",
-        "2023",
-        "2022"
-      ],
-      "pnl": {
-        "revenue": {
-          "2026": 968824.68,
-          "2025": 891125.26,
-          "2024": 849030.87,
-          "2023": 785217.08
-        },
-        "grossProfit": {},
-        "ebitda": {},
-        "ebit": {
-          "2026": 57657.19,
-          "2025": 48493.26,
-          "2024": 41184.48,
-          "2023": 36158.37
-        },
-        "interestExpense": {
-          "2026": 133.31,
-          "2025": 142.65,
-          "2024": 127.88,
-          "2023": 77.43
-        },
-        "pat": {
-          "2026": 57453.15,
-          "2025": 48320.33,
-          "2024": 40915.85,
-          "2023": 35996.65
-        },
-        "ebitdaMargin": {},
-        "netMargin": {
-          "2023": 4.58,
-          "2024": 4.82,
-          "2025": 5.42,
-          "2026": 5.93
-        }
-      },
-      "balanceSheet": {
-        "totalAssets": {
-          "2026": 5948556.4,
-          "2025": 5660568.46,
-          "2024": 5316047.42,
-          "2023": 4578491.36
-        },
-        "currentAssets": {},
-        "currentLiabilities": {},
-        "totalEquity": {
-          "2026": 176605.34,
-          "2025": 127226.39,
-          "2024": 82746.87,
-          "2023": 46232.87
-        },
-        "totalDebt": {
-          "2022": 1.29
-        },
-        "cash": {
-          "2026": 63345.12,
-          "2025": 54453.63,
-          "2024": 36165.31,
-          "2023": 30902.33
-        }
-      },
-      "cashFlow": {
-        "cfo": {},
-        "capex": {
-          "2026": -1115.78,
-          "2025": -776.73,
-          "2024": -767.77,
-          "2023": -886.47
-        },
-        "fcf": {
-          "2026": -27327.26,
-          "2025": -10497.3,
-          "2024": 25780.17,
-          "2023": 53632.04
-        },
-        "dividends": {},
-        "buybacks": {}
-      },
-      "synced": true
-    },
     "NESTLEIND": {
       "symbol": "NESTLEIND",
       "company": "Nestle India",
       "sector": "FMCG",
-      "mcapCr": 248579.0,
-      "ltp": 1289.1,
-      "pe": 60.95,
-      "forwardPe": 51.85,
-      "pb": 42.99,
+      "mcapCr": 249543.0,
+      "ltp": 1294.1,
+      "pe": 61.19,
+      "forwardPe": 52.05,
+      "pb": 43.16,
       "evEbitda": 41.98,
       "roe": 79.86,
       "debtEq": 0.08,
@@ -6363,9 +6363,9 @@
         "revAccelDelta": 5.54
       },
       "isFinancial": false,
-      "estBear": 1388.4,
-      "estBase": 1620.4,
-      "estBull": 1826.7,
+      "estBear": 1393.7,
+      "estBase": 1626.7,
+      "estBull": 1833.7,
       "estUpsidePct": 25.7,
       "profile": {
         "industry": "Packaged Foods",
@@ -6516,10 +6516,10 @@
       "symbol": "POWERGRID",
       "company": "Power Grid Corp",
       "sector": "Power",
-      "mcapCr": 249210.0,
-      "ltp": 267.95,
-      "pe": 15.38,
-      "forwardPe": 13.88,
+      "mcapCr": 249442.0,
+      "ltp": 268.2,
+      "pe": 15.4,
+      "forwardPe": 13.89,
       "pb": 2.33,
       "evEbitda": 9.89,
       "roe": 15.75,
@@ -6530,7 +6530,7 @@
       "divYield": 4.47,
       "cfoPatRatio": 2.57,
       "fcfMargin": 7.81,
-      "fcfYield": 1.47,
+      "fcfYield": 1.46,
       "fundamentalScore": 36.5,
       "scoreBreakdown": {
         "growthDelta": 0.0,
@@ -6549,9 +6549,9 @@
         "revAccelDelta": 1.23
       },
       "isFinancial": false,
-      "estBear": 210.1,
-      "estBase": 258.3,
-      "estBull": 301.2,
+      "estBear": 210.3,
+      "estBase": 258.5,
+      "estBull": 301.5,
       "estUpsidePct": -3.6,
       "profile": {
         "industry": "Utilities - Regulated Electric",
@@ -6714,11 +6714,11 @@
       "symbol": "ASIANPAINT",
       "company": "Asian Paints",
       "sector": "Consumer Durables",
-      "mcapCr": 240843.0,
-      "ltp": 2512.8,
-      "pe": 49.8,
-      "forwardPe": 41.56,
-      "pb": 11.08,
+      "mcapCr": 241054.0,
+      "ltp": 2515.0,
+      "pe": 49.84,
+      "forwardPe": 41.6,
+      "pb": 11.09,
       "evEbitda": 34.41,
       "roe": 23.02,
       "debtEq": 0.21,
@@ -6728,7 +6728,7 @@
       "divYield": 1.16,
       "cfoPatRatio": 1.64,
       "fcfMargin": 15.76,
-      "fcfYield": 2.33,
+      "fcfYield": 2.32,
       "fundamentalScore": 71.0,
       "scoreBreakdown": {
         "growthDelta": 21.0,
@@ -6747,9 +6747,9 @@
         "revAccelDelta": 4.0
       },
       "isFinancial": false,
-      "estBear": 2236.4,
-      "estBase": 2688.7,
-      "estBull": 3090.7,
+      "estBear": 2238.3,
+      "estBase": 2691.1,
+      "estBull": 3093.4,
       "estUpsidePct": 7.0,
       "profile": {
         "industry": "Specialty Chemicals",
@@ -6915,11 +6915,11 @@
       "symbol": "COALINDIA",
       "company": "Coal India",
       "sector": "Metals & Mining",
-      "mcapCr": 234615.0,
-      "ltp": 380.7,
-      "pe": 7.03,
-      "forwardPe": 6.76,
-      "pb": 1.84,
+      "mcapCr": 235663.0,
+      "ltp": 382.4,
+      "pe": 7.06,
+      "forwardPe": 6.79,
+      "pb": 1.85,
       "evEbitda": 4.35,
       "roe": 28.33,
       "debtEq": 0.12,
@@ -6929,7 +6929,7 @@
       "divYield": 10.56,
       "cfoPatRatio": 1.39,
       "fcfMargin": 18.24,
-      "fcfYield": 13.09,
+      "fcfYield": 13.03,
       "fundamentalScore": 58.0,
       "scoreBreakdown": {
         "growthDelta": 0.0,
@@ -6948,9 +6948,9 @@
         "revAccelDelta": -7.26
       },
       "isFinancial": false,
-      "estBear": 322.1,
-      "estBase": 390.6,
-      "estBull": 451.5,
+      "estBear": 323.5,
+      "estBase": 392.3,
+      "estBull": 453.5,
       "estUpsidePct": 2.6,
       "profile": {
         "industry": "Thermal Coal",
@@ -7113,11 +7113,11 @@
       "symbol": "EICHERMOT",
       "company": "Eicher Motors",
       "sector": "Auto",
-      "mcapCr": 229687.0,
-      "ltp": 8366.0,
-      "pe": 38.47,
-      "forwardPe": 30.32,
-      "pb": 8.85,
+      "mcapCr": 230730.0,
+      "ltp": 8404.0,
+      "pe": 38.65,
+      "forwardPe": 30.46,
+      "pb": 8.89,
       "evEbitda": 36.32,
       "roe": 24.89,
       "debtEq": 0.02,
@@ -7127,7 +7127,7 @@
       "divYield": 0.98,
       "cfoPatRatio": 0.87,
       "fcfMargin": 15.08,
-      "fcfYield": 1.54,
+      "fcfYield": 1.53,
       "fundamentalScore": 86.0,
       "scoreBreakdown": {
         "growthDelta": 30.5,
@@ -7146,9 +7146,9 @@
         "revAccelDelta": 6.58
       },
       "isFinancial": false,
-      "estBear": 8909.8,
-      "estBase": 10415.7,
-      "estBull": 11754.2,
+      "estBear": 8950.3,
+      "estBase": 10463.0,
+      "estBull": 11807.6,
       "estUpsidePct": 24.5,
       "profile": {
         "industry": "Auto Manufacturers",
@@ -7311,11 +7311,11 @@
       "symbol": "DMART",
       "company": "Avenue Supermarts",
       "sector": "Retail",
-      "mcapCr": 225303.0,
-      "ltp": 3453.8,
-      "pe": 72.23,
-      "forwardPe": 51.97,
-      "pb": 8.63,
+      "mcapCr": 226099.0,
+      "ltp": 3466.0,
+      "pe": 72.88,
+      "forwardPe": 52.15,
+      "pb": 8.66,
       "evEbitda": 43.27,
       "roe": 12.72,
       "debtEq": 0.16,
@@ -7344,9 +7344,9 @@
         "revAccelDelta": -1.18
       },
       "isFinancial": false,
-      "estBear": 2911.6,
-      "estBase": 3533.2,
-      "estBull": 4085.8,
+      "estBear": 2921.8,
+      "estBase": 3545.7,
+      "estBull": 4100.3,
       "estUpsidePct": 2.3,
       "profile": {
         "industry": "Discount Stores",
@@ -7504,11 +7504,11 @@
       "symbol": "HINDZINC",
       "company": "Hindustan Zinc",
       "sector": "Metals & Mining",
-      "mcapCr": 224428.0,
-      "ltp": 531.15,
-      "pe": 10.77,
-      "forwardPe": 10.44,
-      "pb": 7.49,
+      "mcapCr": 225188.0,
+      "ltp": 532.95,
+      "pe": 10.81,
+      "forwardPe": 10.47,
+      "pb": 7.51,
       "evEbitda": 6.81,
       "roe": 95.41,
       "debtEq": 0.22,
@@ -7518,7 +7518,7 @@
       "divYield": 2.09,
       "cfoPatRatio": 1.23,
       "fcfMargin": 28.73,
-      "fcfYield": 5.23,
+      "fcfYield": 5.21,
       "fundamentalScore": 97.5,
       "scoreBreakdown": {
         "growthDelta": 33.5,
@@ -7537,9 +7537,9 @@
         "revAccelDelta": 12.77
       },
       "isFinancial": false,
-      "estBear": 629.9,
-      "estBase": 725.6,
-      "estBull": 810.5,
+      "estBear": 632.1,
+      "estBase": 728.0,
+      "estBull": 813.3,
       "estUpsidePct": 36.6,
       "profile": {
         "industry": "Other Industrial Metals & Mining",
@@ -7702,11 +7702,11 @@
       "symbol": "GRASIM",
       "company": "Grasim Industries",
       "sector": "Cement",
-      "mcapCr": 209693.0,
-      "ltp": 3091.5,
-      "pe": 43.46,
-      "forwardPe": 29.92,
-      "pb": 1.96,
+      "mcapCr": 210473.0,
+      "ltp": 3103.0,
+      "pe": 43.62,
+      "forwardPe": 30.04,
+      "pb": 1.97,
       "evEbitda": 12.73,
       "roe": 6.38,
       "debtEq": 1.44,
@@ -7716,7 +7716,7 @@
       "divYield": 32.0,
       "cfoPatRatio": -3.59,
       "fcfMargin": -19.06,
-      "fcfYield": -15.95,
+      "fcfYield": -15.89,
       "fundamentalScore": 58.0,
       "scoreBreakdown": {
         "growthDelta": 30.0,
@@ -7735,9 +7735,9 @@
         "revAccelDelta": 3.9
       },
       "isFinancial": false,
-      "estBear": 3833.5,
-      "estBase": 4389.9,
-      "estBull": 4884.6,
+      "estBear": 3847.7,
+      "estBase": 4406.3,
+      "estBull": 4902.7,
       "estUpsidePct": 42.0,
       "profile": {
         "industry": "Building Materials",
@@ -7904,11 +7904,11 @@
       "symbol": "INDIGO",
       "company": "InterGlobe Aviation",
       "sector": "Aviation",
-      "mcapCr": 208762.0,
-      "ltp": 5399.0,
+      "mcapCr": 209284.0,
+      "ltp": 5412.5,
       "pe": null,
-      "forwardPe": 24.95,
-      "pb": 41.8,
+      "forwardPe": 25.02,
+      "pb": 41.9,
       "evEbitda": 27.63,
       "roe": -60.12,
       "debtEq": 17.39,
@@ -7918,7 +7918,7 @@
       "divYield": 0.0,
       "cfoPatRatio": null,
       "fcfMargin": 25.61,
-      "fcfYield": 10.42,
+      "fcfYield": 10.4,
       "fundamentalScore": 24.0,
       "scoreBreakdown": {
         "growthDelta": 0.0,
@@ -7937,9 +7937,9 @@
         "revAccelDelta": -10.84
       },
       "isFinancial": false,
-      "estBear": 3606.5,
-      "estBase": 4578.4,
-      "estBull": 5442.2,
+      "estBear": 3615.5,
+      "estBase": 4589.8,
+      "estBull": 5455.8,
       "estUpsidePct": -15.2,
       "profile": {
         "industry": "Airlines",
@@ -8099,10 +8099,10 @@
       "symbol": "IOC",
       "company": "Indian Oil Corp",
       "sector": "Oil & Gas",
-      "mcapCr": null,
-      "ltp": 145.38,
-      "pe": 4.16,
-      "forwardPe": 7.56,
+      "mcapCr": 206368.0,
+      "ltp": 146.14,
+      "pe": 4.26,
+      "forwardPe": 7.82,
       "pb": 0.86,
       "evEbitda": 3.62,
       "roe": 22.62,
@@ -8113,11 +8113,11 @@
       "divYield": 2.24,
       "cfoPatRatio": 1.81,
       "fcfMargin": 5.3,
-      "fcfYield": null,
-      "fundamentalScore": 81.0,
+      "fcfYield": 23.15,
+      "fundamentalScore": 84.0,
       "scoreBreakdown": {
         "growthDelta": 26.0,
-        "cashFlow": 18.5,
+        "cashFlow": 21.5,
         "balanceSheet": 17.5,
         "valuation": 19.0
       },
@@ -8132,9 +8132,9 @@
         "revAccelDelta": 6.68
       },
       "isFinancial": false,
-      "estBear": 173.3,
-      "estBase": 199.5,
-      "estBull": 222.7,
+      "estBear": 174.2,
+      "estBase": 200.5,
+      "estBull": 223.9,
       "estUpsidePct": 37.2,
       "profile": {
         "industry": "Oil & Gas Refining & Marketing",
@@ -8297,11 +8297,11 @@
       "symbol": "SHRIRAMFIN",
       "company": "Shriram Finance",
       "sector": "NBFC",
-      "mcapCr": 204725.0,
-      "ltp": 870.0,
-      "pe": 14.5,
-      "forwardPe": 12.31,
-      "pb": 1.84,
+      "mcapCr": 205737.0,
+      "ltp": 874.3,
+      "pe": 14.57,
+      "forwardPe": 12.37,
+      "pb": 1.85,
       "evEbitda": null,
       "roe": 14.75,
       "debtEq": 1.46,
@@ -8311,7 +8311,7 @@
       "divYield": 1.44,
       "cfoPatRatio": -1.32,
       "fcfMargin": -28.0,
-      "fcfYield": -6.58,
+      "fcfYield": -6.55,
       "fundamentalScore": 62.1,
       "scoreBreakdown": {
         "growthDelta": 17.0,
@@ -8330,9 +8330,9 @@
         "revAccelDelta": -2.27
       },
       "isFinancial": true,
-      "estBear": 838.7,
-      "estBase": 995.3,
-      "estBull": 1134.5,
+      "estBear": 842.8,
+      "estBase": 1000.2,
+      "estBull": 1140.1,
       "estUpsidePct": 14.4,
       "profile": {
         "industry": "Credit Services",
@@ -8463,11 +8463,11 @@
       "symbol": "HINDALCO",
       "company": "Hindalco Industries",
       "sector": "Metals & Mining",
-      "mcapCr": 203492.0,
-      "ltp": 916.7,
-      "pe": 10.63,
-      "forwardPe": 8.18,
-      "pb": 1.27,
+      "mcapCr": 203726.0,
+      "ltp": 917.75,
+      "pe": 10.64,
+      "forwardPe": 8.28,
+      "pb": 1.28,
       "evEbitda": 6.65,
       "roe": 13.03,
       "debtEq": 0.74,
@@ -8477,7 +8477,7 @@
       "divYield": 0.55,
       "cfoPatRatio": 0.77,
       "fcfMargin": -7.22,
-      "fcfYield": -9.75,
+      "fcfYield": -9.74,
       "fundamentalScore": 41.0,
       "scoreBreakdown": {
         "growthDelta": 16.0,
@@ -8496,9 +8496,9 @@
         "revAccelDelta": 8.08
       },
       "isFinancial": false,
-      "estBear": 682.0,
-      "estBase": 847.0,
-      "estBull": 993.7,
+      "estBear": 682.8,
+      "estBase": 848.0,
+      "estBull": 994.8,
       "estUpsidePct": -7.6,
       "profile": {
         "industry": "Aluminum",
@@ -8664,11 +8664,11 @@
       "symbol": "TVSMOTOR",
       "company": "TVS Motor",
       "sector": "Auto",
-      "mcapCr": null,
-      "ltp": 4271.9,
-      "pe": 52.97,
-      "forwardPe": 34.14,
-      "pb": 17.89,
+      "mcapCr": 203516.0,
+      "ltp": 4282.5,
+      "pe": 53.17,
+      "forwardPe": 29.89,
+      "pb": 17.93,
       "evEbitda": 25.46,
       "roe": 37.23,
       "debtEq": 3.21,
@@ -8678,11 +8678,11 @@
       "divYield": 28.0,
       "cfoPatRatio": 0.62,
       "fcfMargin": -2.44,
-      "fcfYield": null,
-      "fundamentalScore": 74.5,
+      "fcfYield": -0.67,
+      "fundamentalScore": 72.0,
       "scoreBreakdown": {
         "growthDelta": 33.5,
-        "cashFlow": 9.5,
+        "cashFlow": 7.0,
         "balanceSheet": 11.5,
         "valuation": 20.0
       },
@@ -8697,9 +8697,9 @@
         "revAccelDelta": 6.58
       },
       "isFinancial": false,
-      "estBear": 5297.2,
-      "estBase": 6066.1,
-      "estBull": 6749.6,
+      "estBear": 5310.3,
+      "estBase": 6081.1,
+      "estBull": 6766.4,
       "estUpsidePct": 42.0,
       "profile": {
         "industry": "Auto Manufacturers",
@@ -8865,11 +8865,11 @@
       "symbol": "TATASTEEL",
       "company": "Tata Steel",
       "sector": "Metals & Mining",
-      "mcapCr": 198464.0,
-      "ltp": 159.13,
-      "pe": 16.79,
-      "forwardPe": 8.16,
-      "pb": 1.91,
+      "mcapCr": 198701.0,
+      "ltp": 159.32,
+      "pe": 17.13,
+      "forwardPe": 8.17,
+      "pb": 1.92,
       "evEbitda": 8.1,
       "roe": 11.69,
       "debtEq": 0.97,
@@ -8879,7 +8879,7 @@
       "divYield": 2.51,
       "cfoPatRatio": 3.25,
       "fcfMargin": 8.83,
-      "fcfYield": 10.33,
+      "fcfYield": 10.32,
       "fundamentalScore": 81.0,
       "scoreBreakdown": {
         "growthDelta": 26.0,
@@ -8898,9 +8898,9 @@
         "revAccelDelta": 7.78
       },
       "isFinancial": false,
-      "estBear": 191.8,
-      "estBase": 220.4,
-      "estBull": 245.9,
+      "estBear": 192.0,
+      "estBase": 220.7,
+      "estBull": 246.1,
       "estUpsidePct": 38.5,
       "profile": {
         "industry": "Steel",
@@ -9063,11 +9063,11 @@
       "symbol": "TORNTPHARM",
       "company": "Torrent Pharma",
       "sector": "Pharma",
-      "mcapCr": 194786.0,
-      "ltp": 5121.0,
-      "pe": 85.07,
-      "forwardPe": 56.36,
-      "pb": 10.59,
+      "mcapCr": 195604.0,
+      "ltp": 5142.5,
+      "pe": 85.42,
+      "forwardPe": 56.6,
+      "pb": 10.64,
       "evEbitda": 35.92,
       "roe": 15.65,
       "debtEq": 0.77,
@@ -9096,9 +9096,9 @@
         "revAccelDelta": 8.12
       },
       "isFinancial": false,
-      "estBear": 4788.1,
-      "estBase": 5709.9,
-      "estBull": 6529.3,
+      "estBear": 4808.2,
+      "estBase": 5733.9,
+      "estBull": 6556.7,
       "estUpsidePct": 11.5,
       "profile": {
         "industry": "Drug Manufacturers - Specialty & Generic",
@@ -9261,11 +9261,11 @@
       "symbol": "DLF",
       "company": "DLF",
       "sector": "Real Estate",
-      "mcapCr": 194139.0,
-      "ltp": 784.3,
-      "pe": 42.53,
-      "forwardPe": 31.11,
-      "pb": 4.26,
+      "mcapCr": 195451.0,
+      "ltp": 789.6,
+      "pe": 42.82,
+      "forwardPe": 31.32,
+      "pb": 4.29,
       "evEbitda": 187.66,
       "roe": 10.31,
       "debtEq": 0.01,
@@ -9275,7 +9275,7 @@
       "divYield": 1.02,
       "cfoPatRatio": 1.44,
       "fcfMargin": 75.89,
-      "fcfYield": 3.2,
+      "fcfYield": 3.18,
       "fundamentalScore": 36.5,
       "scoreBreakdown": {
         "growthDelta": 0.0,
@@ -9294,9 +9294,9 @@
         "revAccelDelta": -10.38
       },
       "isFinancial": false,
-      "estBear": 581.2,
-      "estBase": 722.3,
-      "estBull": 847.8,
+      "estBear": 585.1,
+      "estBase": 727.2,
+      "estBull": 853.6,
       "estUpsidePct": -7.9,
       "profile": {
         "industry": "Real Estate - Development",
@@ -9459,11 +9459,11 @@
       "symbol": "WIPRO",
       "company": "Wipro",
       "sector": "IT",
-      "mcapCr": 184273.0,
-      "ltp": 186.24,
-      "pe": 14.63,
-      "forwardPe": 13.5,
-      "pb": 2.32,
+      "mcapCr": 185085.0,
+      "ltp": 187.06,
+      "pe": 14.69,
+      "forwardPe": 13.56,
+      "pb": 2.33,
       "evEbitda": 9.27,
       "roe": 15.94,
       "debtEq": 0.28,
@@ -9473,7 +9473,7 @@
       "divYield": 4.23,
       "cfoPatRatio": 1.13,
       "fcfMargin": 14.44,
-      "fcfYield": 7.26,
+      "fcfYield": 7.22,
       "fundamentalScore": 44.5,
       "scoreBreakdown": {
         "growthDelta": 1.5,
@@ -9492,9 +9492,9 @@
         "revAccelDelta": 3.19
       },
       "isFinancial": false,
-      "estBear": 145.3,
-      "estBase": 178.8,
-      "estBull": 208.6,
+      "estBear": 145.9,
+      "estBase": 179.6,
+      "estBull": 209.5,
       "estUpsidePct": -4.0,
       "profile": {
         "industry": "Information Technology Services",
