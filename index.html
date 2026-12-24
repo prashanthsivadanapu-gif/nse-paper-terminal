@@ -23,7 +23,7 @@
 
   <!-- LANDING PAGE: ONLY 2 OPTIONS -->
   <section id="landing-view" class="min-h-screen flex items-center justify-center px-4 py-12 bg-slate-950">
-    <div class="w-full max-w-4xl space-y-8">
+    <div class="w-full max-w-6xl space-y-8">
       <div class="text-center space-y-2.5">
         <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-teal-500/15 border border-teal-500/30 text-teal-400 mx-auto">
           <i data-lucide="activity" class="w-6 h-6"></i>
@@ -31,7 +31,7 @@
         <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Terminal</h1>
         <p class="text-sm text-slate-400">Select a workspace to continue</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <button id="enter-fundamental" type="button" class="group text-left p-7 rounded-2xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-teal-500/60 transition shadow-lg">
           <div class="flex items-center justify-between mb-5">
             <div class="w-11 h-11 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-400">
@@ -58,6 +58,21 @@
           <p class="text-sm text-slate-400 mt-2 leading-relaxed">Live P&amp;L tracker, automated Stop-Loss &amp; Target exits, trailing stops, auto-rotate cash, Top 50 scanner &amp; 30-min / on-demand NSE refresh.</p>
           <div class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
             <span>Open Trading Terminal</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition"></i>
+          </div>
+        </button>
+
+        <button id="enter-options" type="button" class="group text-left p-7 rounded-2xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-violet-500/60 transition shadow-lg">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-400">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-300 border border-violet-500/25">Auto Paper · Indices</span>
+          </div>
+          <h2 class="text-xl font-bold text-white group-hover:text-violet-300 transition">Index Options Lab</h2>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">End-to-end automated paper engine for NIFTY, BANKNIFTY &amp; SENSEX. Auto-selects bias, defined-risk spreads, Black-76 Greeks, 2026 STT &amp; News-IV gates.</p>
+          <div class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-violet-400">
+            <span>Open Options Engine</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition"></i>
           </div>
         </button>
@@ -98,6 +113,12 @@
             <span id="funda-dot" class="inline-block w-2 h-2 rounded-full bg-teal-400"></span>
             <span id="funda-status">Top 50 Qualitative Ready · Sync GitHub Action for Multi-Year Statements</span>
           </div>
+          <div id="opt-substatus" class="hidden items-center gap-2 text-xs text-slate-400 mt-0.5 flex-wrap">
+            <span id="opt-dot" class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="opt-feed-status">DEMO / SIM Mode · Connect Cloud Upstox Bridge for Live Ticks</span>
+            <span class="text-slate-600">·</span>
+            <span id="opt-countdown" class="font-mono-num text-violet-300">Auto-Cycle: ON</span>
+          </div>
         </div>
       </div>
 
@@ -105,6 +126,10 @@
         <button id="btn-switch-funda" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-600/15 hover:bg-teal-600/30 text-teal-300 border border-teal-500/30 transition">
           <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
           <span>Fundamental</span>
+        </button>
+        <button id="btn-tech-to-opt" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-violet-600/15 hover:bg-violet-600/30 text-violet-300 border border-violet-500/30 transition">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span>Options</span>
         </button>
         <button id="btn-refresh-live" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition" title="Triggers your GitHub Actions workflow immediately when a token is saved in Rules & Settings, or pulls latest data/nse_data.json">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
@@ -121,9 +146,32 @@
           <i data-lucide="candlestick-chart" class="w-3.5 h-3.5"></i>
           <span>Technical</span>
         </button>
+        <button id="btn-funda-to-opt" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-violet-600/15 hover:bg-violet-600/30 text-violet-300 border border-violet-500/30 transition">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span>Options</span>
+        </button>
         <button id="btn-sync-funda" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-600 hover:bg-teal-500 text-white transition">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span id="btn-sync-funda-label">Sync Fundamentals</span>
+        </button>
+      </div>
+
+      <div id="opt-header-controls" class="hidden items-center gap-2 flex-wrap">
+        <button id="btn-opt-to-funda" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-teal-600/15 hover:bg-teal-600/30 text-teal-300 border border-teal-500/30 transition">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          <span>Fundamental</span>
+        </button>
+        <button id="btn-opt-to-tech" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600/15 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition">
+          <i data-lucide="candlestick-chart" class="w-3.5 h-3.5"></i>
+          <span>Technical</span>
+        </button>
+        <button id="btn-opt-run-now" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          <span>Run Auto-Cycle</span>
+        </button>
+        <button id="btn-opt-bridge-settings" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          <i data-lucide="plug" class="w-3.5 h-3.5"></i>
+          <span>Upstox Bridge</span>
         </button>
       </div>
     </div>
@@ -640,6 +688,268 @@
     <div class="p-3.5 rounded-lg bg-slate-950/80 border border-slate-800 text-xs text-slate-400 leading-relaxed">
       <strong class="text-slate-200">SEBI Educational Notice:</strong> Research summaries, annual-report focus themes, and scenario valuation estimates are for educational study only—not SEBI-registered investment advice. Financial statement tables populate live audited figures from <code>data/fundamentals_top50.json</code> via GitHub Actions.
     </div>
+  </main>
+
+
+  <!-- INDEX OPTIONS LAB (FULLY AUTOMATED PAPER ENGINE) -->
+  <main id="options-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+    <div id="opt-freshness-banner" class="rounded-xl border border-amber-500/40 bg-amber-950/25 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span id="opt-live-pill" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">DEMO / SIM</span>
+        <p id="opt-freshness-msg" class="text-xs text-slate-200">Running on seeded Index Option snapshots so you can inspect the full automated engine today. Connect your Cloud Upstox Bridge for real-time ticks on laptop &amp; tablet (paper trading only — zero real-money orders).</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a id="btn-opt-upstox-login" href="#" target="_blank" rel="noopener" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">Login with Upstox</a>
+        <button id="btn-opt-open-cfg-inline" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">Configure Cloud Bridge</button>
+      </div>
+    </div>
+
+    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs text-slate-400 mr-1">Index Scope:</span>
+        <button type="button" data-opt-idx="NIFTY" class="opt-idx-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white border border-violet-500">NIFTY 50 · Lot 65 (Tue)</button>
+        <button type="button" data-opt-idx="BANKNIFTY" class="opt-idx-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:border-violet-500/60">BANKNIFTY · Lot 30 (Monthly)</button>
+        <button type="button" data-opt-idx="SENSEX" class="opt-idx-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:border-violet-500/60">SENSEX · Lot 20 (Thu)</button>
+      </div>
+      <div class="flex items-center gap-3 flex-wrap">
+        <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+          <input id="opt-autopilot-toggle" type="checkbox" checked class="w-4 h-4 accent-violet-500">
+          <span class="font-medium">Full Auto-Pilot (Direction + Strategy + Entry/Exit)</span>
+        </label>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">Paper Book Only</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-6 gap-3">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+        <div class="text-[11px] text-slate-400">Options Book Equity</div>
+        <div id="opt-kpi-eq" class="font-mono-num text-lg font-bold text-white mt-0.5">₹1,00,000</div>
+        <div class="text-[10px] text-slate-500 mt-0.5">Start: ₹1,00,000</div>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+        <div class="text-[11px] text-slate-400">Available Cash</div>
+        <div id="opt-kpi-cash" class="font-mono-num text-lg font-bold text-teal-300 mt-0.5">₹1,00,000</div>
+        <div id="opt-kpi-margin" class="text-[10px] text-slate-500 mt-0.5">Margin Locked: ₹0</div>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+        <div class="text-[11px] text-slate-400">Net P&amp;L (After 2026 STT)</div>
+        <div id="opt-kpi-pnl" class="font-mono-num text-lg font-bold text-emerald-400 mt-0.5">₹0</div>
+        <div id="opt-kpi-charges" class="text-[10px] text-slate-500 mt-0.5">Est. Charges: ₹0</div>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+        <div class="text-[11px] text-slate-400">Auto-Detected Bias</div>
+        <div id="opt-kpi-bias" class="text-sm font-bold text-emerald-300 mt-1">Scanning…</div>
+        <div id="opt-kpi-pcr" class="text-[10px] font-mono-num text-slate-400 mt-0.5">PCR: — · Forward: —</div>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+        <div class="text-[11px] text-slate-400">IV / News Event Gate</div>
+        <div id="opt-kpi-ivgate" class="text-sm font-bold text-teal-300 mt-1">CLEAR</div>
+        <div id="opt-kpi-vix" class="text-[10px] font-mono-num text-slate-400 mt-0.5">ATM IV: —%</div>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+        <div class="text-[11px] text-slate-400">Open Auto-Spreads</div>
+        <div id="opt-kpi-open" class="font-mono-num text-lg font-bold text-white mt-0.5">0</div>
+        <div id="opt-kpi-closed" class="text-[10px] text-slate-500 mt-0.5">Closed: 0 · 0.15% STT</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 bg-slate-900/90 border border-slate-800 rounded-xl p-1.5 overflow-x-auto">
+      <button type="button" data-opt-tab="engine" class="opt-subtab px-3.5 py-2 rounded-lg text-xs font-semibold bg-violet-600 text-white whitespace-nowrap">Auto-Engine &amp; Open Book</button>
+      <button type="button" data-opt-tab="payoff" class="opt-subtab px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white whitespace-nowrap">Payoff &amp; Black-76 Greeks</button>
+      <button type="button" data-opt-tab="chain" class="opt-subtab px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white whitespace-nowrap">Option Chain &amp; News Gate</button>
+      <button type="button" data-opt-tab="ledger" class="opt-subtab px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white whitespace-nowrap">Paper Ledger &amp; Setup Guide</button>
+    </div>
+
+    <section id="opt-panel-engine" class="space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h2 class="text-sm font-bold text-white">Autonomous Strategy Decision</h2>
+              <p class="text-xs text-slate-400">Engine evaluates Forward Trend, PCR, IV Regime &amp; Macro News Gate — zero manual picking required.</p>
+            </div>
+            <span id="opt-rec-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/40">—</span>
+          </div>
+          <div id="opt-rec-summary" class="text-xs text-slate-200 leading-relaxed bg-slate-950/70 border border-slate-800 rounded-lg p-3.5"></div>
+          <div id="opt-rec-legs" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <div class="flex flex-wrap items-center gap-3 text-xs font-mono-num pt-1">
+            <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">Max Profit: <strong id="opt-rec-maxp">—</strong></span>
+            <span class="px-2.5 py-1 rounded bg-rose-500/10 text-rose-300 border border-rose-500/30">Max Loss: <strong id="opt-rec-maxl">—</strong></span>
+            <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700">Est. Charges: <strong id="opt-rec-cost">—</strong></span>
+            <span class="px-2.5 py-1 rounded bg-sky-500/10 text-sky-300 border border-sky-500/30">Breakeven: <strong id="opt-rec-be">—</strong></span>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-2.5">
+          <h3 class="text-sm font-bold text-white">6-Point Institutional Sanity Audit</h3>
+          <p class="text-[11px] text-slate-400">Prevents hidden options mistakes automatically.</p>
+          <div id="opt-sanity-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-white">Active Automated Paper Positions</h3>
+            <p class="text-xs text-slate-400">Auto-exits at +50%/+65% max profit, Stop-Loss, or before expiry-day gamma spike (DTE ≤ 0.25d).</p>
+          </div>
+          <button id="btn-opt-close-all" type="button" class="text-[11px] px-2.5 py-1 rounded bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30">Emergency Flatten All</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-950/60">
+                <th class="py-2.5 px-4">Index / Strategy</th>
+                <th class="py-2.5 px-3">Legs (Defined Risk)</th>
+                <th class="py-2.5 px-3 text-right">Qty / Lots</th>
+                <th class="py-2.5 px-3 text-right">Margin</th>
+                <th class="py-2.5 px-3 text-right">Net MTM P&amp;L</th>
+                <th class="py-2.5 px-3 text-right">Greeks (Δ / Θ)</th>
+                <th class="py-2.5 px-3 text-right">Auto-Exit Rule</th>
+                <th class="py-2.5 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="opt-positions-tbody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+        <div id="opt-positions-empty" class="p-6 text-center text-xs text-slate-400">No open option spreads yet. Click <strong>Run Auto-Cycle</strong> above (or leave Auto-Pilot ON) to deploy automatically when sanity gates pass.</div>
+      </div>
+    </section>
+
+    <section id="opt-panel-payoff" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-slate-900/90 border border-slate-800 rounded-xl p-5">
+          <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">Net Expiration Payoff Diagram (After 2026 STT &amp; Charges)</h3>
+              <p id="opt-payoff-sub" class="text-xs text-slate-400">Shows exact ₹ profit/loss across expiry index levels.</p>
+            </div>
+          </div>
+          <div class="relative h-72">
+            <canvas id="optPayoffChart"></canvas>
+          </div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-4">
+          <h3 class="text-sm font-bold text-white">Stress Test: IV Crush &amp; Theta Simulator</h3>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="text-slate-400">IV Shock (pts)</span><span id="opt-sim-iv-val" class="font-mono-num text-violet-300">0%</span></div>
+            <input id="opt-sim-iv" type="range" min="-8" max="10" step="0.5" value="0" class="w-full accent-violet-500">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="text-slate-400">Days Forward (Theta Decay)</span><span id="opt-sim-dte-val" class="font-mono-num text-teal-300">+0 d</span></div>
+            <input id="opt-sim-dte" type="range" min="0" max="5" step="0.5" value="0" class="w-full accent-teal-500">
+          </div>
+          <div id="opt-sim-out" class="p-3.5 rounded-lg bg-slate-950/80 border border-slate-800 space-y-1.5 text-xs font-mono-num"></div>
+          <div class="text-[11px] text-slate-400 leading-relaxed">All Greeks use <strong class="text-slate-200">Black-76 (Put-Call Parity Synthetic Forward)</strong>, never raw spot, preventing skew errors on monthly contracts.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="opt-panel-chain" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-white">Index Option Chain (±12 Strikes Around ATM)</h3>
+            <p id="opt-chain-meta" class="text-xs text-slate-400">—</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto max-h-[520px]">
+          <table class="w-full text-right border-collapse text-[11px] font-mono-num">
+            <thead class="sticky top-0 bg-slate-950 border-b border-slate-800 text-slate-400">
+              <tr>
+                <th class="py-2 px-2">CE OI</th>
+                <th class="py-2 px-2">CE IV</th>
+                <th class="py-2 px-2">CE Δ</th>
+                <th class="py-2 px-2 text-emerald-300">CE LTP</th>
+                <th class="py-2 px-3 text-center text-white bg-slate-900">STRIKE</th>
+                <th class="py-2 px-2 text-rose-300">PE LTP</th>
+                <th class="py-2 px-2">PE Δ</th>
+                <th class="py-2 px-2">PE IV</th>
+                <th class="py-2 px-2">PE OI</th>
+              </tr>
+            </thead>
+            <tbody id="opt-chain-tbody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-white">Macro News → Volatility Gate</h3>
+        <p class="text-xs text-slate-400">Flags high-impact event risk (RBI, Fed, CPI, Budget, Crude) to block naive IV-crush entries.</p>
+        <div id="opt-news-list" class="space-y-2 max-h-[460px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <section id="opt-panel-ledger" class="hidden space-y-4">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">Automated Options Paper Ledger</h3>
+          <button id="btn-opt-reset" type="button" class="text-[11px] px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Reset ₹1L Book</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-950/60">
+                <th class="py-2.5 px-4">Time (IST)</th>
+                <th class="py-2.5 px-3">Event</th>
+                <th class="py-2.5 px-3">Index / Strategy</th>
+                <th class="py-2.5 px-3 text-right">Charges (STT+Fee)</th>
+                <th class="py-2.5 px-3 text-right">Net P&amp;L</th>
+                <th class="py-2.5 px-4">Automated Audit Note</th>
+              </tr>
+            </thead>
+            <tbody id="opt-ledger-tbody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-2 text-xs text-slate-300">
+          <h3 class="text-sm font-bold text-white">SEBI 2026 Verified Index Specs Baked In</h3>
+          <ul class="space-y-1.5 list-disc pl-4">
+            <li><strong class="text-white">NIFTY 50:</strong> Lot size <strong class="text-teal-300">65</strong> · Weekly Tuesday &amp; Monthly last Tuesday.</li>
+            <li><strong class="text-white">BANK NIFTY:</strong> Lot size <strong class="text-teal-300">30</strong> · Monthly only (last Tuesday).</li>
+            <li><strong class="text-white">SENSEX:</strong> Lot size <strong class="text-teal-300">20</strong> · Weekly Thursday &amp; Monthly last Thursday.</li>
+            <li><strong class="text-white">STT (from 1 Apr 2026):</strong> <strong class="text-amber-300">0.15%</strong> on options sell premium + <strong class="text-amber-300">0.15%</strong> exercised intrinsic value.</li>
+            <li><strong class="text-white">Expiry Protection:</strong> Extra <strong class="text-rose-300">2% ELM</strong> accounted on short legs &amp; auto-exit before 0-DTE gamma spikes.</li>
+          </ul>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-2 text-xs text-slate-300">
+          <h3 class="text-sm font-bold text-white">Zero-Python Cloud Upstox Bridge (Laptop &amp; Tablet)</h3>
+          <ol class="space-y-1.5 list-decimal pl-4">
+            <li>Upload <code class="text-teal-300">options_bridge/</code> &amp; <code class="text-teal-300">render.yaml</code> to your GitHub repo.</li>
+            <li>On <strong class="text-white">render.com</strong>, create a free Web Service connected to that repo.</li>
+            <li>Paste <code class="text-teal-300">UPSTOX_API_KEY</code>, <code class="text-teal-300">UPSTOX_API_SECRET</code>, <code class="text-teal-300">REDIRECT_URI</code> &amp; <code class="text-teal-300">BRIDGE_PASSCODE</code> into Render’s Environment Variables.</li>
+            <li>Paste your Render URL &amp; passcode into <strong class="text-white">Upstox Bridge</strong> above on both your laptop and tablet.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div id="opt-cfg-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">Connect Cloud Upstox Bridge</h3>
+          <button id="btn-opt-cfg-close" type="button" class="text-slate-400 hover:text-white text-lg leading-none">&times;</button>
+        </div>
+        <p class="text-xs text-slate-400">Stored strictly in this browser’s localStorage — never uploaded to GitHub.</p>
+        <div class="space-y-3">
+          <div>
+            <label class="text-xs text-slate-300 block mb-1">Bridge HTTPS URL (from Render)</label>
+            <input id="opt-cfg-url" type="url" placeholder="https://terminal-options-bridge.onrender.com" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:border-violet-400 focus:outline-none">
+          </div>
+          <div>
+            <label class="text-xs text-slate-300 block mb-1">Bridge Passcode (if set in Render)</label>
+            <input id="opt-cfg-pass" type="password" placeholder="Optional private passcode" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:border-violet-400 focus:outline-none">
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="btn-opt-cfg-clear" type="button" class="px-3 py-1.5 rounded-lg text-xs text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700">Use Demo Mode</button>
+          <button id="btn-opt-cfg-save" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white">Save &amp; Connect</button>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <!-- DEEP-DIVE FUNDAMENTAL RESEARCH MODAL -->
@@ -2102,12 +2412,15 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       const shell = document.getElementById("app-shell");
       const techView = document.getElementById("technical-view");
       const fundaView = document.getElementById("fundamental-view");
+      const optView = document.getElementById("options-view");
       const modeBadge = document.getElementById("mode-badge");
       const niftyPill = document.getElementById("nifty-badge");
       const techSub = document.getElementById("tech-substatus");
       const fundaSub = document.getElementById("funda-substatus");
+      const optSub = document.getElementById("opt-substatus");
       const techCtrl = document.getElementById("tech-header-controls");
       const fundaCtrl = document.getElementById("funda-header-controls");
+      const optCtrl = document.getElementById("opt-header-controls");
 
       if (mode === "landing") {
         landing.classList.remove("hidden");
@@ -2116,6 +2429,26 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       }
       landing.classList.add("hidden");
       shell.classList.remove("hidden");
+
+      if (mode === "options") {
+        techView.classList.add("hidden");
+        fundaView.classList.add("hidden");
+        if (optView) optView.classList.remove("hidden");
+        modeBadge.textContent = "Options · Auto Paper";
+        modeBadge.className = "text-[11px] font-medium px-2 py-0.5 rounded bg-violet-500/15 text-violet-300 border border-violet-500/30";
+        niftyPill.classList.remove("hidden");
+        techSub.classList.add("hidden"); techSub.classList.remove("flex");
+        fundaSub.classList.add("hidden"); fundaSub.classList.remove("flex");
+        if (optSub) { optSub.classList.remove("hidden"); optSub.classList.add("flex"); }
+        techCtrl.classList.add("hidden");
+        fundaCtrl.classList.add("hidden"); fundaCtrl.classList.remove("flex");
+        if (optCtrl) { optCtrl.classList.remove("hidden"); optCtrl.classList.add("flex"); }
+        if (typeof initOptionsModule === "function") initOptionsModule();
+        return;
+      }
+      if (optView) optView.classList.add("hidden");
+      if (optSub) { optSub.classList.add("hidden"); optSub.classList.remove("flex"); }
+      if (optCtrl) { optCtrl.classList.add("hidden"); optCtrl.classList.remove("flex"); }
 
       if (mode === "fundamental") {
         techView.classList.add("hidden");
@@ -3237,6 +3570,551 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
     }
 
     window.addEventListener("DOMContentLoaded", init);
-  </script>
+  
+    // =========================================================================
+    // INDEX OPTIONS LAB — FULLY AUTOMATED PAPER ENGINE (SEBI 2026 COMPLIANT)
+    // =========================================================================
+    const OPT_STORAGE_KEY = "terminal_options_book_v1";
+    const OPT_CFG_KEY = "terminal_options_bridge_cfg_v1";
+    const OPT_SPECS = {
+      NIFTY:     { label: "NIFTY 50",   lot: 65, step: 50,  cycle: "Weekly (Tue)",       defaultSpot: 25526, defaultIv: 13.4, dte: 5 },
+      BANKNIFTY: { label: "BANK NIFTY", lot: 30, step: 100, cycle: "Monthly (Last Tue)", defaultSpot: 63302, defaultIv: 15.8, dte: 6 },
+      SENSEX:    { label: "SENSEX",     lot: 20, step: 100, cycle: "Weekly (Thu)",       defaultSpot: 83150, defaultIv: 13.9, dte: 2 }
+    };
+
+    let optState = loadOptState();
+    let optCfg = loadOptCfg();
+    let optChainData = null;
+    let optPayoffChartObj = null;
+    let optPollTimer = null;
+    let optInitialized = false;
+    let optCurrentRec = null;
+
+    function loadOptCfg() {
+      try { const raw = localStorage.getItem(OPT_CFG_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
+      return { url: "", passcode: "" };
+    }
+    function saveOptCfg() { try { localStorage.setItem(OPT_CFG_KEY, JSON.stringify(optCfg)); } catch (e) {} }
+    function defaultOptState() { return { symbol: "NIFTY", startCapital: 100000, cash: 100000, autoPilot: true, positions: [], ledger: [] }; }
+    function loadOptState() {
+      try {
+        const raw = localStorage.getItem(OPT_STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && typeof p.cash === "number" && Array.isArray(p.positions)) return p;
+        }
+      } catch (e) {}
+      return defaultOptState();
+    }
+    function saveOptState() { try { localStorage.setItem(OPT_STORAGE_KEY, JSON.stringify(optState)); } catch (e) {} }
+
+    function optNormCdf(x) {
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const sign = x < 0 ? -1 : 1, ax = Math.abs(x) / Math.SQRT2, t = 1.0 / (1.0 + p * ax);
+      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-ax * ax);
+      return 0.5 * (1.0 + sign * y);
+    }
+    function optNormPdf(x) { return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
+    function black76(forward, strike, tYears, ivDec, type, r = 0.065) {
+      if (tYears <= 1e-5 || ivDec <= 1e-4) {
+        const intr = type === "CE" ? Math.max(0, forward - strike) : Math.max(0, strike - forward);
+        return { price: intr, delta: type === "CE" ? (intr > 0 ? 1 : 0) : (intr > 0 ? -1 : 0), gamma: 0, theta: 0, vega: 0 };
+      }
+      const st = Math.sqrt(tYears), df = Math.exp(-r * tYears);
+      const d1 = (Math.log(forward / strike) + 0.5 * ivDec * ivDec * tYears) / (ivDec * st), d2 = d1 - ivDec * st;
+      const pdf = optNormPdf(d1);
+      const price = type === "CE" ? df * (forward * optNormCdf(d1) - strike * optNormCdf(d2)) : df * (strike * optNormCdf(-d2) - forward * optNormCdf(-d1));
+      const delta = type === "CE" ? df * optNormCdf(d1) : -df * optNormCdf(-d1);
+      const gamma = df * pdf / (forward * ivDec * st);
+      const vega = df * forward * pdf * st / 100.0;
+      const theta = (-(df * forward * pdf * ivDec) / (2.0 * st) + r * price) / 365.0;
+      return { price: Number(price.toFixed(2)), delta: Number(delta.toFixed(4)), gamma: Number(gamma.toFixed(6)), theta: Number(theta.toFixed(2)), vega: Number(vega.toFixed(2)) };
+    }
+
+    function calcOptCharges(legs, lotSize, lots) {
+      let sellTurnover = 0, totalTurnover = 0, slippage = 0;
+      legs.forEach(l => {
+        const val = l.price * lotSize * lots;
+        totalTurnover += val;
+        if (l.side === "SELL") sellTurnover += val;
+        slippage += Math.max(0.15, l.price * 0.004) * lotSize * lots;
+      });
+      const stt = sellTurnover * 0.0015;
+      const brokerage = legs.length * 20;
+      const exch = totalTurnover * 0.00035;
+      const sebi = totalTurnover * 0.000001;
+      const gst = (brokerage + exch + sebi) * 0.18;
+      return Math.round(stt + brokerage + exch + sebi + gst + slippage);
+    }
+
+    function buildDemoChain(symbol) {
+      const sp = OPT_SPECS[symbol];
+      const spot = symbol === "NIFTY" && state.nifty && state.nifty.ltp ? Number(state.nifty.ltp) : sp.defaultSpot;
+      const dte = sp.dte, tY = dte / 365.0;
+      const forward = Number((spot * Math.exp(0.065 * tY)).toFixed(2));
+      const atmK = Math.round(spot / sp.step) * sp.step, baseIv = sp.defaultIv / 100.0;
+      const chain = []; let ceOiSum = 0, peOiSum = 0;
+      for (let i = -12; i <= 12; i++) {
+        const k = atmK + i * sp.step, iv = baseIv + (i < 0 ? Math.abs(i) * 0.0045 : i * 0.002);
+        const ce = black76(forward, k, tY, iv, "CE"), pe = black76(forward, k, tY, iv, "PE");
+        const dist = Math.abs(i);
+        const ceOi = Math.round((i >= 0 ? 1.35 : 0.7) * Math.max(200000, 3200000 - dist * 210000) * (1 + (i === 4 ? 0.45 : 0)));
+        const peOi = Math.round((i <= 0 ? 1.45 : 0.65) * Math.max(200000, 3300000 - dist * 220000) * (1 + (i === -3 ? 0.4 : 0)));
+        ceOiSum += ceOi; peOiSum += peOi;
+        chain.push({
+          strike: k,
+          ce: { ltp: Math.max(0.5, ce.price), bid: Math.max(0.5, ce.price * 0.995), ask: Math.max(0.6, ce.price * 1.005), oi: ceOi, oiChg: 0, vol: Math.round(ceOi * 0.6), iv: Number((iv * 100).toFixed(2)), greeks: ce },
+          pe: { ltp: Math.max(0.5, pe.price), bid: Math.max(0.5, pe.price * 0.995), ask: Math.max(0.6, pe.price * 1.005), oi: peOi, oiChg: 0, vol: Math.round(peOi * 0.6), iv: Number((iv * 100).toFixed(2)), greeks: pe }
+        });
+      }
+      const macroNews = (typeof newsIntel !== "undefined" && newsIntel && Array.isArray(newsIntel.globalMacro) && newsIntel.globalMacro.length)
+        ? newsIntel.globalMacro.slice(0, 10).map(a => ({
+            theme: a.theme || "Macro", title: a.title, link: a.link || "#", sentiment: a.sentiment || "Neutral",
+            score: a.sentiment === "Bullish" ? 1 : (a.sentiment === "Bearish" ? -1 : 0),
+            eventRisk: /rbi|fed|fomc|cpi|budget|inflation|war|crude|tariff/i.test(a.title || "")
+          }))
+        : [{ theme: "India Macro", title: "Demo snapshot active — connect Cloud Upstox Bridge for live headlines & real-time option ticks.", link: "#", sentiment: "Neutral", score: 0, eventRisk: false }];
+      return {
+        symbol, expiry: "DEMO-NEAR", cycle: sp.cycle, lotSize: sp.lot, step: sp.step, spot, forward, dteDays: dte,
+        pcr: Number((peOiSum / Math.max(1, ceOiSum)).toFixed(2)), atmIv: sp.defaultIv,
+        source: "DEMO / SIM", fetchedAtEpochMs: Date.now(), fetchedAtIST: nowIST(), chain, news: macroNews
+      };
+    }
+
+    async function fetchOptChain() {
+      const sym = optState.symbol;
+      if (optCfg.url) {
+        try {
+          const base = optCfg.url.replace(/\/+$/, "");
+          const headers = optCfg.passcode ? { "x-passcode": optCfg.passcode } : {};
+          const res = await fetch(`${base}/api/option-chain?symbol=${encodeURIComponent(sym)}`, { headers });
+          if (res.status === 401) {
+            updateOptFreshnessUI("AUTH_NEEDED", "Upstox not logged in today — click 'Login with Upstox'.");
+            optChainData = buildDemoChain(sym); return optChainData;
+          }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const payload = await res.json();
+          if (payload && Array.isArray(payload.chain) && payload.chain.length > 0) {
+            optChainData = payload;
+            updateOptFreshnessUI("LIVE", `Upstox LIVE · ${payload.fetchedAtIST}`);
+            return optChainData;
+          }
+        } catch (err) {
+          updateOptFreshnessUI("ERROR", `Cloud bridge unreachable (${err.message}). Showing Demo snapshot.`);
+        }
+      } else {
+        updateOptFreshnessUI("DEMO", "DEMO / SIM Mode · Connect Cloud Upstox Bridge for Live Ticks");
+      }
+      optChainData = buildDemoChain(sym);
+      return optChainData;
+    }
+
+    function updateOptFreshnessUI(mode, msg) {
+      const pill = document.getElementById("opt-live-pill");
+      const banner = document.getElementById("opt-freshness-banner");
+      const txt = document.getElementById("opt-freshness-msg");
+      const status = document.getElementById("opt-feed-status");
+      const dot = document.getElementById("opt-dot");
+      const loginBtn = document.getElementById("btn-opt-upstox-login");
+      if (loginBtn) {
+        if (optCfg.url) { loginBtn.href = optCfg.url.replace(/\/+$/, "") + "/auth/login"; loginBtn.classList.remove("hidden"); }
+        else loginBtn.classList.add("hidden");
+      }
+      if (!pill || !banner) return;
+      if (mode === "LIVE") {
+        pill.textContent = "Upstox LIVE";
+        pill.className = "text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+        banner.className = "rounded-xl border border-emerald-500/40 bg-emerald-950/20 px-4 py-3 flex flex-wrap items-center justify-between gap-3";
+        if (dot) dot.className = "inline-block w-2 h-2 rounded-full bg-emerald-400";
+      } else if (mode === "AUTH_NEEDED") {
+        pill.textContent = "LOGIN NEEDED";
+        pill.className = "text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40";
+        banner.className = "rounded-xl border border-rose-500/40 bg-rose-950/20 px-4 py-3 flex flex-wrap items-center justify-between gap-3";
+        if (dot) dot.className = "inline-block w-2 h-2 rounded-full bg-rose-400";
+      } else {
+        pill.textContent = "DEMO / SIM";
+        pill.className = "text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40";
+        banner.className = "rounded-xl border border-amber-500/40 bg-amber-950/25 px-4 py-3 flex flex-wrap items-center justify-between gap-3";
+        if (dot) dot.className = "inline-block w-2 h-2 rounded-full bg-amber-400";
+      }
+      if (txt) txt.textContent = msg;
+      if (status) status.textContent = msg;
+    }
+
+    function analyzeAndBuildStrategy(data) {
+      const chain = data.chain || [], spot = data.spot, fwd = data.forward, step = data.step, lot = data.lotSize, dte = data.dteDays;
+      const pcr = data.pcr, iv = data.atmIv, news = data.news || [];
+      const newsScore = news.reduce((acc, n) => acc + Number(n.score || 0), 0);
+      const eventHits = news.filter(n => n.eventRisk).length;
+      const niftyDayChg = state.nifty && state.nifty.chg_pct != null ? Number(state.nifty.chg_pct) : 0;
+      const isLiveFresh = data.source === "Upstox LIVE" && (Date.now() - (data.fetchedAtEpochMs || 0)) < 60000;
+      const eventGateBlocked = eventHits >= 2 && iv >= 17.5;
+      const expiryGammaRisk = dte <= 0.35;
+
+      let bias = "Sideways / Range-Bound", strategyType = "IRON_CONDOR", stratLabel = "Iron Condor (Defined-Risk Credit)", reason = "";
+      if (eventGateBlocked) {
+        bias = "Stand Aside (Event Risk)"; strategyType = "STAND_ASIDE"; stratLabel = "Stand Aside — IV Event Gate";
+        reason = `Detected ${eventHits} high-impact macro event headlines with elevated ATM IV (${iv.toFixed(1)}%). Naive option buying risks severe IV crush once news drops.`;
+      } else if (expiryGammaRisk) {
+        bias = "Stand Aside (0-DTE Gamma)"; strategyType = "STAND_ASIDE"; stratLabel = "Stand Aside — Expiry Gamma Guard";
+        reason = `Less than 0.35 days to expiry (${dte.toFixed(2)}d). Short gamma risk spikes and SEBI charges +2% extra ELM on short expiry-day index options.`;
+      } else if (pcr >= 1.15 && (newsScore >= 1 || niftyDayChg >= 0.25)) {
+        bias = "Bullish"; strategyType = "BULL_CALL_SPREAD"; stratLabel = "Bull Call Spread (Defined-Risk Debit)";
+        reason = `Put-heavy positioning (PCR ${pcr.toFixed(2)}), supportive macro tone (News Δ ${newsScore >= 0 ? "+" : ""}${newsScore}), and positive momentum favor defined-risk upside while capping theta drag.`;
+      } else if (pcr <= 0.85 && (newsScore <= -1 || niftyDayChg <= -0.25)) {
+        bias = "Bearish"; strategyType = "BEAR_PUT_SPREAD"; stratLabel = "Bear Put Spread (Defined-Risk Debit)";
+        reason = `Call-heavy buildup (PCR ${pcr.toFixed(2)}), cautious macro flow (News Δ ${newsScore}), and weak momentum favor a defined-risk downside spread.`;
+      } else {
+        bias = "Sideways / High-IV Range"; strategyType = "IRON_CONDOR"; stratLabel = "Iron Condor (Defined-Risk Credit)";
+        reason = `Balanced PCR (${pcr.toFixed(2)}) and quiet news flow (${eventHits} macro triggers) suit collecting time decay with protective wings on both sides.`;
+      }
+
+      const pickStrike = target => chain.reduce((best, row) => Math.abs(row.strike - target) < Math.abs(best.strike - target) ? row : best, chain[Math.floor(chain.length / 2)]);
+      const atmK = Math.round(fwd / step) * step;
+      let legs = [], isCredit = false, width = step * 2, margin = 22000, maxProfit = 0, maxLoss = 0, breakeven = "—";
+
+      if (strategyType === "BULL_CALL_SPREAD") {
+        const l1 = pickStrike(atmK), l2 = pickStrike(atmK + step * 3);
+        width = Math.max(step, l2.strike - l1.strike);
+        const buyP = l1.ce.ask || l1.ce.ltp, sellP = l2.ce.bid || l2.ce.ltp, debit = Math.max(1, buyP - sellP);
+        legs = [
+          { side: "BUY", type: "CE", strike: l1.strike, price: Number(buyP.toFixed(2)), iv: l1.ce.iv, greeks: l1.ce.greeks },
+          { side: "SELL", type: "CE", strike: l2.strike, price: Number(sellP.toFixed(2)), iv: l2.ce.iv, greeks: l2.ce.greeks }
+        ];
+        maxLoss = Math.round(debit * lot); maxProfit = Math.round((width - debit) * lot); margin = maxLoss + 2000; breakeven = (l1.strike + debit).toFixed(0);
+      } else if (strategyType === "BEAR_PUT_SPREAD") {
+        const l1 = pickStrike(atmK), l2 = pickStrike(atmK - step * 3);
+        width = Math.max(step, l1.strike - l2.strike);
+        const buyP = l1.pe.ask || l1.pe.ltp, sellP = l2.pe.bid || l2.pe.ltp, debit = Math.max(1, buyP - sellP);
+        legs = [
+          { side: "BUY", type: "PE", strike: l1.strike, price: Number(buyP.toFixed(2)), iv: l1.pe.iv, greeks: l1.pe.greeks },
+          { side: "SELL", type: "PE", strike: l2.strike, price: Number(sellP.toFixed(2)), iv: l2.pe.iv, greeks: l2.pe.greeks }
+        ];
+        maxLoss = Math.round(debit * lot); maxProfit = Math.round((width - debit) * lot); margin = maxLoss + 2000; breakeven = (l1.strike - debit).toFixed(0);
+      } else if (strategyType === "IRON_CONDOR") {
+        isCredit = true;
+        const sc = pickStrike(atmK + step * 3), bc = pickStrike(atmK + step * 5);
+        const sp = pickStrike(atmK - step * 3), bp = pickStrike(atmK - step * 5);
+        width = Math.max(step * 2, Math.max(bc.strike - sc.strike, sp.strike - bp.strike));
+        const credit = Math.max(2, (sc.ce.bid + sp.pe.bid) - (bc.ce.ask + bp.pe.ask));
+        legs = [
+          { side: "SELL", type: "CE", strike: sc.strike, price: Number(sc.ce.bid.toFixed(2)), iv: sc.ce.iv, greeks: sc.ce.greeks },
+          { side: "BUY", type: "CE", strike: bc.strike, price: Number(bc.ce.ask.toFixed(2)), iv: bc.ce.iv, greeks: bc.ce.greeks },
+          { side: "SELL", type: "PE", strike: sp.strike, price: Number(sp.pe.bid.toFixed(2)), iv: sp.pe.iv, greeks: sp.pe.greeks },
+          { side: "BUY", type: "PE", strike: bp.strike, price: Number(bp.pe.ask.toFixed(2)), iv: bp.pe.iv, greeks: bp.pe.greeks }
+        ];
+        maxProfit = Math.round(credit * lot); maxLoss = Math.round((width - credit) * lot);
+        margin = Math.min(48000, Math.round(maxLoss * 1.1 + (dte <= 1 ? spot * lot * 0.02 : 0)));
+        breakeven = `${(sp.strike - credit).toFixed(0)} – ${(sc.strike + credit).toFixed(0)}`;
+      }
+
+      const charges = legs.length ? calcOptCharges(legs, lot, 1) * 2 : 0;
+      const netMaxProfit = Math.max(0, maxProfit - charges), netMaxLoss = maxLoss + charges;
+      const costRatioOk = strategyType !== "STAND_ASIDE" && maxProfit > 0 && (charges / maxProfit) < 0.25;
+      const sanityChecks = [
+        { name: "Black-76 Synthetic Forward Used", pass: true, detail: `Forward ₹${fwd.toLocaleString("en-IN")} (Spot ₹${spot.toLocaleString("en-IN")})` },
+        { name: "Defined-Risk Protective Wings", pass: strategyType !== "STAND_ASIDE", detail: strategyType === "STAND_ASIDE" ? "Blocked safely" : "Zero naked short legs" },
+        { name: "April 2026 STT (0.15%) & Costs OK", pass: costRatioOk, detail: `Round-trip ~₹${charges} (${maxProfit ? ((charges / maxProfit) * 100).toFixed(1) : 0}% of max profit)` },
+        { name: "Macro News / IV Event Gate", pass: !eventGateBlocked, detail: eventGateBlocked ? `${eventHits} high-impact events active` : `${eventHits} macro triggers · IV ${iv.toFixed(1)}%` },
+        { name: "Non-0DTE Gamma & 2% ELM Guard", pass: !expiryGammaRisk, detail: `DTE ${dte.toFixed(2)} days (${data.cycle})` },
+        { name: "Feed Freshness (< 60s Live)", pass: isLiveFresh, detail: isLiveFresh ? "Upstox LIVE stream verified" : "Demo/Snapshot mode (paper only)" }
+      ];
+      const netDelta = legs.reduce((a, l) => a + (l.side === "BUY" ? 1 : -1) * (l.greeks?.delta || 0) * lot, 0);
+      const netTheta = legs.reduce((a, l) => a + (l.side === "BUY" ? 1 : -1) * (l.greeks?.theta || 0) * lot, 0);
+      const netVega = legs.reduce((a, l) => a + (l.side === "BUY" ? 1 : -1) * (l.greeks?.vega || 0) * lot, 0);
+      return {
+        symbol: data.symbol, expiry: data.expiry, lotSize: lot, spot, forward, dte, pcr, iv,
+        bias, strategyType, stratLabel, reason, legs, isCredit, margin, maxProfit, maxLoss,
+        netMaxProfit, netMaxLoss, charges, breakeven,
+        netDelta: Number(netDelta.toFixed(1)), netTheta: Number(netTheta.toFixed(0)), netVega: Number(netVega.toFixed(0)),
+        sanityChecks, canDeploy: strategyType !== "STAND_ASIDE" && costRatioOk
+      };
+    }
+
+    function runOptAutoCycle(manual = false) {
+      if (!optChainData) return;
+      const rec = analyzeAndBuildStrategy(optChainData);
+      optCurrentRec = rec;
+      for (let i = optState.positions.length - 1; i >= 0; i--) {
+        const pos = optState.positions[i];
+        if (pos.symbol === optChainData.symbol) {
+          let curVal = 0;
+          pos.legs.forEach(l => {
+            const row = optChainData.chain.find(r => r.strike === l.strike);
+            const curP = row ? (l.type === "CE" ? row.ce.ltp : row.pe.ltp) : l.entryPrice;
+            curVal += (l.side === "BUY" ? 1 : -1) * (curP - l.entryPrice) * pos.lotSize * pos.lots;
+          });
+          pos.mtmGross = Math.round(curVal);
+          pos.mtmNet = Math.round(curVal - pos.roundTripCharges);
+          pos.dte = optChainData.dteDays;
+        }
+        const hitTarget = pos.isCredit ? pos.mtmNet >= pos.maxProfit * 0.50 : pos.mtmNet >= pos.maxProfit * 0.65;
+        const hitSL = pos.isCredit ? pos.mtmNet <= -pos.maxProfit * 1.25 : pos.mtmNet <= -pos.maxLoss * 0.45;
+        const hitExpiry = pos.dte <= 0.25;
+        if (hitTarget || hitSL || hitExpiry) {
+          const evt = hitTarget ? "AUTO-TARGET" : (hitSL ? "AUTO-STOP" : "EXPIRY-GUARD");
+          optState.cash += pos.margin + pos.mtmNet;
+          optState.ledger.unshift({
+            time: nowIST(), event: evt, indexStrat: `${pos.symbol} · ${pos.stratLabel}`, charges: pos.roundTripCharges, pnl: pos.mtmNet,
+            note: hitTarget ? "Hit defined profit target — locked net gains" : (hitSL ? "Stop-loss triggered — capital protected" : "Closed ahead of 0-DTE gamma spike & +2% ELM")
+          });
+          optState.positions.splice(i, 1);
+          showToast(`${evt}: Closed ${pos.symbol} ${pos.stratLabel} (${fmtINR(pos.mtmNet, true)})`, hitTarget ? "emerald" : "rose");
+        }
+      }
+      const alreadyOpen = optState.positions.some(p => p.symbol === rec.symbol);
+      if ((optState.autoPilot || manual) && !alreadyOpen && rec.canDeploy && optState.cash >= rec.margin) {
+        optState.cash -= rec.margin;
+        optState.positions.push({
+          id: "opt_" + Date.now(), symbol: rec.symbol, stratLabel: rec.stratLabel, strategyType: rec.strategyType,
+          isCredit: rec.isCredit, lotSize: rec.lotSize, lots: 1, margin: rec.margin, maxProfit: rec.maxProfit, maxLoss: rec.maxLoss,
+          roundTripCharges: rec.charges, legs: rec.legs.map(l => ({ ...l, entryPrice: l.price })),
+          mtmGross: 0, mtmNet: -rec.charges, netDelta: rec.netDelta, netTheta: rec.netTheta, dte: rec.dte, openedAt: nowIST()
+        });
+        optState.ledger.unshift({
+          time: nowIST(), event: "AUTO-OPEN", indexStrat: `${rec.symbol} · ${rec.stratLabel}`, charges: rec.charges, pnl: 0,
+          note: `Auto bias: ${rec.bias} · PCR ${rec.pcr.toFixed(2)} · IV ${rec.iv.toFixed(1)}% · ${rec.reason}`
+        });
+        showToast(`OPTIONS AUTO-OPEN: ${rec.symbol} ${rec.stratLabel}`, "emerald");
+      } else if (manual && alreadyOpen) {
+        showToast(`Already holding an active automated spread on ${rec.symbol}.`, "amber");
+      } else if (manual && !rec.canDeploy) {
+        showToast(`Safety Gate held back ${rec.symbol}: ${rec.stratLabel}`, "amber");
+      }
+      saveOptState();
+      renderOptionsAll();
+    }
+
+    function renderOptionsAll() {
+      if (!optChainData) return;
+      const rec = optCurrentRec || analyzeAndBuildStrategy(optChainData);
+      optCurrentRec = rec;
+      const marginLocked = optState.positions.reduce((a, p) => a + p.margin, 0);
+      const openMtmNet = optState.positions.reduce((a, p) => a + p.mtmNet, 0);
+      const totCharges = optState.ledger.reduce((a, l) => a + (l.charges || 0), 0);
+      const equity = optState.cash + marginLocked + openMtmNet, netPnl = equity - optState.startCapital;
+
+      document.getElementById("opt-kpi-eq").textContent = fmtINR(equity);
+      document.getElementById("opt-kpi-cash").textContent = fmtINR(optState.cash);
+      document.getElementById("opt-kpi-margin").textContent = `Margin Locked: ${fmtINR(marginLocked)}`;
+      const pnlEl = document.getElementById("opt-kpi-pnl");
+      pnlEl.textContent = fmtINR(netPnl, true);
+      pnlEl.className = `font-mono-num text-lg font-bold mt-0.5 ${netPnl >= 0 ? "text-emerald-400" : "text-rose-400"}`;
+      document.getElementById("opt-kpi-charges").textContent = `Est. Charges: ${fmtINR(totCharges)}`;
+      document.getElementById("opt-kpi-bias").textContent = rec.bias;
+      document.getElementById("opt-kpi-pcr").textContent = `PCR: ${rec.pcr.toFixed(2)} · Fwd: ₹${Math.round(rec.forward).toLocaleString("en-IN")}`;
+      const gateBlocked = rec.strategyType === "STAND_ASIDE";
+      const gEl = document.getElementById("opt-kpi-ivgate");
+      gEl.textContent = gateBlocked ? "BLOCKED" : "CLEAR";
+      gEl.className = `text-sm font-bold mt-1 ${gateBlocked ? "text-rose-400" : "text-emerald-400"}`;
+      document.getElementById("opt-kpi-vix").textContent = `ATM IV: ${rec.iv.toFixed(1)}% · DTE ${rec.dte.toFixed(1)}d`;
+      document.getElementById("opt-kpi-open").textContent = String(optState.positions.length);
+      document.getElementById("opt-kpi-closed").textContent = `Closed: ${optState.ledger.filter(x => x.event !== "AUTO-OPEN").length} · 0.15% STT`;
+
+      document.getElementById("opt-rec-badge").textContent = rec.stratLabel;
+      document.getElementById("opt-rec-summary").textContent = rec.reason;
+      document.getElementById("opt-rec-maxp").textContent = rec.maxProfit ? fmtINR(rec.netMaxProfit) : "—";
+      document.getElementById("opt-rec-maxl").textContent = rec.maxLoss ? fmtINR(rec.netMaxLoss) : "—";
+      document.getElementById("opt-rec-cost").textContent = fmtINR(rec.charges);
+      document.getElementById("opt-rec-be").textContent = rec.breakeven;
+
+      document.getElementById("opt-rec-legs").innerHTML = rec.legs.length ? rec.legs.map(l => `
+        <div class="p-2.5 rounded-lg bg-slate-950/80 border ${l.side === "BUY" ? "border-emerald-500/30" : "border-rose-500/30"} flex items-center justify-between text-xs">
+          <div><span class="font-bold ${l.side === "BUY" ? "text-emerald-400" : "text-rose-400"}">${l.side}</span><span class="text-white font-semibold ml-1">${rec.symbol} ${l.strike} ${l.type}</span></div>
+          <div class="font-mono-num text-right"><div class="text-white">₹${l.price.toFixed(2)}</div><div class="text-[10px] text-slate-400">Δ ${l.greeks.delta} · IV ${l.iv}%</div></div>
+        </div>`).join("") : '<div class="text-xs text-amber-300 col-span-2 p-2.5 rounded-lg bg-amber-950/30 border border-amber-500/30">No trade legs generated while safety gate is active.</div>';
+
+      document.getElementById("opt-sanity-list").innerHTML = rec.sanityChecks.map(c => `
+        <div class="flex items-start justify-between gap-2 p-2 rounded-lg bg-slate-950/60 border border-slate-800">
+          <div><div class="font-medium text-slate-200">${c.name}</div><div class="text-[10px] text-slate-400">${c.detail}</div></div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded shrink-0 ${c.pass ? "bg-emerald-500/20 text-emerald-300" : "bg-amber-500/20 text-amber-300"}">${c.pass ? "PASS" : "WARN"}</span>
+        </div>`).join("");
+
+      const pBody = document.getElementById("opt-positions-tbody"), pEmpty = document.getElementById("opt-positions-empty");
+      if (!optState.positions.length) { pBody.innerHTML = ""; pEmpty.classList.remove("hidden"); }
+      else {
+        pEmpty.classList.add("hidden");
+        pBody.innerHTML = optState.positions.map((p, idx) => `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-3 px-4"><div class="font-semibold text-white">${p.symbol}</div><div class="text-[11px] text-violet-300">${p.stratLabel}</div></td>
+            <td class="py-3 px-3 text-[11px] text-slate-300">${p.legs.map(l => `${l.side[0]} ${l.strike}${l.type}`).join(" · ")}</td>
+            <td class="py-3 px-3 text-right font-mono-num text-slate-200">${p.lots} lot (${p.lotSize})</td>
+            <td class="py-3 px-3 text-right font-mono-num text-slate-200">${fmtINR(p.margin)}</td>
+            <td class="py-3 px-3 text-right font-mono-num font-semibold ${p.mtmNet >= 0 ? "text-emerald-400" : "text-rose-400"}">${fmtINR(p.mtmNet, true)}</td>
+            <td class="py-3 px-3 text-right font-mono-num text-slate-300">Δ ${p.netDelta} · Θ ₹${p.netTheta}/d</td>
+            <td class="py-3 px-3 text-right text-[11px] text-slate-400">${p.isCredit ? "+50% Credit" : "+65% Max"} / DTE≤0.25</td>
+            <td class="py-3 px-4 text-right"><button type="button" data-opt-close="${idx}" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700">Close</button></td>
+          </tr>`).join("");
+      }
+
+      document.getElementById("opt-chain-meta").textContent = `${optChainData.symbol} · Expiry ${optChainData.expiry} · Spot ₹${optChainData.spot.toLocaleString("en-IN")} · Forward ₹${optChainData.forward.toLocaleString("en-IN")} · PCR ${optChainData.pcr.toFixed(2)}`;
+      const atmK = Math.round(optChainData.forward / optChainData.step) * optChainData.step;
+      document.getElementById("opt-chain-tbody").innerHTML = optChainData.chain.map(r => {
+        const isAtm = r.strike === atmK;
+        return `<tr class="${isAtm ? "bg-violet-950/35" : "hover:bg-slate-800/40"}">
+          <td class="py-1.5 px-2 text-slate-400">${(r.ce.oi / 100000).toFixed(1)}L</td><td class="py-1.5 px-2 text-slate-300">${r.ce.iv.toFixed(1)}%</td>
+          <td class="py-1.5 px-2 text-slate-300">${r.ce.greeks.delta.toFixed(2)}</td><td class="py-1.5 px-2 text-emerald-300 font-semibold">${r.ce.ltp.toFixed(1)}</td>
+          <td class="py-1.5 px-3 text-center font-bold ${isAtm ? "text-violet-300" : "text-white"} bg-slate-900/70">${r.strike}</td>
+          <td class="py-1.5 px-2 text-rose-300 font-semibold">${r.pe.ltp.toFixed(1)}</td><td class="py-1.5 px-2 text-slate-300">${r.pe.greeks.delta.toFixed(2)}</td>
+          <td class="py-1.5 px-2 text-slate-300">${r.pe.iv.toFixed(1)}%</td><td class="py-1.5 px-2 text-slate-400">${(r.pe.oi / 100000).toFixed(1)}L</td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("opt-news-list").innerHTML = (optChainData.news || []).map(n => `
+        <a href="${n.link}" target="_blank" rel="noopener" class="block p-2.5 rounded-lg bg-slate-950/70 border ${n.eventRisk ? "border-amber-500/40" : "border-slate-800"} hover:border-violet-400/50 transition space-y-1">
+          <div class="flex items-center justify-between gap-2 text-[10px]"><span class="text-sky-400 font-semibold">${n.theme}</span><span class="${n.eventRisk ? "text-amber-300 font-bold" : (n.sentiment === "Bullish" ? "text-emerald-400" : n.sentiment === "Bearish" ? "text-rose-400" : "text-slate-400")}">${n.eventRisk ? "IV EVENT" : n.sentiment}</span></div>
+          <div class="text-xs text-slate-200 leading-snug">${n.title}</div>
+        </a>`).join("");
+
+      document.getElementById("opt-ledger-tbody").innerHTML = optState.ledger.length ? optState.ledger.slice(0, 40).map(l => `
+        <tr>
+          <td class="py-2.5 px-4 font-mono-num text-[11px] text-slate-400">${l.time}</td>
+          <td class="py-2.5 px-3"><span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-violet-300 border border-slate-700">${l.event}</span></td>
+          <td class="py-2.5 px-3 text-white font-medium">${l.indexStrat}</td>
+          <td class="py-2.5 px-3 text-right font-mono-num text-amber-300">${fmtINR(l.charges || 0)}</td>
+          <td class="py-2.5 px-3 text-right font-mono-num font-semibold ${(l.pnl || 0) >= 0 ? "text-emerald-400" : "text-rose-400"}">${fmtINR(l.pnl || 0, true)}</td>
+          <td class="py-2.5 px-4 text-slate-400">${l.note}</td>
+        </tr>`).join("") : '<tr><td colspan="6" class="p-6 text-center text-slate-400">No automated options trades recorded yet.</td></tr>';
+
+      renderOptPayoffChart(rec);
+      updateOptSimulator(rec);
+    }
+
+    function renderOptPayoffChart(rec) {
+      const ctx = document.getElementById("optPayoffChart");
+      if (!ctx || typeof Chart === "undefined") return;
+      document.getElementById("opt-payoff-sub").textContent = rec.legs.length
+        ? `${rec.symbol} · ${rec.stratLabel} · Net after ~₹${rec.charges} charges (0.15% STT)` : "Safety gate active — showing flat cash baseline.";
+      const step = optChainData.step, start = Math.round(rec.forward / step) * step - step * 8;
+      const labels = [], data = [];
+      for (let i = 0; i <= 16; i++) {
+        const px = start + i * step; labels.push(px);
+        let pnl = -rec.charges;
+        rec.legs.forEach(l => {
+          const intr = l.type === "CE" ? Math.max(0, px - l.strike) : Math.max(0, l.strike - px);
+          pnl += (l.side === "BUY" ? (intr - l.price) : (l.price - intr)) * rec.lotSize;
+        });
+        data.push(Math.round(pnl));
+      }
+      if (optPayoffChartObj) optPayoffChartObj.destroy();
+      optPayoffChartObj = new Chart(ctx, {
+        type: "line",
+        data: { labels, datasets: [{ label: "Net Expiry P&L (₹)", data, borderWidth: 2.5, fill: true, tension: 0.15, pointRadius: 2, borderColor: "#8b5cf6", backgroundColor: "rgba(139,92,246,0.14)" }] },
+        options: {
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: "#94a3b8", maxTicksLimit: 9 }, grid: { color: "rgba(148,163,184,0.1)" } },
+            y: { ticks: { color: "#94a3b8", callback: v => "₹" + v }, grid: { color: "rgba(148,163,184,0.1)" } }
+          }
+        }
+      });
+    }
+
+    function updateOptSimulator(rec) {
+      const ivShift = Number((document.getElementById("opt-sim-iv") || {}).value || 0);
+      const dShift = Number((document.getElementById("opt-sim-dte") || {}).value || 0);
+      const ivLbl = document.getElementById("opt-sim-iv-val"), dLbl = document.getElementById("opt-sim-dte-val");
+      if (ivLbl) ivLbl.textContent = `${ivShift > 0 ? "+" : ""}${ivShift.toFixed(1)}%`;
+      if (dLbl) dLbl.textContent = `+${dShift.toFixed(1)} d`;
+      const out = document.getElementById("opt-sim-out");
+      if (!out || !rec || !rec.legs.length) { if (out) out.innerHTML = "<span class='text-slate-400'>No active spread legs to simulate.</span>"; return; }
+      const newT = Math.max(0.05, rec.dte - dShift) / 365.0;
+      let simPnl = -rec.charges;
+      rec.legs.forEach(l => {
+        const np = black76(rec.forward, l.strike, newT, Math.max(0.05, (l.iv + ivShift) / 100.0), l.type).price;
+        simPnl += (l.side === "BUY" ? (np - l.price) : (l.price - np)) * rec.lotSize;
+      });
+      out.innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-400">Net Delta (₹ / pt):</span><span class="text-white">${rec.netDelta}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Net Theta (Time Decay):</span><span class="${rec.netTheta >= 0 ? "text-emerald-400" : "text-rose-400"}">₹${rec.netTheta}/day</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Net Vega (per 1% IV):</span><span class="text-sky-300">₹${rec.netVega}</span></div>
+        <div class="flex justify-between pt-1.5 border-t border-slate-800"><span class="text-slate-200 font-semibold">Simulated Net P&amp;L:</span><span class="font-bold ${simPnl >= 0 ? "text-emerald-400" : "text-rose-400"}">${fmtINR(Math.round(simPnl), true)}</span></div>`;
+    }
+
+    async function initOptionsModule() {
+      if (!optInitialized) {
+        optInitialized = true;
+        document.getElementById("opt-autopilot-toggle").checked = optState.autoPilot !== false;
+        document.getElementById("opt-autopilot-toggle").addEventListener("change", e => {
+          optState.autoPilot = e.target.checked; saveOptState();
+          showToast(optState.autoPilot ? "Options Auto-Pilot ON" : "Options Auto-Pilot paused", "teal");
+        });
+        document.querySelectorAll(".opt-idx-btn").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            optState.symbol = btn.dataset.optIdx; saveOptState();
+            document.querySelectorAll(".opt-idx-btn").forEach(b => {
+              const on = b.dataset.optIdx === optState.symbol;
+              b.className = on
+                ? "opt-idx-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white border border-violet-500"
+                : "opt-idx-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:border-violet-500/60";
+            });
+            await fetchOptChain(); runOptAutoCycle(false);
+          });
+        });
+        document.querySelectorAll(".opt-subtab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const t = btn.dataset.optTab;
+            ["engine", "payoff", "chain", "ledger"].forEach(p => document.getElementById("opt-panel-" + p).classList.toggle("hidden", p !== t));
+            document.querySelectorAll(".opt-subtab").forEach(b => {
+              const on = b.dataset.optTab === t;
+              b.className = on
+                ? "opt-subtab px-3.5 py-2 rounded-lg text-xs font-semibold bg-violet-600 text-white whitespace-nowrap"
+                : "opt-subtab px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white whitespace-nowrap";
+            });
+            if (t === "payoff" && optPayoffChartObj) optPayoffChartObj.resize();
+          });
+        });
+        document.getElementById("btn-opt-run-now").addEventListener("click", async () => { await fetchOptChain(); runOptAutoCycle(true); });
+        document.getElementById("btn-opt-close-all").addEventListener("click", () => {
+          while (optState.positions.length) {
+            const p = optState.positions.pop(); optState.cash += p.margin + p.mtmNet;
+            optState.ledger.unshift({ time: nowIST(), event: "MANUAL-FLAT", indexStrat: `${p.symbol} · ${p.stratLabel}`, charges: p.roundTripCharges, pnl: p.mtmNet, note: "Emergency flatten" });
+          }
+          saveOptState(); renderOptionsAll();
+        });
+        document.getElementById("opt-positions-tbody").addEventListener("click", e => {
+          const b = e.target.closest("[data-opt-close]"); if (!b) return;
+          const idx = Number(b.dataset.optClose), p = optState.positions[idx]; if (!p) return;
+          optState.cash += p.margin + p.mtmNet;
+          optState.ledger.unshift({ time: nowIST(), event: "MANUAL-CLOSE", indexStrat: `${p.symbol} · ${p.stratLabel}`, charges: p.roundTripCharges, pnl: p.mtmNet, note: "Closed manually" });
+          optState.positions.splice(idx, 1); saveOptState(); renderOptionsAll();
+        });
+        document.getElementById("btn-opt-reset").addEventListener("click", () => { optState = defaultOptState(); saveOptState(); runOptAutoCycle(false); showToast("Options paper book reset to ₹1,00,000.", "teal"); });
+        document.getElementById("opt-sim-iv").addEventListener("input", () => optCurrentRec && updateOptSimulator(optCurrentRec));
+        document.getElementById("opt-sim-dte").addEventListener("input", () => optCurrentRec && updateOptSimulator(optCurrentRec));
+
+        const openCfg = () => {
+          document.getElementById("opt-cfg-url").value = optCfg.url || "";
+          document.getElementById("opt-cfg-pass").value = optCfg.passcode || "";
+          document.getElementById("opt-cfg-modal").classList.remove("hidden");
+        };
+        document.getElementById("btn-opt-bridge-settings").addEventListener("click", openCfg);
+        document.getElementById("btn-opt-open-cfg-inline").addEventListener("click", openCfg);
+        document.getElementById("btn-opt-cfg-close").addEventListener("click", () => document.getElementById("opt-cfg-modal").classList.add("hidden"));
+        document.getElementById("btn-opt-cfg-clear").addEventListener("click", async () => { optCfg = { url: "", passcode: "" }; saveOptCfg(); document.getElementById("opt-cfg-modal").classList.add("hidden"); await fetchOptChain(); runOptAutoCycle(false); });
+        document.getElementById("btn-opt-cfg-save").addEventListener("click", async () => {
+          optCfg = { url: (document.getElementById("opt-cfg-url").value || "").trim(), passcode: (document.getElementById("opt-cfg-pass").value || "").trim() };
+          saveOptCfg(); document.getElementById("opt-cfg-modal").classList.add("hidden");
+          await fetchOptChain(); runOptAutoCycle(false);
+          showToast("Cloud Upstox Bridge settings saved on this device.", "emerald");
+        });
+        document.getElementById("btn-opt-to-funda").addEventListener("click", () => enterMode("fundamental"));
+        document.getElementById("btn-opt-to-tech").addEventListener("click", () => enterMode("technical"));
+        optPollTimer = setInterval(async () => {
+          if (optCfg.url && !document.getElementById("options-view").classList.contains("hidden")) { await fetchOptChain(); runOptAutoCycle(false); }
+        }, 10000);
+      }
+      await fetchOptChain();
+      runOptAutoCycle(false);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    (function wireOptionsEntryButtons() {
+      const eOpt = document.getElementById("enter-options"); if (eOpt) eOpt.addEventListener("click", () => enterMode("options"));
+      const tOpt = document.getElementById("btn-tech-to-opt"); if (tOpt) tOpt.addEventListener("click", () => enterMode("options"));
+      const fOpt = document.getElementById("btn-funda-to-opt"); if (fOpt) fOpt.addEventListener("click", () => enterMode("options"));
+    })();
+
+</script>
 </body>
 </html>

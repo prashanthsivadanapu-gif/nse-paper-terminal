@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: terminal-options-bridge
+    runtime: python
+    plan: free
+    rootDir: options_bridge
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: UPSTOX_API_KEY
+        sync: false
+      - key: UPSTOX_API_SECRET
+        sync: false
+      - key: BRIDGE_PASSCODE
+        sync: false
+      - key: REDIRECT_URI
+        sync: false
+      - key: TERMINAL_ORIGIN
+        value: https://prashanthsivadanapu-gif.github.io
