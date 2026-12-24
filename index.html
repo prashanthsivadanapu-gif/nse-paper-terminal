@@ -230,8 +230,8 @@
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-950/60">
-                <th class="py-2.5 px-3 text-right whitespace-nowrap">Day %</th>
                 <th class="py-2.5 px-4">Symbol</th>
+                <th class="py-2.5 px-3 text-right whitespace-nowrap">Day %</th>
                 <th class="py-2.5 px-3 text-right">Qty</th>
                 <th class="py-2.5 px-3 text-right">Entry</th>
                 <th class="py-2.5 px-3 text-right">Deployed</th>
@@ -1519,11 +1519,11 @@
         const dayCls = dayChg > 0 ? "text-emerald-400" : (dayChg < 0 ? "text-rose-400" : "text-slate-400");
         const trailBadge = (p.trailingActive ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">TRAIL</span>' : "") + getNewsBadgeHTML(p.symbol);
         return `<tr class="hover:bg-slate-800/40 transition">
-          <td class="py-3 px-3 text-right font-mono-num text-xs font-semibold whitespace-nowrap ${dayCls}">${dayChg > 0 ? "+" : ""}${dayChg.toFixed(2)}%</td>
           <td class="py-3 px-4">
             <div class="font-semibold text-white flex items-center">${p.symbol}${trailBadge}</div>
             <div class="text-xs text-slate-400">${p.sector} · ₹${currentVal.toLocaleString("en-IN", {maximumFractionDigits:0})}</div>
           </td>
+          <td class="py-3 px-3 text-right font-mono-num text-xs font-semibold whitespace-nowrap ${dayCls}">${dayChg > 0 ? "+" : ""}${dayChg.toFixed(2)}%</td>
           <td class="py-3 px-3 text-right font-mono-num text-slate-200">${p.qty}</td>
           <td class="py-3 px-3 text-right font-mono-num text-slate-300">₹${p.entry.toFixed(2)}</td>
           <td class="py-3 px-3 text-right font-mono-num text-slate-200 font-medium">${fmtINR(deployed)}</td>
@@ -1564,8 +1564,8 @@
         const avgDayChg = totalCurrent > 0 ? totalWeightedDayChg / totalCurrent : 0;
         const avgDayCls = avgDayChg > 0 ? "text-emerald-400" : (avgDayChg < 0 ? "text-rose-400" : "text-slate-400");
         tfoot.innerHTML = `<tr class="font-semibold">
-          <td class="py-3 px-3 text-right font-mono-num text-xs whitespace-nowrap ${avgDayCls}" title="Value-weighted daily % change">${avgDayChg > 0 ? "+" : ""}${avgDayChg.toFixed(2)}%</td>
           <td class="py-3 px-4 text-white">Total (${state.positions.length} stock${state.positions.length === 1 ? "" : "s"})</td>
+          <td class="py-3 px-3 text-right font-mono-num text-xs whitespace-nowrap ${avgDayCls}" title="Value-weighted daily % change">${avgDayChg > 0 ? "+" : ""}${avgDayChg.toFixed(2)}%</td>
           <td class="py-3 px-3 text-right font-mono-num text-slate-200">${totalQty}</td>
           <td class="py-3 px-3 text-right text-slate-500">—</td>
           <td class="py-3 px-3 text-right font-mono-num text-white">${fmtINR(totalDeployed)}</td>
