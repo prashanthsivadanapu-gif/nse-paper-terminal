@@ -1,5 +1,5 @@
 {
-  "updatedAtIST": "25-Dec-2026 15:58 IST",
+  "updatedAtIST": "25-Dec-2026 22:54 IST",
   "source": "GitHub Actions 30m NSE Refresh (yfinance .NS OHLCV + Market Cap)",
   "nifty50": {
     "last": 25280.4,
@@ -21,7 +21,7 @@
       "ema50": 5211.19,
       "score": 88.65,
       "regime": "Strong Uptrend",
-      "mcap_rank": 20
+      "mcap_rank": 19
     },
     {
       "symbol": "SUNPHARMA",
@@ -55,7 +55,7 @@
       "ema50": 11500.19,
       "score": 87.0,
       "regime": "Strong Uptrend",
-      "mcap_rank": 26
+      "mcap_rank": 25
     },
     {
       "symbol": "ETERNAL",
@@ -72,7 +72,7 @@
       "ema50": 372.04,
       "score": 85.27,
       "regime": "Strong Uptrend",
-      "mcap_rank": 22
+      "mcap_rank": 21
     },
     {
       "symbol": "HDFCBANK",
@@ -157,7 +157,7 @@
       "ema50": 3325.42,
       "score": 75.21,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 19
+      "mcap_rank": 18
     },
     {
       "symbol": "LT",
@@ -191,7 +191,7 @@
       "ema50": 490.57,
       "score": 71.0,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 12
+      "mcap_rank": 11
     },
     {
       "symbol": "ICICIBANK",
@@ -259,7 +259,7 @@
       "ema50": 4716.25,
       "score": 64.39,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 16
+      "mcap_rank": 15
     },
     {
       "symbol": "DLF",
@@ -293,7 +293,7 @@
       "ema50": 1364.07,
       "score": 59.49,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 15
+      "mcap_rank": 14
     },
     {
       "symbol": "SBIN",
@@ -327,7 +327,7 @@
       "ema50": 2080.15,
       "score": 57.7,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 13
+      "mcap_rank": 12
     },
     {
       "symbol": "ITC",
@@ -344,7 +344,7 @@
       "ema50": 291.59,
       "score": 57.61,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 23
+      "mcap_rank": 22
     },
     {
       "symbol": "BEL",
@@ -361,7 +361,7 @@
       "ema50": 407.32,
       "score": 56.89,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 30
+      "mcap_rank": 29
     },
     {
       "symbol": "MARUTI",
@@ -378,7 +378,7 @@
       "ema50": 13128.26,
       "score": 54.33,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 17
+      "mcap_rank": 16
     },
     {
       "symbol": "BAJFINANCE",
@@ -412,7 +412,7 @@
       "ema50": 1304.89,
       "score": 45.77,
       "regime": "Uptrend Pullback",
-      "mcap_rank": 27
+      "mcap_rank": 26
     },
     {
       "symbol": "TCS",
@@ -480,7 +480,7 @@
       "ema50": 1831.7,
       "score": 40.99,
       "regime": "Rangebound",
-      "mcap_rank": 31
+      "mcap_rank": 30
     },
     {
       "symbol": "BHARTIARTL",
@@ -514,7 +514,7 @@
       "ema50": 11936.04,
       "score": 38.38,
       "regime": "Rangebound",
-      "mcap_rank": 25
+      "mcap_rank": 24
     },
     {
       "symbol": "HCLTECH",
@@ -531,7 +531,7 @@
       "ema50": 1412.48,
       "score": 37.4,
       "regime": "Rangebound",
-      "mcap_rank": 21
+      "mcap_rank": 20
     },
     {
       "symbol": "INFY",
@@ -548,7 +548,7 @@
       "ema50": 1131.01,
       "score": 36.9,
       "regime": "Rangebound",
-      "mcap_rank": 14
+      "mcap_rank": 13
     },
     {
       "symbol": "ADANIPORTS",
@@ -565,7 +565,7 @@
       "ema50": 1846.41,
       "score": 35.76,
       "regime": "Oversold Bounce",
-      "mcap_rank": 18
+      "mcap_rank": 17
     },
     {
       "symbol": "TVSMOTOR",
@@ -633,7 +633,7 @@
       "ema50": 405.34,
       "score": 26.58,
       "regime": "Rangebound",
-      "mcap_rank": 11
+      "mcap_rank": 33
     },
     {
       "symbol": "ONGC",
@@ -650,7 +650,7 @@
       "ema50": 221.16,
       "score": 23.02,
       "regime": "Downtrend",
-      "mcap_rank": 33
+      "mcap_rank": 32
     },
     {
       "symbol": "BAJAJ-AUTO",
@@ -667,7 +667,7 @@
       "ema50": 10531.06,
       "score": 22.53,
       "regime": "Rangebound",
-      "mcap_rank": 32
+      "mcap_rank": 31
     },
     {
       "symbol": "NESTLEIND",
@@ -718,7 +718,7 @@
       "ema50": 319.86,
       "score": 20.37,
       "regime": "Rangebound",
-      "mcap_rank": 29
+      "mcap_rank": 28
     },
     {
       "symbol": "ADANIENT",
@@ -735,7 +735,7 @@
       "ema50": 2581.74,
       "score": 20.0,
       "regime": "Oversold Bounce",
-      "mcap_rank": 28
+      "mcap_rank": 27
     },
     {
       "symbol": "HINDALCO",
@@ -803,7 +803,7 @@
       "ema50": 196.64,
       "score": 16.6,
       "regime": "Downtrend",
-      "mcap_rank": 24
+      "mcap_rank": 23
     },
     {
       "symbol": "SHRIRAMFIN",
