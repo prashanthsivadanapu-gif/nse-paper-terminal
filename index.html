@@ -1101,12 +1101,13 @@
         ],
         rules: {
           autoExit: true,
-          trailingStop: true,
+          trailingStop: false,
           autoRotate: true,
+          niftyGateEnabled: true,
           useNewsFeed: true,
           newsAutoBuy: true,
           timeStopEnabled: true,
-          maxHoldDays: 21,
+          maxHoldDays: 15,
           applyCharges: true,
           ddLimitPct: 5.0,
           pollSec: 1800
@@ -1128,7 +1129,8 @@
               if (typeof parsed.rules.useNewsFeed === "undefined") parsed.rules.useNewsFeed = true;
               if (typeof parsed.rules.newsAutoBuy === "undefined") parsed.rules.newsAutoBuy = true;
               if (typeof parsed.rules.timeStopEnabled === "undefined") parsed.rules.timeStopEnabled = true;
-              if (typeof parsed.rules.maxHoldDays === "undefined") parsed.rules.maxHoldDays = 21;
+              if (typeof parsed.rules.maxHoldDays === "undefined") parsed.rules.maxHoldDays = 15;
+              if (typeof parsed.rules.niftyGateEnabled === "undefined") parsed.rules.niftyGateEnabled = true;
             }
             return parsed;
           }
@@ -1216,7 +1218,15 @@
         showToast("Auto-Rotate skipped: Drawdown Circuit Breaker is active.", "rose");
         return false;
       }
-      if (state.cash < 1500) return false;
+      // Nifty 50 > EMA-50 market-regime entry gate (uses latest known close, zero lookahead)
+      const nf = state.nifty50 || (typeof SEED !== "undefined" ? SEED.nifty50 : null);
+      if (state.rules.niftyGateEnabled !== false && nf && typeof nf.ema50 === "number" && nf.ema50 > 0 && nf.last <= nf.ema50) {
+        showToast(`Auto-Rotate paused: Nifty 50 (₹${nf.last.toFixed(0)}) ≤ EMA-50 (₹${nf.ema50.toFixed(0)}).`, "amber");
+        return false;
+      }
+      if (state.positions.length >= 6 || state.cash < 1500) return false;
+      const slotBudget = Math.min(state.cash, calcMetrics().totalEquity / 6);
+      if (slotBudget < 1500) return false;
       const heldSyms = new Set(state.positions.map(x => x.symbol));
       const heldSectors = new Set(state.positions.map(x => x.sector));
       const candidates = [...state.universe]
@@ -1227,15 +1237,15 @@
           s.rsi14 <= 70 &&
           s.regime !== "Downtrend" &&
           s.regime !== "Oversold Bounce" &&
-          Math.floor((state.cash * 0.96) / s.ltp) >= 1
+          Math.floor((slotBudget * 0.98) / s.ltp) >= 1
         );
       // Prefer distinct sector first, fallback to highest-scored affordable candidate
       const pick = candidates.find(s => !heldSectors.has(s.sector)) || candidates[0];
       if (!pick) {
-        showToast("Auto-Rotate: no qualifying watchlist stock fits available cash.", "amber");
+        showToast("Auto-Rotate: no qualifying watchlist stock fits 1/6 slot budget.", "amber");
         return false;
       }
-      const qty = Math.floor((state.cash * 0.96) / pick.ltp);
+      const qty = Math.floor((slotBudget * 0.98) / pick.ltp);
       const cost = Number((qty * pick.ltp).toFixed(2));
       const sl = Math.max(1, Number((pick.ltp - 2.0 * pick.atr14).toFixed(2)));
       const tgt = Number((pick.ltp + 4.0 * pick.atr14).toFixed(2));
@@ -1391,6 +1401,7 @@
       }
       if (payload.nifty50 && typeof payload.nifty50.last === "number") {
         const nf = payload.nifty50;
+        state.nifty50 = nf;
         const badge = document.getElementById("nifty-badge");
         const sgn = nf.chgPct >= 0 ? "+" : "";
         badge.textContent = `NIFTY 50: ${nf.last.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${sgn}${nf.chgPct.toFixed(2)}%)`;
@@ -3742,14 +3753,24 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
     }
 
     function analyzeAndBuildStrategy(data) {
-      const chain = data.chain || [], spot = data.spot, fwd = data.forward, step = data.step, lot = data.lotSize, dte = data.dteDays;
-      const pcr = data.pcr, iv = data.atmIv, news = data.news || [];
+      const chain = Array.isArray(data.chain) ? data.chain : [];
+      const spot = Number(data.spot) || 0;
+      const fwd = Number(data.forward) || spot;
+      const step = Number(data.step) || 50;
+      const lot = Number(data.lotSize) || 65;
+      const dte = Number(data.dteDays);
+      const safeDte = Number.isFinite(dte) ? dte : 1.0;
+      const pcr = Number(data.pcr);
+      const safePcr = Number.isFinite(pcr) ? pcr : 1.0;
+      const iv = Number(data.atmIv);
+      const safeIv = Number.isFinite(iv) && iv > 0 ? iv : 14.0;
+      const news = Array.isArray(data.news) ? data.news.filter(Boolean) : [];
       const newsScore = news.reduce((acc, n) => acc + Number(n.score || 0), 0);
       const eventHits = news.filter(n => n.eventRisk).length;
       const niftyDayChg = state.nifty && state.nifty.chg_pct != null ? Number(state.nifty.chg_pct) : 0;
       const isLiveFresh = data.source === "Upstox LIVE" && (Date.now() - (data.fetchedAtEpochMs || 0)) < 60000;
-      const eventGateBlocked = eventHits >= 2 && iv >= 17.5;
-      const expiryGammaRisk = dte <= 0.35;
+      const eventGateBlocked = eventHits >= 2 && safeIv >= 17.5;
+      const expiryGammaRisk = safeDte <= 0.35;
 
       let bias = "Sideways / Range-Bound", strategyType = "IRON_CONDOR", stratLabel = "Iron Condor (Defined-Risk Credit)", reason = "";
       if (eventGateBlocked) {
@@ -3796,12 +3817,14 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         const sc = pickStrike(atmK + step * 3), bc = pickStrike(atmK + step * 5);
         const sp = pickStrike(atmK - step * 3), bp = pickStrike(atmK - step * 5);
         width = Math.max(step * 2, Math.max(bc.strike - sc.strike, sp.strike - bp.strike));
-        const credit = Math.max(2, (sc.ce.bid + sp.pe.bid) - (bc.ce.ask + bp.pe.ask));
+        const scBid = Number(sc.ce?.bid || sc.ce?.ltp || 0), spBid = Number(sp.pe?.bid || sp.pe?.ltp || 0);
+        const bcAsk = Number(bc.ce?.ask || bc.ce?.ltp || 0), bpAsk = Number(bp.pe?.ask || bp.pe?.ltp || 0);
+        const credit = Math.max(2, (scBid + spBid) - (bcAsk + bpAsk));
         legs = [
-          { side: "SELL", type: "CE", strike: sc.strike, price: Number(sc.ce.bid.toFixed(2)), iv: sc.ce.iv, greeks: sc.ce.greeks },
-          { side: "BUY", type: "CE", strike: bc.strike, price: Number(bc.ce.ask.toFixed(2)), iv: bc.ce.iv, greeks: bc.ce.greeks },
-          { side: "SELL", type: "PE", strike: sp.strike, price: Number(sp.pe.bid.toFixed(2)), iv: sp.pe.iv, greeks: sp.pe.greeks },
-          { side: "BUY", type: "PE", strike: bp.strike, price: Number(bp.pe.ask.toFixed(2)), iv: bp.pe.iv, greeks: bp.pe.greeks }
+          { side: "SELL", type: "CE", strike: Number(sc.strike), price: Number(scBid.toFixed(2)), iv: Number(sc.ce?.iv || safeIv), greeks: sc.ce?.greeks || { delta: 0, gamma: 0, theta: 0, vega: 0 } },
+          { side: "BUY", type: "CE", strike: Number(bc.strike), price: Number(bcAsk.toFixed(2)), iv: Number(bc.ce?.iv || safeIv), greeks: bc.ce?.greeks || { delta: 0, gamma: 0, theta: 0, vega: 0 } },
+          { side: "SELL", type: "PE", strike: Number(sp.strike), price: Number(spBid.toFixed(2)), iv: Number(sp.pe?.iv || safeIv), greeks: sp.pe?.greeks || { delta: 0, gamma: 0, theta: 0, vega: 0 } },
+          { side: "BUY", type: "PE", strike: Number(bp.strike), price: Number(bpAsk.toFixed(2)), iv: Number(bp.pe?.iv || safeIv), greeks: bp.pe?.greeks || { delta: 0, gamma: 0, theta: 0, vega: 0 } }
         ];
         maxProfit = Math.round(credit * lot); maxLoss = Math.round((width - credit) * lot);
         margin = Math.min(48000, Math.round(maxLoss * 1.1 + (dte <= 1 ? spot * lot * 0.02 : 0)));
@@ -3823,7 +3846,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       const netTheta = legs.reduce((a, l) => a + (l.side === "BUY" ? 1 : -1) * (l.greeks?.theta || 0) * lot, 0);
       const netVega = legs.reduce((a, l) => a + (l.side === "BUY" ? 1 : -1) * (l.greeks?.vega || 0) * lot, 0);
       return {
-        symbol: data.symbol, expiry: data.expiry, lotSize: lot, spot, forward, dte, pcr, iv,
+        symbol: data.symbol, expiry: data.expiry, lotSize: lot, spot, forward: fwd, dte: safeDte, pcr: safePcr, iv: safeIv,
         bias, strategyType, stratLabel, reason, legs, isCredit, margin, maxProfit, maxLoss,
         netMaxProfit, netMaxLoss, charges, breakeven,
         netDelta: Number(netDelta.toFixed(1)), netTheta: Number(netTheta.toFixed(0)), netVega: Number(netVega.toFixed(0)),
@@ -3833,6 +3856,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
 
     function runOptAutoCycle(manual = false) {
       if (!optChainData) return;
+      try {
       const rec = analyzeAndBuildStrategy(optChainData);
       optCurrentRec = rec;
       for (let i = optState.positions.length - 1; i >= 0; i--) {
@@ -3883,6 +3907,14 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       }
       saveOptState();
       renderOptionsAll();
+      } catch (err) {
+        console.error("Options Auto-Cycle error:", err);
+        const sEl = document.getElementById("opt-rec-summary");
+        if (sEl) sEl.textContent = "Engine error while evaluating live Upstox chain: " + (err && err.message ? err.message : String(err));
+        const aEl = document.getElementById("opt-sanity-list");
+        if (aEl) aEl.innerHTML = `<div class="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs">Runtime error: ${String(err && err.message ? err.message : err)}</div>`;
+        showToast("Options Lab error: " + (err && err.message ? err.message : err), "rose");
+      }
     }
 
     function renderOptionsAll() {
