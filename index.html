@@ -3865,8 +3865,11 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           let curVal = 0;
           pos.legs.forEach(l => {
             const row = optChainData.chain.find(r => r.strike === l.strike);
-            const curP = row ? (l.type === "CE" ? row.ce.ltp : row.pe.ltp) : l.entryPrice;
-            curVal += (l.side === "BUY" ? 1 : -1) * (curP - l.entryPrice) * pos.lotSize * pos.lots;
+            const curP = Number(row ? (l.type === "CE" ? row.ce.ltp : row.pe.ltp) : l.entryPrice) || Number(l.entryPrice) || 0;
+            const legPnl = (l.side === "BUY" ? 1 : -1) * (curP - Number(l.entryPrice || 0)) * pos.lotSize * pos.lots;
+            l.curPrice = Number(curP.toFixed(2));
+            l.legPnl = Math.round(legPnl);
+            curVal += legPnl;
           });
           pos.mtmGross = Math.round(curVal);
           pos.mtmNet = Math.round(curVal - pos.roundTripCharges);
@@ -3892,7 +3895,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         optState.positions.push({
           id: "opt_" + Date.now(), symbol: rec.symbol, stratLabel: rec.stratLabel, strategyType: rec.strategyType,
           isCredit: rec.isCredit, lotSize: rec.lotSize, lots: 1, margin: rec.margin, maxProfit: rec.maxProfit, maxLoss: rec.maxLoss,
-          roundTripCharges: rec.charges, legs: rec.legs.map(l => ({ ...l, entryPrice: l.price })),
+          roundTripCharges: rec.charges, legs: rec.legs.map(l => ({ ...l, entryPrice: l.price, curPrice: l.price, legPnl: 0 })),
           mtmGross: 0, mtmNet: -rec.charges, netDelta: rec.netDelta, netTheta: rec.netTheta, dte: rec.dte, openedAt: nowIST()
         });
         optState.ledger.unshift({
@@ -3915,6 +3918,35 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         if (aEl) aEl.innerHTML = `<div class="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs">Runtime error: ${String(err && err.message ? err.message : err)}</div>`;
         showToast("Options Lab error: " + (err && err.message ? err.message : err), "rose");
       }
+    }
+
+    function getOptStrategyGuide(type, isCredit, maxP, maxL) {
+      if (type === "IRON_CONDOR") {
+        return {
+          title: "How an Iron Condor Works (Defined-Risk Range Strategy)",
+          entails: "Sells an out-of-the-money Call and an out-of-the-money Put to collect upfront premium, while simultaneously buying further-OTM protective Call and Put wings to strictly cap worst-case risk on both sides.",
+          howItWorks: `You profit from time decay (Theta) as long as the index stays between the two short strikes until expiry. Max profit is capped at the net credit collected (${fmtINR(maxP)}), and max loss is capped by the wing width minus credit (${fmtINR(maxL)})—even during a crash or gap up. Auto-exit locks gains at +50% of credit, cuts losses at −1.25× credit, or exits before expiry-day gamma spikes (DTE ≤ 0.25d).`
+        };
+      }
+      if (type === "BULL_CALL_SPREAD") {
+        return {
+          title: "How a Bull Call Spread Works (Defined-Risk Upside Strategy)",
+          entails: "Buys an at-the-money Call to capture upside movement and sells a higher-strike out-of-the-money Call to lower your upfront debit cost and reduce time-decay (Theta) drag.",
+          howItWorks: `You make money if the index rises toward or above the sold higher-strike Call. Your max loss is strictly limited to the net debit paid (${fmtINR(maxL)}), and max profit is capped at the strike width minus debit (${fmtINR(maxP)}). Auto-exit locks gains at +65% of max profit, stops out at −45% of max loss, or closes before expiry-day gamma (DTE ≤ 0.25d).`
+        };
+      }
+      if (type === "BEAR_PUT_SPREAD") {
+        return {
+          title: "How a Bear Put Spread Works (Defined-Risk Downside Strategy)",
+          entails: "Buys an at-the-money Put to profit from falling prices and sells a lower-strike out-of-the-money Put to offset part of the premium cost and soften Theta decay.",
+          howItWorks: `You make money if the index declines toward or below the sold lower-strike Put. Worst-case loss is capped at the net debit paid (${fmtINR(maxL)}), and max profit is capped at the strike width minus debit (${fmtINR(maxP)}). Auto-exit locks gains at +65% of max profit, stops out at −45% of max loss, or closes before expiry-day gamma (DTE ≤ 0.25d).`
+        };
+      }
+      return {
+        title: "Safety Gate Active — Standing Aside",
+        entails: "No option legs are deployed right now because market event/volatility, expiry gamma, or transaction-cost checks did not pass.",
+        howItWorks: "Staying in cash protects capital from IV crush, thin credit after 0.15% STT & brokerage, or 0-DTE gamma spikes. Auto-Pilot resumes automatically once conditions clear."
+      };
     }
 
     function renderOptionsAll() {
@@ -3944,7 +3976,8 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       document.getElementById("opt-kpi-closed").textContent = `Closed: ${optState.ledger.filter(x => x.event !== "AUTO-OPEN").length} · 0.15% STT`;
 
       document.getElementById("opt-rec-badge").textContent = rec.stratLabel;
-      document.getElementById("opt-rec-summary").textContent = rec.reason;
+      const _rg = getOptStrategyGuide(rec.strategyType, rec.isCredit, rec.netMaxProfit, rec.netMaxLoss);
+      document.getElementById("opt-rec-summary").innerHTML = `<div>${rec.reason}</div><div class="mt-2 pt-2 border-t border-slate-800/80 text-[11px] text-slate-300"><strong class="text-violet-300">${_rg.title}:</strong> ${_rg.entails}</div>`;
       document.getElementById("opt-rec-maxp").textContent = rec.maxProfit ? fmtINR(rec.netMaxProfit) : "—";
       document.getElementById("opt-rec-maxl").textContent = rec.maxLoss ? fmtINR(rec.netMaxLoss) : "—";
       document.getElementById("opt-rec-cost").textContent = fmtINR(rec.charges);
@@ -3966,8 +3999,29 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       if (!optState.positions.length) { pBody.innerHTML = ""; pEmpty.classList.remove("hidden"); }
       else {
         pEmpty.classList.add("hidden");
-        pBody.innerHTML = optState.positions.map((p, idx) => `
-          <tr class="hover:bg-slate-800/40">
+        pBody.innerHTML = optState.positions.map((p, idx) => {
+          const guide = getOptStrategyGuide(p.strategyType, p.isCredit, p.maxProfit, p.maxLoss);
+          const legRows = p.legs.map(l => {
+            const entry = Number(l.entryPrice ?? l.price ?? 0);
+            const cur = Number(l.curPrice ?? entry);
+            const lp = (typeof l.legPnl === "number")
+              ? l.legPnl
+              : Math.round((l.side === "BUY" ? 1 : -1) * (cur - entry) * p.lotSize * p.lots);
+            const baseVal = entry * p.lotSize * p.lots;
+            const pct = baseVal > 0 ? ((lp / baseVal) * 100).toFixed(1) : "0.0";
+            const sgn = lp >= 0 ? "+" : "";
+            return `
+              <tr class="border-t border-slate-800/60">
+                <td class="py-1.5 pr-3"><span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${l.side === "BUY" ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">${l.side}</span></td>
+                <td class="py-1.5 pr-3 font-semibold text-slate-100">${p.symbol} ${l.strike} ${l.type}</td>
+                <td class="py-1.5 pr-3 text-right font-mono-num text-slate-400">${p.lots * p.lotSize} qty</td>
+                <td class="py-1.5 pr-3 text-right font-mono-num text-slate-300">₹${entry.toFixed(2)}</td>
+                <td class="py-1.5 pr-3 text-right font-mono-num text-white">₹${cur.toFixed(2)}</td>
+                <td class="py-1.5 text-right font-mono-num font-semibold ${lp >= 0 ? "text-emerald-400" : "text-rose-400"}">${fmtINR(lp, true)} <span class="text-[10px] opacity-80">(${sgn}${pct}%)</span></td>
+              </tr>`;
+          }).join("");
+          return `
+          <tr class="hover:bg-slate-800/40 bg-slate-900/60">
             <td class="py-3 px-4"><div class="font-semibold text-white">${p.symbol}</div><div class="text-[11px] text-violet-300">${p.stratLabel}</div></td>
             <td class="py-3 px-3 text-[11px] text-slate-300">${p.legs.map(l => `${l.side[0]} ${l.strike}${l.type}`).join(" · ")}</td>
             <td class="py-3 px-3 text-right font-mono-num text-slate-200">${p.lots} lot (${p.lotSize})</td>
@@ -3976,7 +4030,36 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
             <td class="py-3 px-3 text-right font-mono-num text-slate-300">Δ ${p.netDelta} · Θ ₹${p.netTheta}/d</td>
             <td class="py-3 px-3 text-right text-[11px] text-slate-400">${p.isCredit ? "+50% Credit" : "+65% Max"} / DTE≤0.25</td>
             <td class="py-3 px-4 text-right"><button type="button" data-opt-close="${idx}" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700">Close</button></td>
-          </tr>`).join("");
+          </tr>
+          <tr class="bg-slate-950/75">
+            <td colspan="8" class="px-4 pb-4 pt-2 border-b border-slate-800">
+              <div class="rounded-lg border border-slate-800/90 bg-slate-900/50 p-3 space-y-3">
+                <div class="overflow-x-auto">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Individual Leg Breakdown (Entry vs Live LTP &amp; Gross P&amp;L)</div>
+                  <table class="w-full text-left border-collapse text-[11px]">
+                    <thead>
+                      <tr class="text-[10px] uppercase text-slate-500">
+                        <th class="pb-1 pr-3">Side</th>
+                        <th class="pb-1 pr-3">Contract</th>
+                        <th class="pb-1 pr-3 text-right">Qty</th>
+                        <th class="pb-1 pr-3 text-right">Entry Price</th>
+                        <th class="pb-1 pr-3 text-right">Live LTP</th>
+                        <th class="pb-1 text-right">Leg P&amp;L</th>
+                      </tr>
+                    </thead>
+                    <tbody>${legRows}</tbody>
+                  </table>
+                </div>
+                <div class="rounded-lg bg-violet-950/20 border border-violet-500/25 p-3 text-[11px] leading-relaxed space-y-1">
+                  <div class="font-bold text-violet-300">${guide.title}</div>
+                  <div class="text-slate-300"><strong class="text-white">What it entails:</strong> ${guide.entails}</div>
+                  <div class="text-slate-300"><strong class="text-white">How it works:</strong> ${guide.howItWorks}</div>
+                  <div class="text-[10px] text-slate-400 pt-0.5">Round-trip est. charges (incl. 0.15% STT &amp; slippage) applied to Net MTM above: <strong class="text-slate-200">${fmtINR(p.roundTripCharges)}</strong> · Opened: ${p.openedAt}</div>
+                </div>
+              </div>
+            </td>
+          </tr>`;
+        }).join("");
       }
 
       document.getElementById("opt-chain-meta").textContent = `${optChainData.symbol} · Expiry ${optChainData.expiry} · Spot ₹${optChainData.spot.toLocaleString("en-IN")} · Forward ₹${optChainData.forward.toLocaleString("en-IN")} · PCR ${optChainData.pcr.toFixed(2)}`;
