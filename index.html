@@ -3596,6 +3596,9 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
     let optState = loadOptState();
     let optCfg = loadOptCfg();
     let optChainData = null;
+    let optChainsBySymbol = {};
+    const OPT_ALL_INDICES = ["NIFTY", "BANKNIFTY", "SENSEX"];
+    const OPT_MAX_MARGIN_PCT = 0.45;
     let optPayoffChartObj = null;
     let optPollTimer = null;
     let optInitialized = false;
@@ -3692,6 +3695,36 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       };
     }
 
+    async function fetchOptChainFor(sym, silent = false) {
+      if (optCfg.url) {
+        try {
+          const base = optCfg.url.replace(/\/+$/, "");
+          const headers = optCfg.passcode ? { "x-passcode": optCfg.passcode } : {};
+          const res = await fetch(`${base}/api/option-chain?symbol=${encodeURIComponent(sym)}`, { headers });
+          if (res.status === 401) {
+            if (!silent) updateOptFreshnessUI("AUTH_NEEDED", "Upstox not logged in today — click 'Login with Upstox'.");
+            const demo = buildDemoChain(sym);
+            optChainsBySymbol[sym] = demo;
+            return demo;
+          }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const payload = await res.json();
+          if (payload && Array.isArray(payload.chain) && payload.chain.length > 0) {
+            optChainsBySymbol[sym] = payload;
+            if (!silent) updateOptFreshnessUI("LIVE", `Upstox LIVE · ${payload.fetchedAtIST} · All 3 Indices`);
+            return payload;
+          }
+        } catch (err) {
+          if (!silent) updateOptFreshnessUI("ERROR", `Cloud bridge unreachable (${err.message}). Showing Demo snapshot.`);
+        }
+      } else if (!silent) {
+        updateOptFreshnessUI("DEMO", "DEMO / SIM Mode · Connect Cloud Upstox Bridge for Live Ticks");
+      }
+      const demo = buildDemoChain(sym);
+      optChainsBySymbol[sym] = demo;
+      return demo;
+    }
+
     async function fetchOptChain() {
       const sym = optState.symbol;
       if (optCfg.url) {
@@ -3707,6 +3740,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           const payload = await res.json();
           if (payload && Array.isArray(payload.chain) && payload.chain.length > 0) {
             optChainData = payload;
+            optChainsBySymbol[sym] = payload;
             updateOptFreshnessUI("LIVE", `Upstox LIVE · ${payload.fetchedAtIST}`);
             return optChainData;
           }
@@ -3920,6 +3954,108 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       }
     }
 
+    async function scanAllOptIndices(manual = false) {
+      try {
+        // Fetch all 3 indices in parallel so every open position stays live-MTM synced
+        await Promise.all(OPT_ALL_INDICES.map(sym => fetchOptChainFor(sym, sym !== optState.symbol)));
+        if (optChainsBySymbol[optState.symbol]) {
+          optChainData = optChainsBySymbol[optState.symbol];
+        }
+
+        // 1) Update MTM & per-leg P&L for EVERY open position across all 3 indices
+        for (let i = optState.positions.length - 1; i >= 0; i--) {
+          const pos = optState.positions[i];
+          const cData = optChainsBySymbol[pos.symbol];
+          if (cData && Array.isArray(cData.chain)) {
+            let curVal = 0;
+            pos.legs.forEach(l => {
+              const row = cData.chain.find(r => r.strike === l.strike);
+              const curP = Number(row ? (l.type === "CE" ? row.ce.ltp : row.pe.ltp) : l.entryPrice) || Number(l.entryPrice) || 0;
+              const legPnl = (l.side === "BUY" ? 1 : -1) * (curP - Number(l.entryPrice || 0)) * pos.lotSize * pos.lots;
+              l.curPrice = Number(curP.toFixed(2));
+              l.legPnl = Math.round(legPnl);
+              curVal += legPnl;
+            });
+            pos.mtmGross = Math.round(curVal);
+            pos.mtmNet = Math.round(curVal - pos.roundTripCharges);
+            pos.dte = cData.dteDays;
+          }
+          const hitTarget = pos.isCredit ? pos.mtmNet >= pos.maxProfit * 0.50 : pos.mtmNet >= pos.maxProfit * 0.65;
+          const hitSL = pos.isCredit ? pos.mtmNet <= -pos.maxProfit * 1.25 : pos.mtmNet <= -pos.maxLoss * 0.45;
+          const hitExpiry = pos.dte <= 0.25;
+          if (hitTarget || hitSL || hitExpiry) {
+            const evt = hitTarget ? "AUTO-TARGET" : (hitSL ? "AUTO-STOP" : "EXPIRY-GUARD");
+            optState.cash += pos.margin + pos.mtmNet;
+            optState.ledger.unshift({
+              time: nowIST(), event: evt, indexStrat: `${pos.symbol} · ${pos.stratLabel}`, charges: pos.roundTripCharges, pnl: pos.mtmNet,
+              note: hitTarget ? "Hit defined profit target — locked net gains" : (hitSL ? "Stop-loss triggered — capital protected" : "Closed ahead of 0-DTE gamma spike & +2% ELM")
+            });
+            optState.positions.splice(i, 1);
+            showToast(`${evt}: Closed ${pos.symbol} ${pos.stratLabel} (${fmtINR(pos.mtmNet, true)})`, hitTarget ? "emerald" : "rose");
+          }
+        }
+
+        // 2) Scan all 3 indices for new entries (1 spread per index, total margin <= 45% of book equity)
+        const openedNames = [];
+        const skippedReasons = [];
+        for (const sym of OPT_ALL_INDICES) {
+          const cData = optChainsBySymbol[sym];
+          if (!cData) continue;
+          const rec = analyzeAndBuildStrategy(cData);
+          if (sym === optState.symbol) optCurrentRec = rec;
+
+          const alreadyOpen = optState.positions.some(p => p.symbol === sym);
+          if (alreadyOpen) continue;
+          if (!(optState.autoPilot || manual)) continue;
+
+          const marginLockedNow = optState.positions.reduce((a, p) => a + p.margin, 0);
+          const openMtmNow = optState.positions.reduce((a, p) => a + p.mtmNet, 0);
+          const bookEquity = optState.cash + marginLockedNow + openMtmNow;
+          const maxTotalMargin = bookEquity * OPT_MAX_MARGIN_PCT;
+
+          if (!rec.canDeploy) {
+            skippedReasons.push(`${sym}: ${rec.stratLabel === "Stand Aside — IV Event Gate" ? "Event Gate" : (rec.strategyType === "STAND_ASIDE" ? "0-DTE Guard" : "Cost > 25% of Max Profit")}`);
+            continue;
+          }
+          if (optState.cash < rec.margin) {
+            skippedReasons.push(`${sym}: Insufficient cash`);
+            continue;
+          }
+          if ((marginLockedNow + rec.margin) > maxTotalMargin) {
+            skippedReasons.push(`${sym}: Exceeds 45% book margin cap`);
+            continue;
+          }
+
+          optState.cash -= rec.margin;
+          optState.positions.push({
+            id: "opt_" + sym + "_" + Date.now(), symbol: rec.symbol, stratLabel: rec.stratLabel, strategyType: rec.strategyType,
+            isCredit: rec.isCredit, lotSize: rec.lotSize, lots: 1, margin: rec.margin, maxProfit: rec.maxProfit, maxLoss: rec.maxLoss,
+            roundTripCharges: rec.charges, legs: rec.legs.map(l => ({ ...l, entryPrice: l.price, curPrice: l.price, legPnl: 0 })),
+            mtmGross: 0, mtmNet: -rec.charges, netDelta: rec.netDelta, netTheta: rec.netTheta, dte: rec.dte, openedAt: nowIST()
+          });
+          optState.ledger.unshift({
+            time: nowIST(), event: "AUTO-OPEN", indexStrat: `${rec.symbol} · ${rec.stratLabel}`, charges: rec.charges, pnl: 0,
+            note: `All-3-Index Auto-Scan · Bias: ${rec.bias} · PCR ${rec.pcr.toFixed(2)} · IV ${rec.iv.toFixed(1)}%`
+          });
+          openedNames.push(`${rec.symbol} ${rec.stratLabel}`);
+        }
+
+        if (openedNames.length) {
+          showToast(`OPTIONS AUTO-OPEN: ${openedNames.join(" | ")}`, "emerald");
+        } else if (manual && skippedReasons.length) {
+          showToast(`Skipped — ${skippedReasons.join(" · ")}`, "amber");
+        }
+
+        saveOptState();
+        renderOptionsAll();
+      } catch (err) {
+        console.error("Options All-3-Index Scan error:", err);
+        const aEl = document.getElementById("opt-sanity-list");
+        if (aEl) aEl.innerHTML = `<div class="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs">Runtime error: ${String(err && err.message ? err.message : err)}</div>`;
+        showToast("Options Lab error: " + (err && err.message ? err.message : err), "rose");
+      }
+    }
+
     function getOptStrategyGuide(type, isCredit, maxP, maxL) {
       if (type === "IRON_CONDOR") {
         return {
@@ -4035,7 +4171,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
             <td colspan="8" class="px-4 pb-4 pt-2 border-b border-slate-800">
               <div class="rounded-lg border border-slate-800/90 bg-slate-900/50 p-3 space-y-3">
                 <div class="overflow-x-auto">
-                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Individual Leg Breakdown (Entry vs Live LTP &amp; Gross P&amp;L)</div>
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Individual Leg Breakdown (Entry vs Live LTP &amp; Gross P&amp;L — before round-trip charges)</div>
                   <table class="w-full text-left border-collapse text-[11px]">
                     <thead>
                       <tr class="text-[10px] uppercase text-slate-500">
@@ -4179,7 +4315,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
             if (t === "payoff" && optPayoffChartObj) optPayoffChartObj.resize();
           });
         });
-        document.getElementById("btn-opt-run-now").addEventListener("click", async () => { await fetchOptChain(); runOptAutoCycle(true); });
+        document.getElementById("btn-opt-run-now").addEventListener("click", async () => { await scanAllOptIndices(true); });
         document.getElementById("btn-opt-close-all").addEventListener("click", () => {
           while (optState.positions.length) {
             const p = optState.positions.pop(); optState.cash += p.margin + p.mtmNet;
@@ -4216,11 +4352,10 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         document.getElementById("btn-opt-to-funda").addEventListener("click", () => enterMode("fundamental"));
         document.getElementById("btn-opt-to-tech").addEventListener("click", () => enterMode("technical"));
         optPollTimer = setInterval(async () => {
-          if (optCfg.url && !document.getElementById("options-view").classList.contains("hidden")) { await fetchOptChain(); runOptAutoCycle(false); }
+          if (optCfg.url && !document.getElementById("options-view").classList.contains("hidden")) { await scanAllOptIndices(false); }
         }, 10000);
       }
-      await fetchOptChain();
-      runOptAutoCycle(false);
+      await scanAllOptIndices(false);
       if (window.lucide) lucide.createIcons();
     }
 
