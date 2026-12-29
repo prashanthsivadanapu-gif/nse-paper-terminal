@@ -1,6 +1,11 @@
 import json
 import os
+import re
 import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 
 import yfinance as yf
@@ -274,6 +279,206 @@ def compute_balanced_score(
     return total, breakdown
 
 
+
+def extract_quarterly_financials(ticker):
+    """Extract latest 6 quarters of P&L + cashflow metrics with QoQ/YoY deltas."""
+    try:
+        q_is = ticker.quarterly_income_stmt
+        if q_is is None or q_is.empty:
+            q_is = ticker.quarterly_financials
+    except Exception:
+        q_is = None
+    if q_is is None or q_is.empty:
+        return {"quarters": [], "summary": {}}
+
+    try:
+        q_cf = ticker.quarterly_cashflow
+    except Exception:
+        q_cf = None
+
+    cols = sorted([c for c in q_is.columns], reverse=False)[-6:]
+    if not cols:
+        return {"quarters": [], "summary": {}}
+
+    def pick_q(df, col, candidates, scale=1e7, ndigits=2):
+        if df is None or df.empty or col not in df.columns:
+            return None
+        idx_map = {str(k).strip().lower(): k for k in df.index}
+        for name in candidates:
+            key = idx_map.get(name.lower())
+            if key is not None:
+                v = safe_num(df.loc[key].get(col), scale=scale, ndigits=ndigits)
+                if v is not None:
+                    return v
+        return None
+
+    quarters = []
+    for col in cols:
+        try:
+            label = pd.to_datetime(col).strftime("%b '%y")
+        except Exception:
+            label = str(col)[:7]
+        rev = pick_q(q_is, col, ["Total Revenue", "Operating Revenue"])
+        op_inc = pick_q(q_is, col, ["Operating Income", "EBIT", "EBITDA", "Normalized EBITDA"])
+        pat = pick_q(q_is, col, ["Net Income", "Net Income Common Stockholders", "Net Income Including Noncontrolling Interests"])
+        eps = pick_q(q_is, col, ["Diluted EPS", "Basic EPS"], scale=1.0, ndigits=2)
+        cfo = pick_q(q_cf, col, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"])
+        op_margin = round(op_inc / rev * 100.0, 2) if (rev and rev > 0 and op_inc is not None) else None
+        net_margin = round(pat / rev * 100.0, 2) if (rev and rev > 0 and pat is not None) else None
+        if rev is None and pat is None and op_inc is None:
+            continue
+        quarters.append({
+            "label": label,
+            "date": str(col)[:10],
+            "revenueCr": rev,
+            "opIncomeCr": op_inc,
+            "opMarginPct": op_margin,
+            "netMarginPct": net_margin,
+            "patCr": pat,
+            "eps": eps,
+            "cfoCr": cfo,
+        })
+
+    def chg_pct(cur, prev):
+        if cur is None or prev is None or prev == 0:
+            return None
+        return round((cur - prev) / abs(prev) * 100.0, 2)
+
+    summary = {}
+    if quarters:
+        lat = quarters[-1]
+        prev_q = quarters[-2] if len(quarters) >= 2 else None
+        yoy_q = quarters[-5] if len(quarters) >= 5 else None
+        summary = {
+            "latestLabel": lat["label"],
+            "revQoqPct": chg_pct(lat["revenueCr"], prev_q["revenueCr"]) if prev_q else None,
+            "revYoyPct": chg_pct(lat["revenueCr"], yoy_q["revenueCr"]) if yoy_q else None,
+            "patQoqPct": chg_pct(lat["patCr"], prev_q["patCr"]) if prev_q else None,
+            "patYoyPct": chg_pct(lat["patCr"], yoy_q["patCr"]) if yoy_q else None,
+            "opMarginPct": lat["opMarginPct"],
+            "marginQoqBps": round((lat["opMarginPct"] - prev_q["opMarginPct"]) * 100) if (prev_q and lat["opMarginPct"] is not None and prev_q["opMarginPct"] is not None) else None,
+            "eps": lat["eps"],
+            "cfoCr": lat["cfoCr"],
+        }
+    return {"quarters": quarters, "summary": summary}
+
+
+def fetch_concall_intel(symbol, company):
+    """Fetch recent earnings-call, guidance, margin, and deal-win coverage via Google News RSS with retry + fallback."""
+    clean_comp = re.sub(r"\s*\([^)]*\)", "", company or symbol).strip()
+    queries = [
+        f"{clean_comp} earnings call guidance margins results",
+        f"{clean_comp} quarterly results earnings",
+    ]
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"}
+    items = []
+    seen = set()
+
+    for q in queries:
+        if len(items) >= 4:
+            break
+        url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
+        xml_bytes = None
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=8) as resp:
+                    xml_bytes = resp.read()
+                break
+            except Exception:
+                if attempt == 0:
+                    time.sleep(1.5)
+        if not xml_bytes:
+            continue
+        try:
+            root = ET.fromstring(xml_bytes)
+            for el in root.findall("./channel/item")[:14]:
+                title = (el.findtext("title") or "").strip()
+                link = (el.findtext("link") or "").strip()
+                pub = (el.findtext("pubDate") or "").strip()[:16]
+                if not title or title in seen:
+                    continue
+                seen.add(title)
+                tl = title.lower()
+                if any(k in tl for k in ["guidance", "outlook", "forecast", "target", "fy26", "fy27", "fy28"]):
+                    tag = "Guidance"
+                elif any(k in tl for k in ["deal win", "order book", "contract", "tcv", "order win", "bagged"]):
+                    tag = "Deal Wins"
+                elif any(k in tl for k in ["margin", "ebitda", "ebit", "cost", "pricing", "inflation"]):
+                    tag = "Margins"
+                elif any(k in tl for k in ["revenue", "growth", "profit", "pat", "q1", "q2", "q3", "q4", "earnings", "results"]):
+                    tag = "Growth & Results"
+                else:
+                    tag = "Update"
+                tone = "Positive" if any(w in tl for w in ["beat", "surge", "jump", "raises", "strong", "record", "wins", "bagged", "expands", "growth", "up "]) else (
+                       "Cautious" if any(w in tl for w in ["miss", "cuts", "slump", "fall", "drop", "weak", "warning", "pressure", "decline", "lower"]) else "Neutral")
+                items.append({
+                    "title": title,
+                    "link": link,
+                    "pubDate": pub,
+                    "tag": tag,
+                    "tone": tone,
+                })
+                if len(items) >= 8:
+                    break
+        except Exception:
+            continue
+
+    return {
+        "updatedAtIST": datetime.now(IST).strftime("%d-%b-%Y %H:%M IST"),
+        "screenerDocsUrl": f"https://www.screener.in/company/{urllib.parse.quote(symbol)}/consolidated/#documents",
+        "nseAnnouncementsUrl": f"https://www.nseindia.com/get-quotes/equity?symbol={urllib.parse.quote(symbol)}",
+        "highlights": items,
+    }
+
+
+def score_qtr_and_concall(q_summary, concall_items):
+    """Score fresh quarterly momentum (-8..+8) and concall/guidance tone (-6..+6)."""
+    q_pts = 0.0
+    sm = q_summary or {}
+    ry = sm.get("revYoyPct")
+    rq = sm.get("revQoqPct")
+    py = sm.get("patYoyPct")
+    pq = sm.get("patQoqPct")
+    mb = sm.get("marginQoqBps")
+
+    if ry is not None:
+        if ry >= 15: q_pts += 2.5
+        elif ry >= 8: q_pts += 1.0
+        elif ry < 0: q_pts -= 2.5
+    if rq is not None:
+        if rq >= 4: q_pts += 1.5
+        elif rq >= 1: q_pts += 0.5
+        elif rq <= -3: q_pts -= 1.5
+    if py is not None:
+        if py >= 15: q_pts += 2.0
+        elif py >= 5: q_pts += 0.8
+        elif py <= -10: q_pts -= 2.0
+    elif pq is not None:
+        if pq >= 10: q_pts += 1.5
+        elif pq >= 2: q_pts += 0.5
+        elif pq <= -10: q_pts -= 1.5
+    if mb is not None:
+        if mb >= 100: q_pts += 2.0
+        elif mb >= 25: q_pts += 0.8
+        elif mb <= -100: q_pts -= 2.0
+    q_pts = round(max(-8.0, min(8.0, q_pts)), 1)
+
+    c_raw = 0.0
+    for it in (concall_items or []):
+        tag = it.get("tag", "")
+        tone = it.get("tone", "Neutral")
+        wt = 1.5 if tag in ("Guidance", "Deal Wins", "Margins") else 1.0
+        if tone == "Positive":
+            c_raw += wt
+        elif tone == "Cautious":
+            c_raw -= wt
+    c_pts = round(max(-6.0, min(6.0, c_raw * 1.2)), 1)
+
+    upside_adj = round(max(-10.0, min(10.0, q_pts * 0.8 + c_pts * 0.6)), 2)
+    return q_pts, c_pts, upside_adj
+
+
 def fetch_one(symbol, company="", sector=""):
     ticker_sym = f"{symbol}.NS"
     tk = yf.Ticker(ticker_sym)
@@ -450,6 +655,15 @@ def fetch_one(symbol, company="", sector=""):
         "revAccelDelta": round(rev_yoy - rev_cagr, 2) if (rev_yoy is not None and rev_cagr is not None) else None,
     }
 
+    q_data = extract_quarterly_financials(tk)
+    cc_data = fetch_concall_intel(symbol, company or info.get("longName") or symbol)
+    q_pts, c_pts, up_adj = score_qtr_and_concall(q_data.get("summary"), cc_data.get("highlights"))
+    adj_score = round(max(10.0, min(98.0, f_score + q_pts + c_pts)), 1)
+    adj_upside = round(upside_base + up_adj, 2) if upside_base is not None else None
+    adj_base = round(ltp * (1.0 + adj_upside / 100.0), 2) if (ltp and adj_upside is not None) else est_base
+    breakdown["quarterlyMomentum"] = q_pts
+    breakdown["concallGuidance"] = c_pts
+
     return {
         "symbol": symbol,
         "company": company or info.get("longName") or info.get("shortName") or symbol,
@@ -469,19 +683,23 @@ def fetch_one(symbol, company="", sector=""):
         "cfoPatRatio": cfo_pat,
         "fcfMargin": fcf_margin,
         "fcfYield": fcf_yield,
-        "fundamentalScore": f_score,
+        "fundamentalScore": adj_score,
         "scoreBreakdown": breakdown,
         "growthMetrics": growth_metrics,
         "isFinancial": is_fin,
         "estBear": est_bear,
-        "estBase": est_base,
+        "estBase": adj_base,
         "estBull": est_bull,
-        "estUpsidePct": upside_base,
+        "estUpsidePct": adj_upside,
         "profile": profile,
         "years": years,
         "pnl": pnl,
         "balanceSheet": balance,
         "cashFlow": cashflow,
+        "quarterly": q_data,
+        "concallIntel": cc_data,
+        "baseScoreAnnual": f_score,
+        "baseUpsidePctAnnual": upside_base,
         "synced": bool(years or ltp),
     }
 
