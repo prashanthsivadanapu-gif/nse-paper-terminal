@@ -3152,6 +3152,9 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       }
 
       else if (currentFundaTab === "quarterly") {
+        const sym = currentFundaSym;
+        const screenerUrl = `https://www.screener.in/company/${encodeURIComponent(sym)}/consolidated/`;
+        const nseUrl = `https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(sym)}`;
         const qObj = (l && l.quarterly) || {};
         const qs = Array.isArray(qObj.quarters) ? qObj.quarters : [];
         const sm = qObj.summary || {};
@@ -3233,6 +3236,9 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       }
 
       else if (currentFundaTab === "concalls") {
+        const sym = currentFundaSym;
+        const screenerUrl = `https://www.screener.in/company/${encodeURIComponent(sym)}/consolidated/`;
+        const nseUrl = `https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(sym)}`;
         const cc = (l && l.concallIntel) || {};
         const items = Array.isArray(cc.highlights) ? cc.highlights : [];
         const savedKey = "terminal_concall_extract_" + sym;
