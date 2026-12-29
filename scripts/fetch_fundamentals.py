@@ -1,3 +1,4 @@
+import io
 import json
 import os
 import re
@@ -363,6 +364,256 @@ def extract_quarterly_financials(ticker):
     return {"quarters": quarters, "summary": summary}
 
 
+
+def _extract_pdf_text(pdf_bytes, max_pages=35):
+    """Extract text from a transcript PDF using pypdf (safe page/size cap)."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return ""
+    try:
+        reader = PdfReader(io.BytesIO(pdf_bytes))
+        chunks = []
+        for page in reader.pages[:max_pages]:
+            try:
+                t = page.extract_text() or ""
+                if t.strip():
+                    chunks.append(t)
+            except Exception:
+                continue
+        return "\n".join(chunks)
+    except Exception:
+        return ""
+
+
+def fetch_screener_transcript(symbol):
+    """Scrape free latest (+ prior) earnings call Transcript PDF links from Screener.in."""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-IN,en;q=0.9",
+    }
+    urls_to_try = [
+        f"https://www.screener.in/company/{urllib.parse.quote(symbol)}/consolidated/",
+        f"https://www.screener.in/company/{urllib.parse.quote(symbol)}/",
+    ]
+    transcript_links = []
+    for page_url in urls_to_try:
+        try:
+            req = urllib.request.Request(page_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                html = resp.read().decode("utf-8", errors="ignore")
+        except Exception:
+            continue
+        # Match <a ... href="...">Transcript</a> inside Screener Concalls list
+        matches = re.findall(r'<a[^>]+href="([^"]+)"[^>]*>\s*Transcript\s*</a>', html, flags=re.I)
+        # Also pull nearby month/year labels if present
+        blocks = re.findall(r'<li[^>]*>(.*?)</li>', html, flags=re.S | re.I)
+        seen = set()
+        for blk in blocks:
+            m_href = re.search(r'<a[^>]+href="([^"]+)"[^>]*>\s*Transcript\s*</a>', blk, flags=re.I)
+            if not m_href:
+                continue
+            href = urllib.parse.urljoin(page_url, m_href.group(1).strip())
+            if href in seen:
+                continue
+            seen.add(href)
+            m_dt = re.search(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+20\d{2}\b', blk, flags=re.I)
+            label = m_dt.group(0) if m_dt else "Latest"
+            transcript_links.append({"url": href, "period": label})
+            if len(transcript_links) >= 2:
+                break
+        if not transcript_links and matches:
+            for href in matches[:2]:
+                full = urllib.parse.urljoin(page_url, href.strip())
+                if full not in seen:
+                    seen.add(full)
+                    transcript_links.append({"url": full, "period": "Latest" if not transcript_links else "Prior Quarter"})
+        if transcript_links:
+            break
+
+    if not transcript_links:
+        return None, None, []
+
+    def dl_pdf(link_url):
+        try:
+            req = urllib.request.Request(link_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=18) as resp:
+                data = resp.read(12 * 1024 * 1024 + 1)
+                if len(data) > 12 * 1024 * 1024:
+                    return ""
+                if data[:4] == b"%PDF":
+                    return _extract_pdf_text(data)
+                # Some links redirect to HTML pages — skip raw HTML noise
+                return ""
+        except Exception:
+            return ""
+
+    latest_txt = dl_pdf(transcript_links[0]["url"])
+    prev_txt = dl_pdf(transcript_links[1]["url"]) if len(transcript_links) >= 2 and latest_txt else ""
+    return latest_txt, prev_txt, transcript_links
+
+
+def analyze_transcript_full(symbol, company, transcript_text, source_url="", period_label="Latest Quarter", prev_text=""):
+    """Run the structured 10-section Earnings Call Analysis Framework + Standardized Investment Signal."""
+    txt = re.sub(r"\s+", " ", str(transcript_text or "")).strip()
+    if len(txt) < 300:
+        return None
+
+    sents = [s.strip() for s in re.split(r'(?<=[.!?])\s+', txt) if 35 <= len(s.strip()) <= 360]
+    tl = txt.lower()
+
+    # Split Prepared Remarks vs Q&A Session
+    qa_match = re.search(r'(question[- ]and[- ]answer|q&a session|moderator\s*:|first question|ladies and gentlemen,? we will now begin)', tl)
+    qa_text = txt[qa_match.start():] if qa_match else ""
+    qa_sents = [s.strip() for s in re.split(r'(?<=[.!?])\s+', qa_text) if 30 <= len(s.strip()) <= 340] if qa_text else []
+
+    def pick_sents(pool, pattern, limit=4):
+        rx = re.compile(pattern, re.I)
+        out = []
+        for s in pool:
+            if rx.search(s) and s not in out:
+                out.append(s)
+                if len(out) >= limit:
+                    break
+        return out
+
+    def count_hits(pattern, text=tl):
+        return len(re.findall(pattern, text, re.I))
+
+    # Tone Assessment
+    conf_hits = count_hits(r'\b(will deliver|committed|confident|strong pipeline|record|ahead of|outperform|broad[- ]based|raising guidance|raise our|robust demand|well positioned|accelerating|healthy margin)\b')
+    caut_hits = count_hits(r'\b(may|might|could|uncertain|macro headwind|cautious|softness|delayed|muted|challenging|slowdown|pressure|volatile|subdued|elongated)\b')
+    red_hits = count_hits(r'\b(restatement|resign|attrition spike|write[- ]off|impairment|regulatory notice|penalty|audit|delay in|missed guidance|margin contraction|guidance cut|lowered our|withdrawn|litigation|one[- ]time charge)\b')
+
+    conf_level = "HIGH" if conf_hits >= max(6, caut_hits * 1.15) else ("LOW" if caut_hits >= max(8, conf_hits * 1.4) or red_hits >= 5 else "MEDIUM")
+    transp = "EXCELLENT" if len(qa_sents) >= 20 and count_hits(r'\b(\d+\.?\d*%|bps|crore|billion|million)\b') >= 25 else (
+             "GOOD" if len(qa_sents) >= 8 and count_hits(r'\b(\d+\.?\d*%|bps|crore|billion|million)\b') >= 10 else (
+             "FAIR" if len(sents) >= 25 else "POOR"))
+
+    # Guidance direction
+    raised = count_hits(r'\b(rais(?:ed|ing|e)\s+(?:our\s+)?guidance|upgrad(?:ed|ing)\s+(?:our\s+)?(?:guidance|outlook)|revised upward|narrowed upward|higher than earlier)\b')
+    lowered = count_hits(r'\b(cut\s+(?:our\s+)?guidance|lower(?:ed|ing)\s+(?:our\s+)?(?:guidance|outlook)|revised downward|moderated our|scaled back)\b')
+    withdrawn = count_hits(r'\b(withdrew|withdrawn|suspend(?:ed)?\s+guidance|no longer providing guidance)\b')
+    maintained = count_hits(r'\b(maintain(?:ed|ing)?\s+(?:our\s+)?guidance|reiterate(?:d|s)?\s+(?:our\s+)?guidance|in line with (?:our )?guidance|unchanged)\b')
+    if withdrawn > 0:
+        guid_chg = "Withdrawn"
+    elif lowered > raised:
+        guid_chg = "Lowered"
+    elif raised > lowered:
+        guid_chg = "Raised"
+    elif maintained > 0:
+        guid_chg = "Maintained"
+    else:
+        guid_chg = "Not Explicitly Quantified"
+
+    # Key Themes
+    themes = [
+        {"name": "Strategic Initiatives", "items": pick_sents(sents, r'\b(launch|expansion|acquisit|m&a|ai |generative|digital|transform|cost optim|efficiency|r&d|innovation|capacity addition|commission)\b', 3)},
+        {"name": "Operational Performance", "items": pick_sents(sents, r'\b(revenue|growth|margin|ebitda|ebit|bps|volume|pricing|utilization|supply chain|demand|client|segment|order book)\b', 4)},
+        {"name": "Market Dynamics", "items": pick_sents(sents, r'\b(competi|industry|macro|headwind|tailwind|regulat|policy|tariff|fx|currency|disrupt|market share|geograph)\b', 3)},
+        {"name": "Capital Allocation", "items": pick_sents(sents, r'\b(dividend|buyback|capex|debt|free cash flow|fcf|cash conversion|working capital|balance sheet|payout)\b', 3)},
+    ]
+
+    guidance_lines = pick_sents(sents, r'\b(guid|outlook|expect|target|forecast|fy2[6789]|next quarter|full year|margin range|revenue growth|eps|h2)\b', 5)
+    qa_questions = [s for s in qa_sents if s.endswith("?")][:5]
+    if not qa_questions:
+        qa_questions = pick_sents(qa_sents, r'\b(question|ask|clarify|concern|why|could you|can you|outlook|margin|guidance|deal)\b', 5)
+
+    red_flags = pick_sents(sents, r'\b(missed|cut guidance|lowered|margin contraction|pressure|delay|attrition|impairment|write[- ]off|litigation|regulatory|one[- ]time|slowdown|weakness|decline|headwind|working capital|loss of|risk)\b', 5)
+
+    # Prior quarter comparison (if available)
+    qoq_summary = "No prior-quarter free transcript available on Screener.in for direct comparison."
+    if prev_text and len(prev_text) >= 300:
+        pl = prev_text.lower()
+        prev_conf = len(re.findall(r'\b(will deliver|committed|confident|strong pipeline|record|robust demand|raising guidance|accelerating)\b', pl))
+        prev_caut = len(re.findall(r'\b(may|might|could|uncertain|headwind|cautious|softness|muted|challenging|slowdown|pressure)\b', pl))
+        prev_ratio = (prev_conf + 1.0) / (prev_caut + 1.0)
+        cur_ratio = (conf_hits + 1.0) / (caut_hits + 1.0)
+        if cur_ratio > prev_ratio * 1.15:
+            qoq_summary = f"Tone shifted MORE confident vs prior quarter (confidence/caution ratio {prev_ratio:.2f} → {cur_ratio:.2f})."
+        elif cur_ratio < prev_ratio * 0.85:
+            qoq_summary = f"Tone shifted MORE cautious vs prior quarter (confidence/caution ratio {prev_ratio:.2f} → {cur_ratio:.2f})."
+        else:
+            qoq_summary = f"Tone broadly consistent vs prior quarter (confidence/caution ratio {prev_ratio:.2f} → {cur_ratio:.2f})."
+
+    # Notable Quotes (prefer sentences with numbers or decisive forward verbs)
+    scored_quotes = []
+    for s in sents:
+        sc_q = (2 if re.search(r'\d+\.?\d*%|bps|crore|billion|million|fy2[6789]', s, re.I) else 0) + (
+                2 if re.search(r'\b(confident|committed|record|guidance|margin|pipeline|deal win|order book|headwind|cautious)\b', s, re.I) else 0)
+        if sc_q >= 2 and 55 <= len(s) <= 280:
+            scored_quotes.append((sc_q, s))
+    scored_quotes.sort(key=lambda x: (-x[0], abs(len(x[1]) - 150)))
+    notable_quotes = []
+    for _, q in scored_quotes:
+        if q not in notable_quotes:
+            notable_quotes.append(q)
+            if len(notable_quotes) >= 7:
+                break
+
+    # Compute Standardized Score (0.0 .. 10.0)
+    ratio = (conf_hits + 2.0) / (caut_hits + 2.0)
+    raw_score = 5.0 + max(-2.2, min(2.5, (ratio - 1.0) * 1.9))
+    if guid_chg == "Raised": raw_score += 1.4
+    elif guid_chg == "Maintained": raw_score += 0.4
+    elif guid_chg == "Lowered": raw_score -= 1.8
+    elif guid_chg == "Withdrawn": raw_score -= 2.3
+    raw_score -= min(1.8, red_hits * 0.25)
+    sig_score = round(max(0.5, min(9.8, raw_score)), 1)
+
+    if sig_score >= 6.0:
+        signal, action = "BULLISH", "BUY"
+    elif sig_score <= 4.2:
+        signal, action = "BEARISH", "SELL"
+    else:
+        signal, action = "NEUTRAL", "HOLD"
+
+    conviction = "STRONG" if (sig_score >= 8.0 or sig_score <= 2.4) else ("MODERATE" if (sig_score >= 6.0 or sig_score <= 4.2) else "WEAK")
+    horizon = "LONG-TERM" if count_hits(r'\b(fy28|fy29|multi[- ]year|structural|long[- ]term|3[- ]year|5[- ]year)\b') >= 3 else (
+              "SHORT-TERM" if guid_chg in ("Raised", "Lowered", "Withdrawn") else "MEDIUM-TERM")
+
+    takeaways = (guidance_lines[:2] + themes[1]["items"][:2] + themes[0]["items"][:1])[:5]
+
+    return {
+        "source": "Screener.in Free Transcript PDF",
+        "sourceUrl": source_url,
+        "period": period_label,
+        "wordCount": len(txt.split()),
+        "hasQA": bool(qa_match),
+        "hasPriorQuarter": bool(prev_text and len(prev_text) >= 300),
+        "executiveSummary": {
+            "sentiment": signal.title(),
+            "guidanceChange": guid_chg,
+            "takeaways": takeaways,
+        },
+        "tone": {
+            "confidence": conf_level,
+            "transparency": transp,
+            "confidenceHits": conf_hits,
+            "cautionHits": caut_hits,
+            "redFlagHits": red_hits,
+        },
+        "themes": themes,
+        "guidance": guidance_lines,
+        "qa": {
+            "topQuestions": qa_questions,
+            "qaSentencesAnalyzed": len(qa_sents),
+        },
+        "redFlags": red_flags,
+        "qoqComparison": qoq_summary,
+        "notableQuotes": notable_quotes,
+        "signalBox": {
+            "signal": signal,
+            "confidence": conf_level,
+            "horizon": horizon,
+            "score": sig_score,
+            "action": action,
+            "conviction": conviction,
+        },
+    }
+
+
 def fetch_concall_intel(symbol, company):
     """Fetch recent earnings-call, guidance, margin, and deal-win coverage via Google News RSS with retry + fallback."""
     clean_comp = re.sub(r"\s*\([^)]*\)", "", company or symbol).strip()
@@ -424,15 +675,32 @@ def fetch_concall_intel(symbol, company):
         except Exception:
             continue
 
+    # Primary source: official free Earnings Call Transcript PDF from Screener.in
+    t_analysis = None
+    t_links = []
+    try:
+        latest_txt, prev_txt, t_links = fetch_screener_transcript(symbol)
+        if latest_txt:
+            t_analysis = analyze_transcript_full(
+                symbol, company, latest_txt,
+                source_url=t_links[0]["url"],
+                period_label=t_links[0]["period"],
+                prev_text=prev_txt or "",
+            )
+    except Exception:
+        t_analysis = None
+
     return {
         "updatedAtIST": datetime.now(IST).strftime("%d-%b-%Y %H:%M IST"),
         "screenerDocsUrl": f"https://www.screener.in/company/{urllib.parse.quote(symbol)}/consolidated/#documents",
         "nseAnnouncementsUrl": f"https://www.nseindia.com/get-quotes/equity?symbol={urllib.parse.quote(symbol)}",
-        "highlights": items,
+        "transcriptLinks": t_links,
+        "transcriptAnalysis": t_analysis,
+        "highlights": items,  # kept as supplementary media reference only when transcriptAnalysis exists
     }
 
 
-def score_qtr_and_concall(q_summary, concall_items):
+def score_qtr_and_concall(q_summary, concall_items, transcript_analysis=None):
     """Score fresh quarterly momentum (-8..+8) and concall/guidance tone (-6..+6)."""
     q_pts = 0.0
     sm = q_summary or {}
@@ -464,16 +732,21 @@ def score_qtr_and_concall(q_summary, concall_items):
         elif mb <= -100: q_pts -= 2.0
     q_pts = round(max(-8.0, min(8.0, q_pts)), 1)
 
-    c_raw = 0.0
-    for it in (concall_items or []):
-        tag = it.get("tag", "")
-        tone = it.get("tone", "Neutral")
-        wt = 1.5 if tag in ("Guidance", "Deal Wins", "Margins") else 1.0
-        if tone == "Positive":
-            c_raw += wt
-        elif tone == "Cautious":
-            c_raw -= wt
-    c_pts = round(max(-6.0, min(6.0, c_raw * 1.2)), 1)
+    if transcript_analysis and isinstance(transcript_analysis.get("signalBox"), dict):
+        # Primary: score directly from official Screener.in transcript signal (0..10 -> -6..+6)
+        sb_sc = float(transcript_analysis["signalBox"].get("score", 5.0))
+        c_pts = round(max(-6.0, min(6.0, (sb_sc - 5.0) * 1.25)), 1)
+    else:
+        c_raw = 0.0
+        for it in (concall_items or []):
+            tag = it.get("tag", "")
+            tone = it.get("tone", "Neutral")
+            wt = 1.5 if tag in ("Guidance", "Deal Wins", "Margins") else 1.0
+            if tone == "Positive":
+                c_raw += wt
+            elif tone == "Cautious":
+                c_raw -= wt
+        c_pts = round(max(-6.0, min(6.0, c_raw * 1.2)), 1)
 
     upside_adj = round(max(-10.0, min(10.0, q_pts * 0.8 + c_pts * 0.6)), 2)
     return q_pts, c_pts, upside_adj
@@ -657,7 +930,7 @@ def fetch_one(symbol, company="", sector=""):
 
     q_data = extract_quarterly_financials(tk)
     cc_data = fetch_concall_intel(symbol, company or info.get("longName") or symbol)
-    q_pts, c_pts, up_adj = score_qtr_and_concall(q_data.get("summary"), cc_data.get("highlights"))
+    q_pts, c_pts, up_adj = score_qtr_and_concall(q_data.get("summary"), cc_data.get("highlights"), cc_data.get("transcriptAnalysis"))
     adj_score = round(max(10.0, min(98.0, f_score + q_pts + c_pts)), 1)
     adj_upside = round(upside_base + up_adj, 2) if upside_base is not None else None
     adj_base = round(ltp * (1.0 + adj_upside / 100.0), 2) if (ltp and adj_upside is not None) else est_base
