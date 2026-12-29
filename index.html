@@ -963,10 +963,10 @@
   </main>
 
   <!-- DEEP-DIVE FUNDAMENTAL RESEARCH MODAL -->
-  <div id="funda-modal" class="hidden fixed inset-0 lg:inset-y-0 lg:right-0 lg:left-1/2 z-40 bg-black/70 lg:bg-transparent flex items-stretch justify-end p-2 sm:p-4 lg:p-0">
-    <div class="w-full h-full bg-slate-900 border border-slate-700 lg:border-y-0 lg:border-r-0 lg:border-l rounded-2xl lg:rounded-none shadow-2xl flex flex-col overflow-hidden">
+  <div id="funda-modal" class="hidden fixed inset-0 md:inset-y-0 md:right-0 md:left-1/2 md:w-1/2 z-50 bg-slate-950/90 md:bg-transparent flex flex-col overflow-hidden">
+    <div class="w-full h-full bg-slate-900 border-t md:border-t-0 md:border-l border-slate-700 shadow-2xl flex flex-col overflow-hidden">
       <!-- Modal Header -->
-      <div class="px-5 py-4 border-b border-slate-800 bg-slate-950/80 flex items-start justify-between gap-4">
+      <div class="shrink-0 px-4 sm:px-5 py-3.5 border-b border-slate-800 bg-slate-950/90 flex items-start justify-between gap-3">
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <h3 id="fm-title" class="text-lg sm:text-xl font-bold text-white">TCS — Tata Consultancy Services</h3>
@@ -981,17 +981,17 @@
       </div>
 
       <!-- Modal Sub-tabs -->
-      <div class="px-5 pt-3 border-b border-slate-800 flex items-center gap-2 overflow-x-auto bg-slate-950/40">
-        <button type="button" data-ftab="overview" class="f-tab tab-active px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition">1. Overview &amp; Valuation</button>
-        <button type="button" data-ftab="business" class="f-tab tab-inactive px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition">2. Business &amp; Value Chain</button>
-        <button type="button" data-ftab="financials" class="f-tab tab-inactive px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition">3. 3 Statements &amp; Cash Flows</button>
-        <button type="button" data-ftab="annual" class="f-tab tab-inactive px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition">4. 5-Yr Annual Reports</button>
-        <button type="button" data-ftab="quarterly" class="f-tab tab-inactive px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition">5. Quarterly Financials</button>
-        <button type="button" data-ftab="concalls" class="f-tab tab-inactive px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition">6. Earnings Calls &amp; Guidance</button>
+      <div class="shrink-0 px-3 sm:px-5 py-2 border-b border-slate-800 flex flex-wrap items-center gap-1.5 bg-slate-950/60">
+        <button type="button" data-ftab="overview" class="f-tab tab-active px-3 py-2 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition">1. Overview &amp; Valuation</button>
+        <button type="button" data-ftab="business" class="f-tab tab-inactive px-3 py-2 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition">2. Business &amp; Value Chain</button>
+        <button type="button" data-ftab="financials" class="f-tab tab-inactive px-3 py-2 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition">3. 3 Statements &amp; Cash Flows</button>
+        <button type="button" data-ftab="annual" class="f-tab tab-inactive px-3 py-2 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition">4. 5-Yr Annual Reports</button>
+        <button type="button" data-ftab="quarterly" class="f-tab tab-inactive px-3 py-2 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition">5. Quarterly Financials</button>
+        <button type="button" data-ftab="concalls" class="f-tab tab-inactive px-3 py-2 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition">6. Earnings Calls &amp; Guidance</button>
       </div>
 
       <!-- Modal Body -->
-      <div id="fm-body" class="p-5 overflow-y-auto space-y-5 text-sm"></div>
+      <div id="fm-body" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-5"></div>
     </div>
   </div>
 
@@ -2831,9 +2831,9 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       if (!fv) return;
       if (isOpen) {
         fv.classList.remove("max-w-7xl", "mx-auto");
-        fv.classList.add("w-full", "lg:w-1/2", "lg:max-w-none", "lg:mx-0", "lg:mr-auto", "lg:pr-3");
+        fv.classList.add("w-full", "md:w-1/2", "md:max-w-none", "md:mx-0", "md:mr-auto", "md:pr-3");
       } else {
-        fv.classList.remove("lg:w-1/2", "lg:max-w-none", "lg:mx-0", "lg:mr-auto", "lg:pr-3");
+        fv.classList.remove("md:w-1/2", "md:max-w-none", "md:mx-0", "md:mr-auto", "md:pr-3");
         fv.classList.add("max-w-7xl", "mx-auto");
       }
       document.querySelectorAll("[data-open-funda]").forEach(el => {
@@ -2873,7 +2873,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       currentFundaTab = tabName;
       document.querySelectorAll(".f-tab").forEach(btn => {
         const active = btn.dataset.ftab === tabName;
-        btn.className = `f-tab ${active ? "tab-active" : "tab-inactive"} px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition`;
+        btn.className = `f-tab ${active ? "tab-active" : "tab-inactive"} px-3 py-2 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition`;
       });
       renderFundaModalBody();
     }
