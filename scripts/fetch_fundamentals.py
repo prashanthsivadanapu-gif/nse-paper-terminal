@@ -1,9 +1,11 @@
+import csv
 import io
 import json
 import os
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -653,7 +655,7 @@ def analyze_transcript_full(symbol, company, transcript_text, source_url="", per
     }
 
 
-def fetch_concall_intel(symbol, company):
+def fetch_concall_intel(symbol, company, fetch_transcript=True):
     """Fetch recent earnings-call, guidance, margin, and deal-win coverage via Google News RSS with retry + fallback."""
     clean_comp = re.sub(r"\s*\([^)]*\)", "", company or symbol).strip()
     queries = [
@@ -717,7 +719,8 @@ def fetch_concall_intel(symbol, company):
     # Primary source: official free Earnings Call Transcript PDF from Screener.in
     t_analysis = None
     t_links = []
-    try:
+    if fetch_transcript:
+      try:
         latest_txt, prev_txt, t_links = fetch_screener_transcript(symbol)
         if latest_txt:
             t_analysis = analyze_transcript_full(
@@ -726,7 +729,7 @@ def fetch_concall_intel(symbol, company):
                 period_label=t_links[0]["period"],
                 prev_text=prev_txt or "",
             )
-    except Exception:
+      except Exception:
         t_analysis = None
 
     return {
@@ -791,7 +794,7 @@ def score_qtr_and_concall(q_summary, concall_items, transcript_analysis=None):
     return q_pts, c_pts, upside_adj
 
 
-def fetch_one(symbol, company="", sector=""):
+def fetch_one(symbol, company="", sector="", fetch_transcript=True):
     ticker_sym = f"{symbol}.NS"
     tk = yf.Ticker(ticker_sym)
     info = {}
@@ -968,7 +971,7 @@ def fetch_one(symbol, company="", sector=""):
     }
 
     q_data = extract_quarterly_financials(tk)
-    cc_data = fetch_concall_intel(symbol, company or info.get("longName") or symbol)
+    cc_data = fetch_concall_intel(symbol, company or info.get("longName") or symbol, fetch_transcript=fetch_transcript)
     q_pts, c_pts, up_adj = score_qtr_and_concall(q_data.get("summary"), cc_data.get("highlights"), cc_data.get("transcriptAnalysis"))
     adj_score = round(max(10.0, min(98.0, f_score + q_pts + c_pts)), 1)
     adj_upside = round(upside_base + up_adj, 2) if upside_base is not None else None
@@ -1038,53 +1041,138 @@ def update_custom_index(symbol, company, sector, score, now_ist):
         json.dump({"updatedAtIST": now_ist, "items": entries[:50]}, f, indent=2)
 
 
+def fetch_nifty500_universe(limit=500):
+    """Fetch official NSE Nifty 500 constituents CSV with clean fallbacks."""
+    urls = [
+        "https://archives.nseindia.com/content/indices/ind_nifty500list.csv",
+        "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",
+    ]
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept": "text/csv,*/*;q=0.8",
+        "Referer": "https://www.nseindia.com/",
+    }
+    for url in urls:
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                text = resp.read().decode("utf-8", errors="ignore")
+            reader = csv.DictReader(io.StringIO(text))
+            out = []
+            seen = set()
+            for row in reader:
+                sym = (row.get("Symbol") or "").strip().upper()
+                if not sym or sym in seen or row.get("Series", "EQ").strip().upper() not in ("EQ", "BE", "BZ", ""):
+                    continue
+                seen.add(sym)
+                comp = (row.get("Company Name") or sym).strip()
+                sec = (row.get("Industry") or "Equity").strip()
+                out.append((sym, comp, sec))
+            if len(out) >= 200:
+                print(f"Loaded official Nifty 500 universe: {len(out)} stocks from {url}", flush=True)
+                return out[:limit]
+        except Exception as e:
+            print(f"Nifty 500 CSV fetch failed ({url}): {e}", file=sys.stderr, flush=True)
+    return None
+
+
+def _save_payload(path, records, now_ist, compact=True):
+    os.makedirs("data", exist_ok=True)
+    payload = {
+        "updatedAtIST": now_ist,
+        "scoringModel": "Growth+Delta 35% | CashFlow 25% | BalanceSheet/ROE 20% | Valuation/PEG 20%",
+        "source": "GitHub Actions Fundamental Refresh (Nifty 500 · yfinance .NS + Quarterly + Screener Transcripts)",
+        "count": len(records),
+        "companies": records,
+    }
+    with open(path, "w", encoding="utf-8") as f:
+        if compact:
+            json.dump(payload, f, separators=(",", ":"))
+        else:
+            json.dump(payload, f, indent=2)
+
+
 def main():
-    custom_sym = (sys.argv[1] if len(sys.argv) > 1 else "").strip().upper()
+    args = [a for a in sys.argv[1:] if a.strip()]
+    all_transcripts = "--all-transcripts" in args
+    limit = 500
+    custom_sym = ""
+    for a in args:
+        if a.startswith("--limit="):
+            try:
+                limit = max(1, min(500, int(a.split("=", 1)[1])))
+            except ValueError:
+                pass
+        elif not a.startswith("--") and not custom_sym:
+            custom_sym = a.strip().upper()
+
     now_ist = datetime.now(IST).strftime("%d-%b-%Y %H:%M IST")
 
     if custom_sym:
-        print(f"Fetching custom NSE fundamental profile: {custom_sym}")
-        rec = fetch_one(custom_sym)
+        print(f"Fetching custom NSE fundamental profile: {custom_sym}", flush=True)
+        rec = fetch_one(custom_sym, fetch_transcript=True)
         os.makedirs("data/fundamentals_custom", exist_ok=True)
         out_path = f"data/fundamentals_custom/{custom_sym}.json"
         payload = {"updatedAtIST": now_ist, "symbol": custom_sym, "data": rec}
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2)
         update_custom_index(custom_sym, rec["company"], rec["sector"], rec["fundamentalScore"], now_ist)
-        print(f"Wrote {out_path} and updated index.json (score={rec['fundamentalScore']})")
+        print(f"Wrote {out_path} and updated index.json (score={rec['fundamentalScore']})", flush=True)
         return
 
-    universe = FALLBACK_TOP50
+    # 1) Build ordered universe (Top 50 ranked first from nse_data.json / fallback, then rest of Nifty 500)
+    top50_list = FALLBACK_TOP50
     if os.path.exists("data/nse_data.json"):
         try:
             with open("data/nse_data.json", "r", encoding="utf-8") as f:
                 nd = json.load(f)
             if isinstance(nd.get("universe"), list) and len(nd["universe"]) >= 20:
                 sorted_u = sorted(nd["universe"], key=lambda x: x.get("mcap_rank", 999))
-                universe = [(x["symbol"], x.get("company", x["symbol"]), x.get("sector", "Equity")) for x in sorted_u[:50]]
+                top50_list = [(x["symbol"], x.get("company", x["symbol"]), x.get("sector", "Equity")) for x in sorted_u[:50]]
         except Exception as e:
-            print(f"Using fallback Top 50 list: {e}", file=sys.stderr)
+            print(f"Using fallback Top 50 list: {e}", file=sys.stderr, flush=True)
+
+    universe = list(top50_list)
+    seen_syms = {s for s, _, _ in universe}
+    if limit > len(universe):
+        n500 = fetch_nifty500_universe(limit=500) or []
+        for sym, comp, sec in n500:
+            if sym not in seen_syms:
+                seen_syms.add(sym)
+                universe.append((sym, comp, sec))
+                if len(universe) >= limit:
+                    break
+    universe = universe[:limit]
+    print(f"Refreshing {len(universe)} NSE companies (transcripts: {'ALL' if all_transcripts else 'Top 50'})", flush=True)
 
     records = {}
-    for sym, comp, sec in universe:
-        try:
-            rec = fetch_one(sym, comp, sec)
-            records[sym] = rec
-            print(f"OK {sym}: score={rec['fundamentalScore']} ({rec['scoreBreakdown']}) gY={rec['growthMetrics']['revYoY']}%")
-        except Exception as exc:
-            print(f"SKIP {sym}: {exc}", file=sys.stderr)
+    out_path = "data/fundamentals_top50.json"
 
-    os.makedirs("data", exist_ok=True)
-    payload = {
-        "updatedAtIST": now_ist,
-        "scoringModel": "Growth+Delta 35% | CashFlow 25% | BalanceSheet/ROE 20% | Valuation/PEG 20%",
-        "source": "GitHub Actions Fundamental Refresh (yfinance .NS Multi-Year Statements + Governance/Profile)",
-        "count": len(records),
-        "companies": records,
-    }
-    with open("data/fundamentals_top50.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
-    print(f"Wrote data/fundamentals_top50.json ({len(records)} companies) at {now_ist}")
+    def _worker(idx, sym, comp, sec):
+        do_tx = all_transcripts or (idx < 50)
+        rec = fetch_one(sym, comp, sec, fetch_transcript=do_tx)
+        rec["universeRank"] = idx + 1
+        return sym, rec
+
+    workers = 6 if len(universe) > 60 else 3
+    done = 0
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(_worker, i, s, c, sec): (i, s) for i, (s, c, sec) in enumerate(universe)}
+        for fut in as_completed(futs):
+            i, s = futs[fut]
+            done += 1
+            try:
+                sym, rec = fut.result()
+                records[sym] = rec
+                if done <= 60 or done % 25 == 0 or done == len(universe):
+                    print(f"[{done}/{len(universe)}] OK {sym}: score={rec['fundamentalScore']} gY={rec['growthMetrics']['revYoY']}%", flush=True)
+            except Exception as exc:
+                print(f"[{done}/{len(universe)}] SKIP {s}: {exc}", file=sys.stderr, flush=True)
+            if done % 50 == 0:
+                _save_payload(out_path, records, now_ist, compact=True)
+
+    _save_payload(out_path, records, now_ist, compact=True)
+    print(f"Wrote {out_path} ({len(records)} companies, {os.path.getsize(out_path)//1024}KB) at {now_ist}", flush=True)
 
 
 if __name__ == "__main__":
