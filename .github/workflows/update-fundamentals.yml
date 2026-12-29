@@ -1,4 +1,4 @@
-name: Refresh Fundamental Research (Top 50 or Custom)
+name: Refresh Fundamental Research (Top 500 or Custom)
 
 on:
   schedule:
@@ -7,9 +7,18 @@ on:
   workflow_dispatch:
     inputs:
       symbol:
-        description: 'Optional NSE ticker beyond Top 50 (leave blank to refresh all Top 50)'
+        description: 'Optional single NSE ticker (leave blank to refresh Top 500)'
         required: false
         default: ''
+      limit:
+        description: 'Number of companies to refresh (default 500, e.g. 50 / 200 / 500)'
+        required: false
+        default: '500'
+      all_transcripts:
+        description: 'Fetch Screener PDF transcripts for all stocks (slow — leave false for Top 50 only)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -17,6 +26,7 @@ permissions:
 jobs:
   update-fundamentals:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,12 +39,17 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Fetch P&L, Balance Sheet & Cash Flow Statements
+      - name: Fetch Top 500 Statements, Quarterly & Screener Transcripts
         run: |
           if [ -n "${{ github.event.inputs.symbol }}" ]; then
             python scripts/fetch_fundamentals.py "${{ github.event.inputs.symbol }}"
           else
-            python scripts/fetch_fundamentals.py
+            LIMIT="${{ github.event.inputs.limit || '500' }}"
+            FLAGS="--limit=${LIMIT}"
+            if [ "${{ github.event.inputs.all_transcripts }}" = "true" ]; then
+              FLAGS="${FLAGS} --all-transcripts"
+            fi
+            python scripts/fetch_fundamentals.py ${FLAGS}
           fi
 
       - name: Commit updated fundamental data
@@ -42,5 +57,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/fundamentals_top50.json data/fundamentals_custom/ 2>/dev/null || git add data/fundamentals_top50.json
-          git diff --staged --quiet || git commit -m "chore: refresh NSE fundamental statements"
+          git diff --staged --quiet || git commit -m "chore: refresh NSE Top 500 fundamental statements"
           git push
