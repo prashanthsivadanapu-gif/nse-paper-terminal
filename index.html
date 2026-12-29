@@ -618,9 +618,15 @@
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2 class="text-base sm:text-lg font-bold text-white">Top 5 Fundamental Recommendations</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Brief 1–2 point thesis prioritizing cash-flow durability &amp; shareholder value. Click any card to read the full deep dive.</p>
+          <p id="funda-top5-sub" class="text-xs text-slate-400 mt-0.5">Brief 1–2 point thesis prioritizing cash-flow durability &amp; shareholder value. Click any card to read the full deep dive.</p>
         </div>
-        <span id="funda-top5-note" class="text-[11px] text-slate-400">Ranked by Growth, Positive Delta, Cash Flows &amp; Valuation</span>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="inline-flex items-center rounded-lg bg-slate-950 border border-slate-700 p-0.5 text-[11px]" role="group" aria-label="Scoring Weight Mode">
+            <button type="button" data-score-mode="cashflow" class="funda-mode-btn px-2.5 py-1 rounded-md font-semibold transition bg-teal-600 text-white">Cash-Flow Weighted</button>
+            <button type="button" data-score-mode="growth" class="funda-mode-btn px-2.5 py-1 rounded-md font-semibold transition text-slate-400 hover:text-white">Growth Weighted</button>
+          </div>
+          <span id="funda-top5-note" class="text-[11px] text-slate-400">Ranked by Growth, Positive Delta, Cash Flows &amp; Valuation</span>
+        </div>
       </div>
       <div id="funda-top5-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3.5"></div>
     </section>
@@ -892,6 +898,7 @@
               <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-950/60">
                 <th class="py-2.5 px-4">Time (IST)</th>
                 <th class="py-2.5 px-3">Event</th>
+                <th class="py-2.5 px-3">Side</th>
                 <th class="py-2.5 px-3">Index / Strategy</th>
                 <th class="py-2.5 px-3 text-right">Charges (STT+Fee)</th>
                 <th class="py-2.5 px-3 text-right">Net P&amp;L</th>
@@ -2511,6 +2518,129 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       };
     }
 
+    const FUNDA_MODE_KEY = "nse_terminal_funda_score_mode_v1";
+    let fundaScoreMode = (localStorage.getItem(FUNDA_MODE_KEY) === "growth") ? "growth" : "cashflow";
+
+    function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    function getFundaScores(rec) {
+      const l = rec && rec.live;
+      if (!l) {
+        return {
+          mode: fundaScoreMode,
+          modeLabel: fundaScoreMode === "growth" ? "Growth Weighted" : "Cash-Flow Weighted",
+          score: null,
+          upside: null,
+          estBase: null,
+          scoreDelta: null,
+          upsideDelta: null,
+          breakdown: null
+        };
+      }
+      const cfScore = l.fundamentalScore != null ? Number(l.fundamentalScore) : null;
+      const cfUpside = l.estUpsidePct != null ? Number(l.estUpsidePct) : null;
+      const cfBase = l.estBase != null ? Number(l.estBase) : null;
+
+      if (fundaScoreMode !== "growth") {
+        return {
+          mode: "cashflow",
+          modeLabel: "Cash-Flow Weighted",
+          score: cfScore,
+          upside: cfUpside,
+          estBase: cfBase,
+          scoreDelta: 0,
+          upsideDelta: 0,
+          breakdown: l.scoreBreakdown || null
+        };
+      }
+
+      // Growth-Weighted Scoring (Historical + Future Trajectory)
+      // Pillars: Rev/Order Book Growth (28) + Earnings Growth (27) + Margin Growth (20) + Future Concall/Guidance (10) + CF/BS Guardrail (15) = 100
+      const gm = l.growthMetrics || {};
+      const qs = (l.quarterly && l.quarterly.summary) || {};
+      const cc = (l.concallIntel && Array.isArray(l.concallIntel.highlights)) ? l.concallIntel.highlights : [];
+      const sb = l.scoreBreakdown || {};
+
+      const scorePct = (val, neg, zero, mid, high, maxPts) => {
+        if (val == null || Number.isNaN(Number(val))) return maxPts * 0.45;
+        const x = Number(val);
+        if (x <= neg) return 0;
+        if (x <= zero) return maxPts * 0.25 * ((x - neg) / (zero - neg || 1));
+        if (x <= mid) return maxPts * (0.25 + 0.40 * ((x - zero) / (mid - zero || 1)));
+        if (x <= high) return maxPts * (0.65 + 0.35 * ((x - mid) / (high - mid || 1)));
+        return maxPts;
+      };
+
+      let posDeal = 0, negDeal = 0, posGuid = 0, negGuid = 0, posMgn = 0, negMgn = 0;
+      cc.forEach(item => {
+        const tag = String(item.tag || "");
+        const tone = String(item.tone || "");
+        const tl = String(item.title || "").toLowerCase();
+        const isOrder = tag === "Deal Wins" || /order book|deal win|tcv|contract|order win|bagged/.test(tl);
+        const isGuid = tag === "Guidance" || /guidance|outlook|raises|fy26|fy27|fy28|forecast/.test(tl);
+        const isMgn = tag === "Margins" || /margin|ebitda|ebit|cost/.test(tl);
+        if (isOrder) { if (tone === "Positive") posDeal++; else if (tone === "Negative") negDeal++; }
+        if (isGuid) { if (tone === "Positive") posGuid++; else if (tone === "Negative") negGuid++; }
+        if (isMgn) { if (tone === "Positive") posMgn++; else if (tone === "Negative") negMgn++; }
+      });
+
+      const revHist = scorePct(gm.revCagr, -5, 0, 12, 22, 8);
+      const revYoY = scorePct(gm.revYoY, -5, 0, 12, 24, 7);
+      const revQtr = scorePct(qs.revYoyPct != null ? qs.revYoyPct : qs.revQoqPct, -5, 0, 12, 24, 7);
+      const revFwdBase = scorePct(gm.yfRevGrowth, -5, 0, 12, 24, 6);
+      const orderBoost = clampNum((posDeal - negDeal) * 2.2, -3.5, 4.5);
+      const revOrderGrowth = clampNum(revHist + revYoY + revQtr + revFwdBase + orderBoost, 0, 28);
+
+      const patHist = scorePct(gm.patCagr, -10, 0, 14, 28, 7);
+      const patYoY = scorePct(gm.patYoY, -10, 0, 15, 30, 7);
+      const patQtr = scorePct(qs.patYoyPct != null ? qs.patYoyPct : qs.patQoqPct, -10, 0, 15, 30, 7);
+      const patFwd = scorePct(gm.yfEarnGrowth, -10, 0, 15, 30, 6);
+      const earningsGrowth = clampNum(patHist + patYoY + patQtr + patFwd, 0, 27);
+
+      const annMgnPts = gm.marginDelta == null ? 4.5 : clampNum(4.5 + Number(gm.marginDelta) * 1.1, 0, 9);
+      const qtrMgnPts = qs.marginQoqBps == null ? 3.5 : clampNum(3.5 + Number(qs.marginQoqBps) / 45, 0, 7);
+      const ccMgnPts = clampNum(2.0 + (posMgn - negMgn) * 1.5, 0, 4);
+      const marginGrowth = clampNum(annMgnPts + qtrMgnPts + ccMgnPts, 0, 20);
+
+      const rawCc = Number(sb.concallGuidance || 0);
+      const guidBoost = clampNum((posGuid - negGuid) * 1.2, -2, 2.5);
+      const concallFuture = clampNum(5.0 + rawCc * 0.75 + guidBoost, 0, 10);
+
+      const cfRaw = Number(sb.cashFlow || 12.5);
+      const bsRaw = Number(sb.balanceSheet || 10.0);
+      const cfGuardrail = clampNum(((cfRaw / 25) * 8) + ((bsRaw / 20) * 7), 0, 15);
+
+      const gScore = Number(clampNum(revOrderGrowth + earningsGrowth + marginGrowth + concallFuture + cfGuardrail, 10, 98).toFixed(1));
+
+      const revDeltaSignal = (gm.revAccelDelta != null ? clampNum(Number(gm.revAccelDelta) * 0.35, -5, 6) : 0);
+      const qtrSignal = Number(sb.quarterlyMomentum || 0) * 0.7;
+      const fwdSignal = (gm.yfEarnGrowth != null ? clampNum((Number(gm.yfEarnGrowth) - 10) * 0.32, -6, 10) : 0);
+      const ccSignal = (concallFuture - 5.0) * 1.1 + orderBoost * 0.7;
+      const rawUpsideShift = clampNum(revDeltaSignal + qtrSignal + fwdSignal + ccSignal, -14, 18);
+      const gUpside = cfUpside != null ? Number((cfUpside + rawUpsideShift).toFixed(2)) : null;
+      const ltp = Number(rec.ltp || l.ltp || 0);
+      const gBase = (ltp > 0 && gUpside != null) ? Number((ltp * (1 + gUpside / 100)).toFixed(2)) : cfBase;
+
+      return {
+        mode: "growth",
+        modeLabel: "Growth Weighted",
+        score: gScore,
+        upside: gUpside,
+        estBase: gBase,
+        scoreDelta: cfScore != null ? Number((gScore - cfScore).toFixed(1)) : 0,
+        upsideDelta: (gUpside != null && cfUpside != null) ? Number((gUpside - cfUpside).toFixed(1)) : 0,
+        breakdown: {
+          revOrderGrowth: Number(revOrderGrowth.toFixed(1)),
+          earningsGrowth: Number(earningsGrowth.toFixed(1)),
+          marginGrowth: Number(marginGrowth.toFixed(1)),
+          concallFuture: Number(concallFuture.toFixed(1)),
+          cfGuardrail: Number(cfGuardrail.toFixed(1)),
+          quarterlyMomentum: sb.quarterlyMomentum || 0,
+          concallGuidance: sb.concallGuidance || 0
+        }
+      };
+    }
+
     function getAllFundaList() {
       const list = (state.universe || []).slice().sort((a, b) => (a.mcap_rank || 99) - (b.mcap_rank || 99)).map(u => getFundaRecord(u.symbol));
       return list;
@@ -2544,9 +2674,20 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       const pill = document.getElementById("funda-data-pill");
       const statusEl = document.getElementById("funda-status");
       const hasLive = Boolean(fundaData && fundaData.companies && Object.keys(fundaData.companies).length > 0);
+      const activeModeLbl = fundaScoreMode === "growth" ? "Growth Weighted" : "Cash-Flow Weighted";
+      document.querySelectorAll(".funda-mode-btn").forEach(btn => {
+        const on = btn.dataset.scoreMode === fundaScoreMode;
+        btn.className = `funda-mode-btn px-2.5 py-1 rounded-md font-semibold transition ${on ? (fundaScoreMode === "growth" ? "bg-violet-600 text-white" : "bg-teal-600 text-white") : "text-slate-400 hover:text-white"}`;
+      });
+      const t5Sub = document.getElementById("funda-top5-sub");
+      if (t5Sub) {
+        t5Sub.textContent = fundaScoreMode === "growth"
+          ? "Ranked by historical + future growth: revenue/order-book, earnings, margin expansion & concall trajectory."
+          : "Brief 1–2 point thesis prioritizing cash-flow durability & shareholder value. Click any card to read the full deep dive.";
+      }
       if (hasLive) {
         if (pill) pill.textContent = `Live Statements · ${fundaData.count || Object.keys(fundaData.companies).length} Companies`;
-        if (statusEl) statusEl.textContent = `Synced ${fundaData.updatedAtIST || "via GitHub Actions"} · Cash-Flow Weighted`;
+        if (statusEl) statusEl.textContent = `Synced ${fundaData.updatedAtIST || "via GitHub Actions"} · ${activeModeLbl}`;
       } else {
         if (pill) pill.textContent = "Top 50 · Qualitative Ready";
         if (statusEl) statusEl.textContent = "Top 50 Qualitative Ready · Click Sync Fundamentals for Live 3-Statement Figures";
@@ -2555,16 +2696,19 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       // Top 5 Picks
       let top5;
       if (hasLive) {
-        top5 = all.slice().sort((a, b) => ((b.live && b.live.fundamentalScore) || 0) - ((a.live && a.live.fundamentalScore) || 0)).slice(0, 5);
-        document.getElementById("funda-top5-note").textContent = "Auto-ranked by live Balanced Growth + Delta + Cash-Flow Score";
+        top5 = all.slice().sort((a, b) => ((getFundaScores(b).score) || 0) - ((getFundaScores(a).score) || 0)).slice(0, 5);
+        document.getElementById("funda-top5-note").textContent = fundaScoreMode === "growth"
+          ? "Auto-ranked by Growth Weighted (Hist + Future Rev/Order Book, Earnings & Margin)"
+          : "Auto-ranked by live Cash-Flow Weighted Score";
       } else {
         top5 = DEFAULT_TOP5_FUNDA.map(sym => getFundaRecord(sym));
-        document.getElementById("funda-top5-note").textContent = "Initial Growth + Quality Picks (sync for live balanced scoring)";
+        document.getElementById("funda-top5-note").textContent = "Initial Growth + Quality Picks (sync for live scoring)";
       }
 
       document.getElementById("funda-top5-grid").innerHTML = top5.map((rec, i) => {
-        const sc = rec.live && rec.live.fundamentalScore != null ? rec.live.fundamentalScore : null;
-        const up = rec.live && rec.live.estUpsidePct != null ? rec.live.estUpsidePct : null;
+        const fs = getFundaScores(rec);
+        const sc = fs.score != null ? fs.score.toFixed(1) : null;
+        const up = fs.upside;
         const cfTag = rec.kb ? rec.kb.cfProfile : "Equity";
         const sum = rec.kb ? rec.kb.summary : "Click to inspect financial statements & valuation.";
         const flags = rec.kb && rec.kb.flags ? rec.kb.flags.slice(0, 1).map(flagBadgeHTML).join("") : "";
@@ -2596,14 +2740,20 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         if (cfF !== "ALL" && (!r.kb || r.kb.cfProfile !== cfF)) return false;
         return true;
       });
+      if (hasLive) {
+        filtered.sort((a, b) => ((getFundaScores(b).score) || -1) - ((getFundaScores(a).score) || -1));
+      }
 
-      document.getElementById("funda-tbody").innerHTML = filtered.map(r => {
+      document.getElementById("funda-tbody").innerHTML = filtered.map((r, idx) => {
         const l = r.live;
-        const sc = l && l.fundamentalScore != null ? l.fundamentalScore.toFixed(1) : "—";
+        const fs = getFundaScores(r);
+        const scDeltaTag = (fundaScoreMode === "growth" && fs.scoreDelta != null && Math.abs(fs.scoreDelta) >= 0.1)
+          ? `<div class="text-[10px] ${fs.scoreDelta >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fs.scoreDelta >= 0 ? '+' : ''}${fs.scoreDelta.toFixed(1)} vs CF</div>` : "";
+        const sc = fs.score != null ? `${fs.score.toFixed(1)}${scDeltaTag}` : "—";
         const cfoPat = l && l.cfoPatRatio != null ? l.cfoPatRatio.toFixed(2) + "x" : (l && l.isFinancial ? "N/A*" : "—");
         const fcfY = l && l.fcfYield != null ? l.fcfYield.toFixed(2) + "%" : (l && l.isFinancial ? "N/A*" : "—");
         const pe = l && l.pe != null ? l.pe.toFixed(1) : "—";
-        const up = l && l.estUpsidePct != null ? `<span class="${l.estUpsidePct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${l.estUpsidePct >= 0 ? '+' : ''}${l.estUpsidePct.toFixed(1)}%</span>` : "—";
+        const up = fs.upside != null ? `<span class="${fs.upside >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fs.upside >= 0 ? '+' : ''}${fs.upside.toFixed(1)}%</span>` : "—";
         const cfTag = r.kb ? r.kb.cfProfile : "—";
         const sum = r.kb ? r.kb.summary : "";
         const flags = r.kb && r.kb.flags ? r.kb.flags.map(flagBadgeHTML).join(" ") : "";
@@ -2681,8 +2831,9 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       document.getElementById("fm-sector").textContent = rec.sector;
       document.getElementById("fm-cf-badge").textContent = (rec.kb && rec.kb.cfProfile) || (rec.live && rec.live.isFinancial ? "Lending Book" : "Custom NSE");
       const ltpTxt = rec.ltp != null ? `₹${Number(rec.ltp).toLocaleString("en-IN", { maximumFractionDigits: 2 })}` : "—";
-      const scTxt = rec.live && rec.live.fundamentalScore != null ? rec.live.fundamentalScore.toFixed(1) + "/100" : "Sync Statements";
-      document.getElementById("fm-meta").textContent = `LTP: ${ltpTxt} · MCap Rank: ${rec.mcap_rank <= 50 ? "#" + rec.mcap_rank : "Custom"} · Growth+Delta+CF Score: ${scTxt}`;
+      const fsM = getFundaScores(rec);
+      const scTxt = fsM.score != null ? fsM.score.toFixed(1) + "/100" : "Sync Statements";
+      document.getElementById("fm-meta").textContent = `LTP: ${ltpTxt} · MCap Rank: ${rec.mcap_rank <= 50 ? "#" + rec.mcap_rank : "Custom"} · ${fsM.modeLabel}: ${scTxt}`;
 
       document.getElementById("funda-modal").classList.remove("hidden");
       switchFundaTab(currentFundaTab);
@@ -2885,10 +3036,25 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
               `Check full annual report PDFs below for contingent liabilities, related-party notes & sector cycle.`
             ].filter(Boolean).map(t => `<li class="flex gap-2"><span class="text-rose-400 font-bold">−</span><span>${t}</span></li>`).join("") : `<li class="text-slate-400">Review annual reports &amp; debt trends on Screener / NSE.</li>`);
 
-        const scoreBar = sb ? `
+        const fsOv = getFundaScores(rec);
+        const gb = fsOv.breakdown;
+        const scoreBar = (fundaScoreMode === "growth" && gb) ? `
+          <div class="p-4 rounded-xl bg-violet-950/25 border border-violet-500/35 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-violet-300">Growth-Weighted Score (${fsOv.score.toFixed(1)} / 100)</span>
+              <span class="text-[11px] text-slate-400">Hist + Future (Quarterly &amp; Concalls) · ${fsOv.scoreDelta >= 0 ? "+" : ""}${fsOv.scoreDelta.toFixed(1)} pts vs Cash-Flow</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+              <div><div class="flex justify-between text-slate-300"><span>Rev / Orders</span><span class="font-mono-num text-white">${gb.revOrderGrowth}/28</span></div><div class="h-1.5 bg-slate-800 rounded mt-1 overflow-hidden"><div class="h-full bg-violet-400" style="width:${(gb.revOrderGrowth/28*100).toFixed(0)}%"></div></div></div>
+              <div><div class="flex justify-between text-slate-300"><span>Earnings Gr.</span><span class="font-mono-num text-white">${gb.earningsGrowth}/27</span></div><div class="h-1.5 bg-slate-800 rounded mt-1 overflow-hidden"><div class="h-full bg-teal-400" style="width:${(gb.earningsGrowth/27*100).toFixed(0)}%"></div></div></div>
+              <div><div class="flex justify-between text-slate-300"><span>Margin Gr.</span><span class="font-mono-num text-white">${gb.marginGrowth}/20</span></div><div class="h-1.5 bg-slate-800 rounded mt-1 overflow-hidden"><div class="h-full bg-emerald-400" style="width:${(gb.marginGrowth/20*100).toFixed(0)}%"></div></div></div>
+              <div><div class="flex justify-between text-slate-300"><span>Future Guide</span><span class="font-mono-num text-white">${gb.concallFuture}/10</span></div><div class="h-1.5 bg-slate-800 rounded mt-1 overflow-hidden"><div class="h-full bg-amber-400" style="width:${(gb.concallFuture/10*100).toFixed(0)}%"></div></div></div>
+              <div><div class="flex justify-between text-slate-300"><span>CF &amp; BS Guard</span><span class="font-mono-num text-white">${gb.cfGuardrail}/15</span></div><div class="h-1.5 bg-slate-800 rounded mt-1 overflow-hidden"><div class="h-full bg-sky-400" style="width:${(gb.cfGuardrail/15*100).toFixed(0)}%"></div></div></div>
+            </div>
+          </div>` : (sb ? `
           <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Balanced Score Breakdown (${l.fundamentalScore.toFixed(1)} / 100)</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Cash-Flow Weighted Score (${l.fundamentalScore.toFixed(1)} / 100)</span>
               <span class="text-[11px] text-slate-400">Growth &amp; Positive Delta leads — cash cows without growth are capped</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -2897,7 +3063,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
               <div><div class="flex justify-between text-slate-300"><span>ROE &amp; BS</span><span class="font-mono-num text-white">${sb.balanceSheet}/20</span></div><div class="h-1.5 bg-slate-800 rounded mt-1 overflow-hidden"><div class="h-full bg-sky-400" style="width:${(sb.balanceSheet/20*100).toFixed(0)}%"></div></div></div>
               <div><div class="flex justify-between text-slate-300"><span>Val vs Growth</span><span class="font-mono-num text-white">${sb.valuation}/20</span></div><div class="h-1.5 bg-slate-800 rounded mt-1 overflow-hidden"><div class="h-full bg-amber-400" style="width:${(sb.valuation/20*100).toFixed(0)}%"></div></div></div>
             </div>
-          </div>` : "";
+          </div>` : "");
 
         const thesisTxt = kb
           ? (kb.thesis || kb.summary)
@@ -2920,16 +3086,16 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
               <div class="font-mono-num text-base font-bold text-rose-400 mt-1">${l && l.estBear ? "₹" + l.estBear.toLocaleString("en-IN") : "Sync Data"}</div>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-950/70 border border-teal-500/30">
-              <div class="text-[11px] text-teal-300">Base Fair Value</div>
-              <div class="font-mono-num text-base font-bold text-white mt-1">${l && l.estBase ? "₹" + l.estBase.toLocaleString("en-IN") : "Sync Data"}</div>
+              <div class="text-[11px] text-teal-300">Base Fair Value (${fundaScoreMode === "growth" ? "Growth" : "CF"})</div>
+              <div class="font-mono-num text-base font-bold text-white mt-1">${fsOv.estBase ? "₹" + fsOv.estBase.toLocaleString("en-IN") : "Sync Data"}</div>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
               <div class="text-[11px] text-slate-400">Bull Case Est.</div>
               <div class="font-mono-num text-base font-bold text-emerald-400 mt-1">${l && l.estBull ? "₹" + l.estBull.toLocaleString("en-IN") : "Sync Data"}</div>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
-              <div class="text-[11px] text-slate-400">Implied Upside</div>
-              <div class="font-mono-num text-base font-bold ${l && l.estUpsidePct >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-1">${l && l.estUpsidePct != null ? (l.estUpsidePct >= 0 ? "+" : "") + l.estUpsidePct.toFixed(1) + "%" : "Sync Data"}</div>
+              <div class="text-[11px] text-slate-400">Implied Upside (${fundaScoreMode === "growth" ? "Growth" : "CF"})</div>
+              <div class="font-mono-num text-base font-bold ${fsOv.upside >= 0 ? 'text-emerald-400' : 'text-rose-400'} mt-1">${fsOv.upside != null ? (fsOv.upside >= 0 ? "+" : "") + fsOv.upside.toFixed(1) + "%" : "Sync Data"}</div>
             </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -3454,6 +3620,22 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       document.getElementById("funda-search").addEventListener("input", renderFundamentalView);
       document.getElementById("funda-sector-filter").addEventListener("change", renderFundamentalView);
       document.getElementById("funda-cf-filter").addEventListener("change", renderFundamentalView);
+      document.querySelectorAll(".funda-mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          fundaScoreMode = btn.dataset.scoreMode === "growth" ? "growth" : "cashflow";
+          localStorage.setItem(FUNDA_MODE_KEY, fundaScoreMode);
+          renderFundamentalView();
+          if (currentFundaSym && !document.getElementById("funda-modal").classList.contains("hidden")) {
+            const recM = getFundaRecord(currentFundaSym);
+            const fsM = getFundaScores(recM);
+            const ltpTxt = recM.ltp != null ? `₹${Number(recM.ltp).toLocaleString("en-IN", { maximumFractionDigits: 2 })}` : "—";
+            const scTxt = fsM.score != null ? fsM.score.toFixed(1) + "/100" : "Sync Statements";
+            document.getElementById("fm-meta").textContent = `LTP: ${ltpTxt} · MCap Rank: ${recM.mcap_rank <= 50 ? "#" + recM.mcap_rank : "Custom"} · ${fsM.modeLabel}: ${scTxt}`;
+            renderFundaModalBody();
+          }
+          showToast(`Scoring mode: ${fundaScoreMode === "growth" ? "Growth Weighted (Hist + Future)" : "Cash-Flow Weighted"}`, fundaScoreMode === "growth" ? "teal" : "emerald");
+        });
+      });
 
       document.getElementById("fundamental-view").addEventListener("click", e => {
         const trg = e.target.closest("[data-open-funda]");
@@ -4118,7 +4300,9 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           const evt = hitTarget ? "AUTO-TARGET" : (hitSL ? "AUTO-STOP" : "EXPIRY-GUARD");
           optState.cash += pos.margin + pos.mtmNet;
           optState.ledger.unshift({
-            time: nowIST(), event: evt, indexStrat: `${pos.symbol} · ${pos.stratLabel}`, charges: pos.roundTripCharges, pnl: pos.mtmNet,
+            time: nowIST(), event: evt, action: "SELL",
+            legSides: (pos.legs || []).map(l => `${l.side === "BUY" ? "S" : "B"} ${l.strike}${l.type}`).join(" · "),
+            indexStrat: `${pos.symbol} · ${pos.stratLabel}`, charges: pos.roundTripCharges, pnl: pos.mtmNet,
             note: hitTarget ? "Hit defined profit target — locked net gains" : (hitSL ? "Stop-loss triggered — capital protected" : "Closed ahead of 0-DTE gamma spike & +2% ELM")
           });
           optState.positions.splice(i, 1);
@@ -4135,7 +4319,9 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           mtmGross: 0, mtmNet: -rec.charges, netDelta: rec.netDelta, netTheta: rec.netTheta, dte: rec.dte, openedAt: nowIST()
         });
         optState.ledger.unshift({
-          time: nowIST(), event: "AUTO-OPEN", indexStrat: `${rec.symbol} · ${rec.stratLabel}`, charges: rec.charges, pnl: 0,
+          time: nowIST(), event: "AUTO-OPEN", action: "BUY",
+          legSides: (rec.legs || []).map(l => `${l.side[0]} ${l.strike}${l.type}`).join(" · "),
+          indexStrat: `${rec.symbol} · ${rec.stratLabel}`, charges: rec.charges, pnl: 0,
           note: `Auto bias: ${rec.bias} · PCR ${rec.pcr.toFixed(2)} · IV ${rec.iv.toFixed(1)}% · ${rec.reason}`
         });
         showToast(`OPTIONS AUTO-OPEN: ${rec.symbol} ${rec.stratLabel}`, "emerald");
@@ -4189,7 +4375,9 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
             const evt = hitTarget ? "AUTO-TARGET" : (hitSL ? "AUTO-STOP" : "EXPIRY-GUARD");
             optState.cash += pos.margin + pos.mtmNet;
             optState.ledger.unshift({
-              time: nowIST(), event: evt, indexStrat: `${pos.symbol} · ${pos.stratLabel}`, charges: pos.roundTripCharges, pnl: pos.mtmNet,
+              time: nowIST(), event: evt, action: "SELL",
+              legSides: (pos.legs || []).map(l => `${l.side === "BUY" ? "S" : "B"} ${l.strike}${l.type}`).join(" · "),
+              indexStrat: `${pos.symbol} · ${pos.stratLabel}`, charges: pos.roundTripCharges, pnl: pos.mtmNet,
               note: hitTarget ? "Hit defined profit target — locked net gains" : (hitSL ? "Stop-loss triggered — capital protected" : "Closed ahead of 0-DTE gamma spike & +2% ELM")
             });
             optState.positions.splice(i, 1);
@@ -4236,7 +4424,9 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
             mtmGross: 0, mtmNet: -rec.charges, netDelta: rec.netDelta, netTheta: rec.netTheta, dte: rec.dte, openedAt: nowIST()
           });
           optState.ledger.unshift({
-            time: nowIST(), event: "AUTO-OPEN", indexStrat: `${rec.symbol} · ${rec.stratLabel}`, charges: rec.charges, pnl: 0,
+            time: nowIST(), event: "AUTO-OPEN", action: "BUY",
+            legSides: (rec.legs || []).map(l => `${l.side[0]} ${l.strike}${l.type}`).join(" · "),
+            indexStrat: `${rec.symbol} · ${rec.stratLabel}`, charges: rec.charges, pnl: 0,
             note: `All-3-Index Auto-Scan · Bias: ${rec.bias} · PCR ${rec.pcr.toFixed(2)} · IV ${rec.iv.toFixed(1)}%`
           });
           openedNames.push(`${rec.symbol} ${rec.stratLabel}`);
@@ -4419,15 +4609,23 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           <div class="text-xs text-slate-200 leading-snug">${n.title}</div>
         </a>`).join("");
 
-      document.getElementById("opt-ledger-tbody").innerHTML = optState.ledger.length ? optState.ledger.slice(0, 40).map(l => `
+      document.getElementById("opt-ledger-tbody").innerHTML = optState.ledger.length ? optState.ledger.slice(0, 40).map(l => {
+        const side = (l.action === "BUY" || l.action === "SELL") ? l.action : (l.event === "AUTO-OPEN" ? "BUY" : "SELL");
+        const sideBadge = side === "BUY"
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">BUY</span>`
+          : `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/35">SELL</span>`;
+        const legSub = l.legSides ? `<div class="text-[10px] text-slate-500 mt-0.5 whitespace-nowrap">${l.legSides}</div>` : "";
+        return `
         <tr>
           <td class="py-2.5 px-4 font-mono-num text-[11px] text-slate-400">${l.time}</td>
           <td class="py-2.5 px-3"><span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-violet-300 border border-slate-700">${l.event}</span></td>
+          <td class="py-2.5 px-3 whitespace-nowrap">${sideBadge}${legSub}</td>
           <td class="py-2.5 px-3 text-white font-medium">${l.indexStrat}</td>
           <td class="py-2.5 px-3 text-right font-mono-num text-amber-300">${fmtINR(l.charges || 0)}</td>
           <td class="py-2.5 px-3 text-right font-mono-num font-semibold ${(l.pnl || 0) >= 0 ? "text-emerald-400" : "text-rose-400"}">${fmtINR(l.pnl || 0, true)}</td>
           <td class="py-2.5 px-4 text-slate-400">${l.note}</td>
-        </tr>`).join("") : '<tr><td colspan="6" class="p-6 text-center text-slate-400">No automated options trades recorded yet.</td></tr>';
+        </tr>`;
+      }).join("") : '<tr><td colspan="7" class="p-6 text-center text-slate-400">No automated options trades recorded yet.</td></tr>';
 
       renderOptPayoffChart(rec);
       updateOptSimulator(rec);
@@ -4521,7 +4719,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         document.getElementById("btn-opt-close-all").addEventListener("click", () => {
           while (optState.positions.length) {
             const p = optState.positions.pop(); optState.cash += p.margin + p.mtmNet;
-            optState.ledger.unshift({ time: nowIST(), event: "MANUAL-FLAT", indexStrat: `${p.symbol} · ${p.stratLabel}`, charges: p.roundTripCharges, pnl: p.mtmNet, note: "Emergency flatten" });
+            optState.ledger.unshift({ time: nowIST(), event: "MANUAL-FLAT", action: "SELL", legSides: (p.legs || []).map(l => `${l.side === "BUY" ? "S" : "B"} ${l.strike}${l.type}`).join(" · "), indexStrat: `${p.symbol} · ${p.stratLabel}`, charges: p.roundTripCharges, pnl: p.mtmNet, note: "Emergency flatten" });
           }
           saveOptState(); renderOptionsAll();
         });
@@ -4529,7 +4727,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           const b = e.target.closest("[data-opt-close]"); if (!b) return;
           const idx = Number(b.dataset.optClose), p = optState.positions[idx]; if (!p) return;
           optState.cash += p.margin + p.mtmNet;
-          optState.ledger.unshift({ time: nowIST(), event: "MANUAL-CLOSE", indexStrat: `${p.symbol} · ${p.stratLabel}`, charges: p.roundTripCharges, pnl: p.mtmNet, note: "Closed manually" });
+          optState.ledger.unshift({ time: nowIST(), event: "MANUAL-CLOSE", action: "SELL", legSides: (p.legs || []).map(l => `${l.side === "BUY" ? "S" : "B"} ${l.strike}${l.type}`).join(" · "), indexStrat: `${p.symbol} · ${p.stratLabel}`, charges: p.roundTripCharges, pnl: p.mtmNet, note: "Closed manually" });
           optState.positions.splice(idx, 1); saveOptState(); renderOptionsAll();
         });
         document.getElementById("btn-opt-reset").addEventListener("click", () => { optState = defaultOptState(); saveOptState(); runOptAutoCycle(false); showToast("Options paper book reset to ₹1,00,000.", "teal"); });
