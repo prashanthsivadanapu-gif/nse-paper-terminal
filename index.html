@@ -3002,6 +3002,172 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       return buckets.filter(b => b.items.length > 0);
     }
 
+    function analyzeTranscriptFullJS(rawText, symbol, company) {
+      const txt = String(rawText || "").replace(/\s+/g, " ").trim();
+      if (txt.length < 180) return null;
+      const sents = txt.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length >= 30 && s.length <= 360);
+      const tl = txt.toLowerCase();
+
+      const qaMatch = tl.search(/(question[- ]and[- ]answer|q&a session|moderator\s*:|first question|ladies and gentlemen,? we will now begin)/);
+      const qaText = qaMatch >= 0 ? txt.slice(qaMatch) : "";
+      const qaSents = qaText ? qaText.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length >= 28 && s.length <= 340) : [];
+
+      const pick = (pool, rx, limit = 4) => {
+        const out = [];
+        for (const s of pool) {
+          if (rx.test(s) && !out.includes(s)) {
+            out.push(s);
+            if (out.length >= limit) break;
+          }
+        }
+        return out;
+      };
+      const count = rx => (tl.match(rx) || []).length;
+
+      const confHits = count(/\b(will deliver|committed|confident|strong pipeline|record|ahead of|outperform|broad[- ]based|raising guidance|raise our|robust demand|well positioned|accelerating|healthy margin)\b/gi);
+      const cautHits = count(/\b(may|might|could|uncertain|macro headwind|cautious|softness|delayed|muted|challenging|slowdown|pressure|volatile|subdued|elongated)\b/gi);
+      const redHits = count(/\b(restatement|resign|attrition spike|write[- ]off|impairment|regulatory notice|penalty|audit|delay in|missed guidance|margin contraction|guidance cut|lowered our|withdrawn|litigation|one[- ]time charge)\b/gi);
+
+      const confLevel = confHits >= Math.max(5, cautHits * 1.15) ? "HIGH" : (cautHits >= Math.max(6, confHits * 1.4) || redHits >= 4 ? "LOW" : "MEDIUM");
+      const numHits = count(/\b(\d+\.?\d*%|bps|crore|billion|million)\b/gi);
+      const transp = (qaSents.length >= 16 && numHits >= 18) ? "EXCELLENT" : ((qaSents.length >= 6 && numHits >= 8) ? "GOOD" : (sents.length >= 12 ? "FAIR" : "POOR"));
+
+      const raised = count(/\b(rais(?:ed|ing|e)\s+(?:our\s+)?guidance|upgrad(?:ed|ing)\s+(?:our\s+)?(?:guidance|outlook)|revised upward|narrowed upward|higher than earlier)\b/gi);
+      const lowered = count(/\b(cut\s+(?:our\s+)?guidance|lower(?:ed|ing)\s+(?:our\s+)?(?:guidance|outlook)|revised downward|moderated our|scaled back)\b/gi);
+      const withdrawn = count(/\b(withdrew|withdrawn|suspend(?:ed)?\s+guidance|no longer providing guidance)\b/gi);
+      const maintained = count(/\b(maintain(?:ed|ing)?\s+(?:our\s+)?guidance|reiterate(?:d|s)?\s+(?:our\s+)?guidance|in line with (?:our )?guidance|unchanged)\b/gi);
+      const guidChg = withdrawn > 0 ? "Withdrawn" : (lowered > raised ? "Lowered" : (raised > lowered ? "Raised" : (maintained > 0 ? "Maintained" : "Not Explicitly Quantified")));
+
+      const themes = [
+        { name: "Strategic Initiatives", items: pick(sents, /\b(launch|expansion|acquisit|m&a|ai |generative|digital|transform|cost optim|efficiency|r&d|innovation|capacity addition|commission)\b/i, 3) },
+        { name: "Operational Performance", items: pick(sents, /\b(revenue|growth|margin|ebitda|ebit|bps|volume|pricing|utilization|supply chain|demand|client|segment|order book)\b/i, 4) },
+        { name: "Market Dynamics", items: pick(sents, /\b(competi|industry|macro|headwind|tailwind|regulat|policy|tariff|fx|currency|disrupt|market share|geograph)\b/i, 3) },
+        { name: "Capital Allocation", items: pick(sents, /\b(dividend|buyback|capex|debt|free cash flow|fcf|cash conversion|working capital|balance sheet|payout)\b/i, 3) }
+      ];
+      const guidance = pick(sents, /\b(guid|outlook|expect|target|forecast|fy2[6789]|next quarter|full year|margin range|revenue growth|eps|h2)\b/i, 5);
+      let topQuestions = qaSents.filter(s => s.endsWith("?")).slice(0, 5);
+      if (!topQuestions.length) topQuestions = pick(qaSents, /\b(question|ask|clarify|concern|why|could you|can you|outlook|margin|guidance|deal)\b/i, 5);
+      const redFlags = pick(sents, /\b(missed|cut guidance|lowered|margin contraction|pressure|delay|attrition|impairment|write[- ]off|litigation|regulatory|one[- ]time|slowdown|weakness|decline|headwind|working capital|loss of|risk)\b/i, 5);
+
+      const notableQuotes = sents
+        .map(s => ({
+          s,
+          q: (/\d+\.?\d*%|bps|crore|billion|million|fy2[6789]/i.test(s) ? 2 : 0) +
+             (/\b(confident|committed|record|guidance|margin|pipeline|deal win|order book|headwind|cautious)\b/i.test(s) ? 2 : 0)
+        }))
+        .filter(x => x.q >= 2 && x.s.length >= 45 && x.s.length <= 280)
+        .sort((a, b) => b.q - a.q || Math.abs(a.s.length - 140) - Math.abs(b.s.length - 140))
+        .slice(0, 7)
+        .map(x => x.s);
+
+      const ratio = (confHits + 2) / (cautHits + 2);
+      let rawScore = 5.0 + Math.max(-2.2, Math.min(2.5, (ratio - 1.0) * 1.9));
+      if (guidChg === "Raised") rawScore += 1.4;
+      else if (guidChg === "Maintained") rawScore += 0.4;
+      else if (guidChg === "Lowered") rawScore -= 1.8;
+      else if (guidChg === "Withdrawn") rawScore -= 2.3;
+      rawScore -= Math.min(1.8, redHits * 0.25);
+      const sigScore = Number(Math.max(0.5, Math.min(9.8, rawScore)).toFixed(1));
+      const signal = sigScore >= 6.0 ? "BULLISH" : (sigScore <= 4.2 ? "BEARISH" : "NEUTRAL");
+      const action = sigScore >= 6.0 ? "BUY" : (sigScore <= 4.2 ? "SELL" : "HOLD");
+      const conviction = (sigScore >= 8.0 || sigScore <= 2.4) ? "STRONG" : ((sigScore >= 6.0 || sigScore <= 4.2) ? "MODERATE" : "WEAK");
+      const horizon = count(/\b(fy28|fy29|multi[- ]year|structural|long[- ]term|3[- ]year|5[- ]year)\b/gi) >= 3 ? "LONG-TERM" : ((guidChg === "Raised" || guidChg === "Lowered" || guidChg === "Withdrawn") ? "SHORT-TERM" : "MEDIUM-TERM");
+
+      return {
+        source: "Pasted Official Transcript (Browser Analyzed)",
+        sourceUrl: "",
+        period: "Latest Pasted Excerpt",
+        wordCount: txt.split(/\s+/).length,
+        hasQA: qaMatch >= 0,
+        hasPriorQuarter: false,
+        executiveSummary: {
+          sentiment: signal === "BULLISH" ? "Bullish" : (signal === "BEARISH" ? "Bearish" : "Neutral"),
+          guidanceChange: guidChg,
+          takeaways: [...guidance.slice(0, 2), ...themes[1].items.slice(0, 2), ...themes[0].items.slice(0, 1)].slice(0, 5)
+        },
+        tone: { confidence: confLevel, transparency: transp, confidenceHits: confHits, cautionHits: cautHits, redFlagHits: redHits },
+        themes,
+        guidance,
+        qa: { topQuestions, qaSentencesAnalyzed: qaSents.length },
+        redFlags,
+        qoqComparison: "Paste prior quarter's transcript excerpt to compare messaging shifts directly.",
+        notableQuotes,
+        signalBox: { signal, confidence: confLevel, horizon, score: sigScore, action, conviction }
+      };
+    }
+
+    function renderTranscriptAnalysisHTML(ta, symbol) {
+      if (!ta || !ta.signalBox) return "";
+      const sb = ta.signalBox;
+      const sigCls = sb.signal === "BULLISH" ? "border-emerald-500/45 bg-emerald-950/25 text-emerald-300"
+        : (sb.signal === "BEARISH" ? "border-rose-500/45 bg-rose-950/25 text-rose-300" : "border-amber-500/45 bg-amber-950/25 text-amber-300");
+      const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const listHtml = arr => (arr && arr.length) ? `<ul class="list-disc pl-4 space-y-1 text-xs text-slate-200">${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<div class="text-xs text-slate-500">None explicitly flagged in excerpt.</div>`;
+      const pdfLink = ta.sourceUrl ? `<a href="${esc(ta.sourceUrl)}" target="_blank" rel="noopener" class="text-[11px] font-semibold text-teal-300 hover:underline">Open Source Transcript PDF ↗</a>` : "";
+
+      return `
+        <div class="space-y-3">
+          <div class="rounded-xl border ${sigCls} p-4 font-mono-num">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2.5 border-b border-slate-700/60">
+              <span class="text-xs font-bold tracking-widest uppercase">INVESTMENT SIGNAL · ${esc(symbol)}</span>
+              <span class="text-[11px] text-slate-300">${esc(ta.source || "Screener.in Transcript")} · ${esc(ta.period || "")} · ${(ta.wordCount || 0).toLocaleString()} words</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-xs">
+              <div><div class="text-[10px] text-slate-400">SIGNAL</div><div class="font-bold text-sm">${esc(sb.signal)}</div></div>
+              <div><div class="text-[10px] text-slate-400">CONFIDENCE</div><div class="font-bold text-white">${esc(sb.confidence)}</div></div>
+              <div><div class="text-[10px] text-slate-400">HORIZON</div><div class="font-bold text-white">${esc(sb.horizon)}</div></div>
+              <div><div class="text-[10px] text-slate-400">SCORE</div><div class="font-bold text-white">${Number(sb.score).toFixed(1)} / 10</div></div>
+              <div><div class="text-[10px] text-slate-400">ACTION</div><div class="font-bold text-sm">${esc(sb.action)}</div></div>
+              <div><div class="text-[10px] text-slate-400">CONVICTION</div><div class="font-bold text-white">${esc(sb.conviction)}</div></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-slate-700/40 text-[11px] text-slate-300">
+              <span>Guidance vs Prior: <strong class="text-white">${esc(ta.executiveSummary?.guidanceChange || "—")}</strong> · Tone Confidence: <strong class="text-white">${esc(ta.tone?.confidence || "—")}</strong> · Transparency: <strong class="text-white">${esc(ta.tone?.transparency || "—")}</strong></span>
+              ${pdfLink}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-teal-300">Executive Summary &amp; Key Takeaways</div>
+              ${listHtml(ta.executiveSummary?.takeaways)}
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-violet-300">Management Tone &amp; QoQ Comparison</div>
+              <div class="flex flex-wrap gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Confidence hits: ${ta.tone?.confidenceHits ?? 0}</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Caution hits: ${ta.tone?.cautionHits ?? 0}</span>
+                <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">Red-flag hits: ${ta.tone?.redFlagHits ?? 0}</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">${esc(ta.qoqComparison || "")}</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Financial Guidance Analysis</div>
+              ${listHtml(ta.guidance)}
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-rose-300">Red Flags &amp; Warning Signs</div>
+              ${listHtml(ta.redFlags)}
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Q&amp;A Session Insights (${ta.hasQA ? `${ta.qa?.qaSentencesAnalyzed || 0} Q&amp;A lines` : "Not split"})</div>
+              ${listHtml(ta.qa?.topQuestions)}
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Notable Quotes</div>
+              ${listHtml(ta.notableQuotes)}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${(ta.themes || []).map(th => `
+              <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">${esc(th.name)}</div>
+                ${listHtml(th.items)}
+              </div>`).join("")}
+          </div>
+        </div>`;
+    }
+
     function renderFundaModalBody() {
       const body = document.getElementById("fm-body");
       const rec = getFundaRecord(currentFundaSym);
@@ -3406,91 +3572,98 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
 
       else if (currentFundaTab === "concalls") {
         const sym = currentFundaSym;
+        const compName = (rec && rec.company) || sym;
         const screenerUrl = `https://www.screener.in/company/${encodeURIComponent(sym)}/consolidated/`;
         const nseUrl = `https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(sym)}`;
         const cc = (l && l.concallIntel) || {};
         const items = Array.isArray(cc.highlights) ? cc.highlights : [];
-        const savedKey = "terminal_concall_extract_" + sym;
-        let savedHtml = "";
+        const savedReportKey = "terminal_concall_report_v2_" + sym;
+        let savedReport = null;
         try {
-          const savedRaw = localStorage.getItem(savedKey);
-          if (savedRaw) {
-            const parsed = JSON.parse(savedRaw);
-            if (Array.isArray(parsed) && parsed.length) {
-              savedHtml = parsed.map(b => `
-                <div class="p-3 rounded-lg bg-slate-950/80 border border-${b.color}-500/30 space-y-1.5">
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-${b.color}-300">${b.label}</div>
-                  <ul class="list-disc pl-4 space-y-1 text-xs text-slate-200">${b.items.map(x => `<li>${x}</li>`).join("")}</ul>
-                </div>`).join("");
-            }
-          }
+          const rawRep = localStorage.getItem(savedReportKey);
+          if (rawRep) savedReport = JSON.parse(rawRep);
         } catch (e) {}
+
+        const activeAnalysis = savedReport || cc.transcriptAnalysis || null;
+        const primaryHtml = activeAnalysis
+          ? renderTranscriptAnalysisHTML(activeAnalysis, sym)
+          : `<div class="p-4 rounded-xl bg-amber-950/20 border border-amber-500/35 text-xs text-slate-200 space-y-1.5">
+              <div class="font-bold text-amber-300">No Screener.in Transcript Analyzed Yet for ${sym}</div>
+              <p class="text-slate-300">Click <strong>Official Concall PDFs (Screener) ↗</strong> to open the free transcript PDF and paste it below for the full 10-section Earnings Call Analysis &amp; Standardized Signal Box — or run <strong>Refresh Fundamental Research</strong> on GitHub Actions to auto-fetch Screener transcripts.</p>
+            </div>`;
 
         const newsCards = items.length ? items.map(it => {
           const toneCls = it.tone === "Positive" ? "bg-emerald-500/20 text-emerald-300" : (it.tone === "Cautious" ? "bg-rose-500/20 text-rose-300" : "bg-slate-800 text-slate-300");
-          return `<a href="${it.link || "#"}" target="_blank" rel="noopener" class="block p-3 rounded-lg bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-violet-500/40 transition space-y-1">
+          return `<a href="${it.link || "#"}" target="_blank" rel="noopener" class="block p-2.5 rounded-lg bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-violet-500/40 transition space-y-1">
             <div class="flex items-center justify-between gap-2 text-[10px]">
               <span class="px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 font-semibold">${it.tag || "Update"}</span>
               <span class="flex items-center gap-2"><span class="px-1.5 py-0.5 rounded ${toneCls} font-semibold">${it.tone || "Neutral"}</span><span class="text-slate-500">${it.pubDate || ""}</span></span>
             </div>
-            <div class="text-xs text-slate-100 leading-snug">${it.title}</div>
+            <div class="text-xs text-slate-200 leading-snug">${it.title}</div>
           </a>`;
-        }).join("") : `<div class="p-4 rounded-lg bg-slate-950/60 border border-slate-800 text-xs text-slate-400">No earnings-call RSS headlines synced yet for ${sym}. Run <strong>Sync Fundamentals</strong> on GitHub Actions to auto-populate guidance, margin, and deal-win coverage.</div>`;
+        }).join("") : `<div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800 text-xs text-slate-400">No supplementary media headlines synced.</div>`;
+
+        const placeholderTxt = `I have the ${compName} post-results concall excerpt below—summarize tone, guidance vs last quarter, and Q&A red flags. [paste transcript]`;
 
         body.innerHTML = `
-          <div class="space-y-3">
+          <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-violet-300">Latest Earnings Call, Guidance, Margins &amp; Deal Wins</div>
-                <div class="text-[11px] text-slate-400">Auto-tagged headlines from earnings-call &amp; quarterly results coverage${cc.updatedAtIST ? " · Updated " + cc.updatedAtIST : ""}</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-violet-300">Official Earnings Call Transcript Analysis (Screener.in Free PDFs)</div>
+                <div class="text-[11px] text-slate-400">${activeAnalysis ? `Primary read from ${activeAnalysis.source}` : "News headlines are demoted to supplementary reference below"}${cc.updatedAtIST ? " · Updated " + cc.updatedAtIST : ""}</div>
               </div>
               <div class="flex flex-wrap gap-2">
                 <a href="${cc.screenerDocsUrl || screenerUrl + "#documents"}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-teal-600/20 hover:bg-teal-600/35 text-teal-300 border border-teal-500/30">Official Concall PDFs (Screener) ↗</a>
                 <a href="${cc.nseAnnouncementsUrl || nseUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">NSE Reg-30 Filings ↗</a>
               </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${newsCards}</div>
-          </div>
 
-          <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2.5">
-            <div>
-              <div class="text-xs font-bold text-white">Paste Official Concall Transcript &amp; Auto-Extract</div>
-              <p class="text-[11px] text-slate-400">Copy text from the NSE/Screener PDF transcript and paste it below. Everything runs locally in your browser and saves per stock for quick review.</p>
+            <div id="funda-concall-report-box">${primaryHtml}</div>
+
+            <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2.5">
+              <div>
+                <div class="text-xs font-bold text-white">Analyze Free Screener.in Transcript (Full 10-Section Framework)</div>
+                <p class="text-[11px] text-slate-400">Open the latest free transcript PDF on Screener.in, copy &amp; paste it below to generate the Executive Summary, Tone Rating, Themes, Guidance, Q&amp;A Insights, Red Flags, Quotes &amp; Standardized Investment Signal. Saved locally per stock.</p>
+              </div>
+              <textarea id="funda-concall-input" rows="5" placeholder="${placeholderTxt}" class="w-full rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 p-2.5 focus:outline-none focus:border-violet-500"></textarea>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-extract-concall" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white">Run 10-Section Transcript Analysis</button>
+                <button id="btn-clear-concall" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Clear Pasted Override</button>
+              </div>
             </div>
-            <textarea id="funda-concall-input" rows="4" placeholder="Paste ${sym} quarterly earnings call transcript text here..." class="w-full rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 p-2.5 focus:outline-none focus:border-teal-500"></textarea>
-            <div class="flex items-center gap-2">
-              <button id="btn-extract-concall" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white">Extract Guidance, Margins &amp; Deal Wins</button>
-              <button id="btn-clear-concall" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Clear Saved</button>
-            </div>
-            <div id="funda-concall-output" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">${savedHtml}</div>
+
+            <details class="rounded-xl bg-slate-950/60 border border-slate-800 p-3">
+              <summary class="cursor-pointer text-[11px] font-semibold uppercase tracking-wider text-slate-400">Supplementary Media Headlines (${items.length}) — Secondary reference only</summary>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-3">${newsCards}</div>
+            </details>
           </div>`;
 
         const exBtn = document.getElementById("btn-extract-concall");
         if (exBtn) {
           exBtn.addEventListener("click", () => {
             const raw = (document.getElementById("funda-concall-input") || {}).value || "";
-            const buckets = extractConcallInsights(raw);
-            const out = document.getElementById("funda-concall-output");
-            if (!buckets.length) {
-              out.innerHTML = `<div class="col-span-2 p-3 rounded-lg bg-amber-950/30 border border-amber-500/30 text-xs text-amber-300">Paste at least a few sentences from the earnings call transcript mentioning guidance, margins, deals, or growth.</div>`;
+            const rep = analyzeTranscriptFullJS(raw, sym, compName);
+            if (!rep) {
+              showToast("Paste at least a paragraph (~180+ characters) from the concall transcript.", "amber");
               return;
             }
-            try { localStorage.setItem(savedKey, JSON.stringify(buckets)); } catch (e) {}
-            out.innerHTML = buckets.map(b => `
-              <div class="p-3 rounded-lg bg-slate-950/80 border border-${b.color}-500/30 space-y-1.5">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-${b.color}-300">${b.label}</div>
-                <ul class="list-disc pl-4 space-y-1 text-xs text-slate-200">${b.items.map(x => `<li>${x}</li>`).join("")}</ul>
-              </div>`).join("");
-            showToast(`Extracted ${buckets.reduce((a, b) => a + b.items.length, 0)} concall highlights for ${sym}`, "emerald");
+            try { localStorage.setItem(savedReportKey, JSON.stringify(rep)); } catch (e) {}
+            const box = document.getElementById("funda-concall-report-box");
+            if (box) box.innerHTML = renderTranscriptAnalysisHTML(rep, sym);
+            showToast(`Analyzed ${rep.wordCount} words · Signal: ${rep.signalBox.signal} (${rep.signalBox.score}/10)`, rep.signalBox.signal === "BULLISH" ? "emerald" : (rep.signalBox.signal === "BEARISH" ? "rose" : "amber"));
           });
         }
         const clBtn = document.getElementById("btn-clear-concall");
         if (clBtn) {
           clBtn.addEventListener("click", () => {
-            try { localStorage.removeItem(savedKey); } catch (e) {}
-            const out = document.getElementById("funda-concall-output");
-            if (out) out.innerHTML = "";
-            showToast(`Cleared saved transcript highlights for ${sym}`, "teal");
+            try { localStorage.removeItem(savedReportKey); } catch (e) {}
+            const box = document.getElementById("funda-concall-report-box");
+            if (box) {
+              box.innerHTML = cc.transcriptAnalysis
+                ? renderTranscriptAnalysisHTML(cc.transcriptAnalysis, sym)
+                : `<div class="p-4 rounded-xl bg-amber-950/20 border border-amber-500/35 text-xs text-slate-300">Cleared saved override for ${sym}. Paste a new transcript above anytime.</div>`;
+            }
+            showToast(`Cleared pasted transcript override for ${sym}`, "teal");
           });
         }
       }
