@@ -976,6 +976,8 @@
         <button type="button" data-ftab="business" class="f-tab tab-inactive px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition">2. Business &amp; Value Chain</button>
         <button type="button" data-ftab="financials" class="f-tab tab-inactive px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition">3. 3 Statements &amp; Cash Flows</button>
         <button type="button" data-ftab="annual" class="f-tab tab-inactive px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition">4. 5-Yr Annual Reports</button>
+        <button type="button" data-ftab="quarterly" class="f-tab tab-inactive px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition">5. Quarterly Financials</button>
+        <button type="button" data-ftab="concalls" class="f-tab tab-inactive px-3 py-2 rounded-t-lg text-xs font-medium whitespace-nowrap transition">6. Earnings Calls &amp; Guidance</button>
       </div>
 
       <!-- Modal Body -->
@@ -2821,6 +2823,31 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       </div>`;
     }
 
+    function extractConcallInsights(rawText) {
+      const sents = String(rawText || "")
+        .replace(/\r/g, " ")
+        .split(/(?<=[.!?])\s+|\n+/)
+        .map(s => s.trim())
+        .filter(s => s.length >= 28 && s.length <= 360);
+      const buckets = [
+        { key: "guidance", label: "Guidance & Outlook", color: "teal", rx: /\b(guid|outlook|expect|target|forecast|fy2[6789]|next quarter|h2|full year|confidence|trajectory)\b/i, items: [] },
+        { key: "margins", label: "Margins & Pricing", color: "emerald", rx: /\b(margin|ebitda|ebit|bps|pricing|gross profit|operating leverage|cost optimization|headwind|tailwind)\b/i, items: [] },
+        { key: "deals", label: "Deal Wins & Order Book", color: "violet", rx: /\b(deal|order book|contract|tcv|pipeline|win|award|client|backlog|booking)\b/i, items: [] },
+        { key: "growth", label: "Growth & Demand", color: "sky", rx: /\b(growth|demand|volume|revenue|momentum|acceler|recovery|broad-based|expansion|segment|market share)\b/i, items: [] },
+        { key: "capex", label: "Capex, Cash & Capital Allocation", color: "amber", rx: /\b(capex|capacity|dividend|buyback|cash flow|debt|working capital|investment|commissioning)\b/i, items: [] },
+        { key: "risks", label: "Risks & Watchouts", color: "rose", rx: /\b(risk|slowdown|delay|macro|tariff|inflation|pressure|attrition|uncertainty|caution|decline)\b/i, items: [] },
+      ];
+      for (const s of sents) {
+        for (const b of buckets) {
+          if (b.items.length < 5 && b.rx.test(s)) {
+            b.items.push(s);
+            break;
+          }
+        }
+      }
+      return buckets.filter(b => b.items.length > 0);
+    }
+
     function renderFundaModalBody() {
       const body = document.getElementById("fm-body");
       const rec = getFundaRecord(currentFundaSym);
@@ -3122,6 +3149,175 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
             <a href="${screenerUrl}#documents" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-teal-600/20 hover:bg-teal-600/35 text-teal-300 border border-teal-500/30">Download Last 5 Annual Reports (PDF) ↗</a>
             <a href="${nseUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">NSE Corporate Filings ↗</a>
           </div>`;
+      }
+
+      else if (currentFundaTab === "quarterly") {
+        const qObj = (l && l.quarterly) || {};
+        const qs = Array.isArray(qObj.quarters) ? qObj.quarters : [];
+        const sm = qObj.summary || {};
+        const fmtPct = v => v == null ? "—" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(2)}%`;
+        const clsPct = v => v == null ? "text-slate-400" : (v >= 0 ? "text-emerald-400" : "text-rose-400");
+        if (!qs.length) {
+          body.innerHTML = `
+            <div class="p-5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2 text-center">
+              <div class="text-sm font-bold text-white">Quarterly Financials Not Synced Yet</div>
+              <p class="text-xs text-slate-400">Run your GitHub Actions <strong>Sync Fundamentals</strong> workflow (with the updated <code>scripts/fetch_fundamentals.py</code>) to pull the latest 6 quarters of Revenue, Operating Margin, PAT, EPS, and CFO directly from NSE/Yahoo Finance.</p>
+              <a href="${screenerUrl}#quarters" target="_blank" rel="noopener" class="inline-block mt-2 px-3.5 py-2 rounded-lg text-xs font-semibold bg-teal-600/20 hover:bg-teal-600/35 text-teal-300 border border-teal-500/30">View Live Quarters on Screener.in ↗</a>
+            </div>`;
+        } else {
+          const maxRev = Math.max(...qs.map(x => Number(x.revenueCr || 0)), 1);
+          const qRows = qs.map(q => `
+            <tr class="border-t border-slate-800/80 hover:bg-slate-900/60">
+              <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">${q.label}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-200">${fmtCr(q.revenueCr)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-200">${fmtCr(q.opIncomeCr)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-sky-300">${q.opMarginPct != null ? q.opMarginPct.toFixed(2) + "%" : "—"}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-emerald-300 font-semibold">${fmtCr(q.patCr)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-200">${q.eps != null ? "₹" + Number(q.eps).toFixed(2) : "—"}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-300">${fmtCr(q.cfoCr)}</td>
+            </tr>`).join("");
+          const bars = qs.map(q => {
+            const pct = Math.max(8, Math.round((Number(q.revenueCr || 0) / maxRev) * 100));
+            return `<div class="flex-1 flex flex-col items-center gap-1 min-w-[52px]">
+              <div class="text-[10px] font-mono-num text-slate-400">${q.revenueCr != null ? Math.round(q.revenueCr / 100) / 10 + "k" : "—"}</div>
+              <div class="w-full h-16 bg-slate-900 rounded flex items-end overflow-hidden border border-slate-800">
+                <div class="w-full bg-teal-500/70 rounded-t" style="height:${pct}%"></div>
+              </div>
+              <div class="text-[10px] text-slate-300 font-medium">${q.label}</div>
+            </div>`;
+          }).join("");
+          body.innerHTML = `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                <div class="text-[10px] uppercase text-slate-400">Rev QoQ / YoY (${sm.latestLabel || "—"})</div>
+                <div class="font-mono-num text-sm font-bold mt-1"><span class="${clsPct(sm.revQoqPct)}">${fmtPct(sm.revQoqPct)}</span> <span class="text-slate-600">/</span> <span class="${clsPct(sm.revYoyPct)}">${fmtPct(sm.revYoyPct)}</span></div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                <div class="text-[10px] uppercase text-slate-400">PAT QoQ / YoY</div>
+                <div class="font-mono-num text-sm font-bold mt-1"><span class="${clsPct(sm.patQoqPct)}">${fmtPct(sm.patQoqPct)}</span> <span class="text-slate-600">/</span> <span class="${clsPct(sm.patYoyPct)}">${fmtPct(sm.patYoyPct)}</span></div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                <div class="text-[10px] uppercase text-slate-400">Op. Margin / QoQ Δ</div>
+                <div class="font-mono-num text-sm font-bold mt-1 text-sky-300">${sm.opMarginPct != null ? sm.opMarginPct.toFixed(2) + "%" : "—"} <span class="text-[11px] ${clsPct(sm.marginQoqBps)}">(${sm.marginQoqBps != null ? (sm.marginQoqBps >= 0 ? "+" : "") + sm.marginQoqBps + " bps" : "—"})</span></div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                <div class="text-[10px] uppercase text-slate-400">Latest EPS / CFO</div>
+                <div class="font-mono-num text-sm font-bold mt-1 text-white">${sm.eps != null ? "₹" + Number(sm.eps).toFixed(2) : "—"} <span class="text-[11px] text-slate-400">· ${fmtCr(sm.cfoCr)}</span></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Quarterly Revenue Trajectory (₹ Cr)</div>
+              <div class="flex items-end gap-2 pt-1">${bars}</div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-900/80 text-[10px] uppercase tracking-wider text-slate-400">
+                    <th class="py-2.5 px-3">Quarter</th>
+                    <th class="py-2.5 px-3 text-right">Revenue</th>
+                    <th class="py-2.5 px-3 text-right">Op. Income / EBIT</th>
+                    <th class="py-2.5 px-3 text-right">Op. Margin</th>
+                    <th class="py-2.5 px-3 text-right">Net Profit (PAT)</th>
+                    <th class="py-2.5 px-3 text-right">EPS</th>
+                    <th class="py-2.5 px-3 text-right">CFO</th>
+                  </tr>
+                </thead>
+                <tbody>${qRows}</tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="${screenerUrl}#quarters" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-teal-600/20 hover:bg-teal-600/35 text-teal-300 border border-teal-500/30">Open Quarterly Results on Screener.in ↗</a>
+              <a href="${nseUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">NSE Financial Results ↗</a>
+            </div>`;
+        }
+      }
+
+      else if (currentFundaTab === "concalls") {
+        const cc = (l && l.concallIntel) || {};
+        const items = Array.isArray(cc.highlights) ? cc.highlights : [];
+        const savedKey = "terminal_concall_extract_" + sym;
+        let savedHtml = "";
+        try {
+          const savedRaw = localStorage.getItem(savedKey);
+          if (savedRaw) {
+            const parsed = JSON.parse(savedRaw);
+            if (Array.isArray(parsed) && parsed.length) {
+              savedHtml = parsed.map(b => `
+                <div class="p-3 rounded-lg bg-slate-950/80 border border-${b.color}-500/30 space-y-1.5">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-${b.color}-300">${b.label}</div>
+                  <ul class="list-disc pl-4 space-y-1 text-xs text-slate-200">${b.items.map(x => `<li>${x}</li>`).join("")}</ul>
+                </div>`).join("");
+            }
+          }
+        } catch (e) {}
+
+        const newsCards = items.length ? items.map(it => {
+          const toneCls = it.tone === "Positive" ? "bg-emerald-500/20 text-emerald-300" : (it.tone === "Cautious" ? "bg-rose-500/20 text-rose-300" : "bg-slate-800 text-slate-300");
+          return `<a href="${it.link || "#"}" target="_blank" rel="noopener" class="block p-3 rounded-lg bg-slate-950/75 hover:bg-slate-900 border border-slate-800 hover:border-violet-500/40 transition space-y-1">
+            <div class="flex items-center justify-between gap-2 text-[10px]">
+              <span class="px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 font-semibold">${it.tag || "Update"}</span>
+              <span class="flex items-center gap-2"><span class="px-1.5 py-0.5 rounded ${toneCls} font-semibold">${it.tone || "Neutral"}</span><span class="text-slate-500">${it.pubDate || ""}</span></span>
+            </div>
+            <div class="text-xs text-slate-100 leading-snug">${it.title}</div>
+          </a>`;
+        }).join("") : `<div class="p-4 rounded-lg bg-slate-950/60 border border-slate-800 text-xs text-slate-400">No earnings-call RSS headlines synced yet for ${sym}. Run <strong>Sync Fundamentals</strong> on GitHub Actions to auto-populate guidance, margin, and deal-win coverage.</div>`;
+
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-violet-300">Latest Earnings Call, Guidance, Margins &amp; Deal Wins</div>
+                <div class="text-[11px] text-slate-400">Auto-tagged headlines from earnings-call &amp; quarterly results coverage${cc.updatedAtIST ? " · Updated " + cc.updatedAtIST : ""}</div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <a href="${cc.screenerDocsUrl || screenerUrl + "#documents"}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-teal-600/20 hover:bg-teal-600/35 text-teal-300 border border-teal-500/30">Official Concall PDFs (Screener) ↗</a>
+                <a href="${cc.nseAnnouncementsUrl || nseUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">NSE Reg-30 Filings ↗</a>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${newsCards}</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2.5">
+            <div>
+              <div class="text-xs font-bold text-white">Paste Official Concall Transcript &amp; Auto-Extract</div>
+              <p class="text-[11px] text-slate-400">Copy text from the NSE/Screener PDF transcript and paste it below. Everything runs locally in your browser and saves per stock for quick review.</p>
+            </div>
+            <textarea id="funda-concall-input" rows="4" placeholder="Paste ${sym} quarterly earnings call transcript text here..." class="w-full rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 p-2.5 focus:outline-none focus:border-teal-500"></textarea>
+            <div class="flex items-center gap-2">
+              <button id="btn-extract-concall" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white">Extract Guidance, Margins &amp; Deal Wins</button>
+              <button id="btn-clear-concall" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Clear Saved</button>
+            </div>
+            <div id="funda-concall-output" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">${savedHtml}</div>
+          </div>`;
+
+        const exBtn = document.getElementById("btn-extract-concall");
+        if (exBtn) {
+          exBtn.addEventListener("click", () => {
+            const raw = (document.getElementById("funda-concall-input") || {}).value || "";
+            const buckets = extractConcallInsights(raw);
+            const out = document.getElementById("funda-concall-output");
+            if (!buckets.length) {
+              out.innerHTML = `<div class="col-span-2 p-3 rounded-lg bg-amber-950/30 border border-amber-500/30 text-xs text-amber-300">Paste at least a few sentences from the earnings call transcript mentioning guidance, margins, deals, or growth.</div>`;
+              return;
+            }
+            try { localStorage.setItem(savedKey, JSON.stringify(buckets)); } catch (e) {}
+            out.innerHTML = buckets.map(b => `
+              <div class="p-3 rounded-lg bg-slate-950/80 border border-${b.color}-500/30 space-y-1.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-${b.color}-300">${b.label}</div>
+                <ul class="list-disc pl-4 space-y-1 text-xs text-slate-200">${b.items.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>`).join("");
+            showToast(`Extracted ${buckets.reduce((a, b) => a + b.items.length, 0)} concall highlights for ${sym}`, "emerald");
+          });
+        }
+        const clBtn = document.getElementById("btn-clear-concall");
+        if (clBtn) {
+          clBtn.addEventListener("click", () => {
+            try { localStorage.removeItem(savedKey); } catch (e) {}
+            const out = document.getElementById("funda-concall-output");
+            if (out) out.innerHTML = "";
+            showToast(`Cleared saved transcript highlights for ${sym}`, "teal");
+          });
+        }
       }
     }
 
