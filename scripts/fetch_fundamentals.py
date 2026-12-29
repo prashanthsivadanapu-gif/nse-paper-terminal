@@ -387,8 +387,10 @@ def _extract_pdf_text(pdf_bytes, max_pages=35):
 
 
 def fetch_screener_transcript(symbol):
-    """Scrape free latest (+ prior) earnings call Transcript PDF links from Screener.in."""
-    headers = {
+    """Scrape free latest (+ prior) earnings call Transcript PDF links from Screener.in with Referer + diagnostics."""
+    import requests as _req
+    sess = _req.Session()
+    base_headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-IN,en;q=0.9",
@@ -398,56 +400,93 @@ def fetch_screener_transcript(symbol):
         f"https://www.screener.in/company/{urllib.parse.quote(symbol)}/",
     ]
     transcript_links = []
+    last_status = None
     for page_url in urls_to_try:
-        try:
-            req = urllib.request.Request(page_url, headers=headers)
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                html = resp.read().decode("utf-8", errors="ignore")
-        except Exception:
+        html = ""
+        for attempt in range(2):
+            try:
+                r = sess.get(page_url, headers=base_headers, timeout=14)
+                last_status = r.status_code
+                if r.status_code == 200 and len(r.text) > 1000:
+                    html = r.text
+                    break
+                if r.status_code in (429, 503):
+                    time.sleep(2.0)
+            except Exception as e:
+                last_status = str(e)[:60]
+                if attempt == 0:
+                    time.sleep(1.5)
+        if not html:
             continue
-        # Match <a ... href="...">Transcript</a> inside Screener Concalls list
-        matches = re.findall(r'<a[^>]+href="([^"]+)"[^>]*>\s*Transcript\s*</a>', html, flags=re.I)
-        # Also pull nearby month/year labels if present
-        blocks = re.findall(r'<li[^>]*>(.*?)</li>', html, flags=re.S | re.I)
+
+        # Flexible matcher: any <a> whose inner text (stripping tags) contains "Transcript"
         seen = set()
-        for blk in blocks:
-            m_href = re.search(r'<a[^>]+href="([^"]+)"[^>]*>\s*Transcript\s*</a>', blk, flags=re.I)
-            if not m_href:
-                continue
-            href = urllib.parse.urljoin(page_url, m_href.group(1).strip())
-            if href in seen:
-                continue
-            seen.add(href)
-            m_dt = re.search(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+20\d{2}\b', blk, flags=re.I)
-            label = m_dt.group(0) if m_dt else "Latest"
-            transcript_links.append({"url": href, "period": label})
+        for blk in re.findall(r'<li[^>]*>(.*?)</li>', html, flags=re.S | re.I):
+            for m_a in re.finditer(r'<a[^>]+href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>', blk, flags=re.S | re.I):
+                href_raw, inner = m_a.group(1).strip(), re.sub(r'<[^>]+>', ' ', m_a.group(2)).strip()
+                if re.search(r'\btranscript\b', inner, flags=re.I) or (re.search(r'transcript', href_raw, flags=re.I) and href_raw.lower().endswith('.pdf')):
+                    full = urllib.parse.urljoin(page_url, href_raw)
+                    if full in seen:
+                        continue
+                    seen.add(full)
+                    m_dt = re.search(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+20\d{2}\b', blk, flags=re.I)
+                    transcript_links.append({"url": full, "period": m_dt.group(0) if m_dt else ("Latest" if not transcript_links else "Prior Quarter")})
+                    if len(transcript_links) >= 2:
+                        break
             if len(transcript_links) >= 2:
                 break
-        if not transcript_links and matches:
-            for href in matches[:2]:
-                full = urllib.parse.urljoin(page_url, href.strip())
-                if full not in seen:
-                    seen.add(full)
-                    transcript_links.append({"url": full, "period": "Latest" if not transcript_links else "Prior Quarter"})
+
+        if not transcript_links:
+            for m_a in re.finditer(r'<a[^>]+href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>', html, flags=re.S | re.I):
+                href_raw, inner = m_a.group(1).strip(), re.sub(r'<[^>]+>', ' ', m_a.group(2)).strip()
+                if re.search(r'\btranscript\b', inner, flags=re.I):
+                    full = urllib.parse.urljoin(page_url, href_raw)
+                    if full not in seen:
+                        seen.add(full)
+                        transcript_links.append({"url": full, "period": "Latest" if not transcript_links else "Prior Quarter"})
+                        if len(transcript_links) >= 2:
+                            break
         if transcript_links:
             break
 
     if not transcript_links:
+        print(f"  [CONCALL] {symbol}: no Screener transcript links found (status={last_status})", flush=True)
         return None, None, []
 
     def dl_pdf(link_url):
-        try:
-            req = urllib.request.Request(link_url, headers=headers)
-            with urllib.request.urlopen(req, timeout=18) as resp:
-                data = resp.read(12 * 1024 * 1024 + 1)
-                if len(data) > 12 * 1024 * 1024:
+        pdf_headers = dict(base_headers)
+        pdf_headers["Accept"] = "application/pdf,*/*;q=0.8"
+        if "bseindia" in link_url.lower():
+            pdf_headers["Referer"] = "https://www.bseindia.com/"
+        elif "nseindia" in link_url.lower():
+            pdf_headers["Referer"] = "https://www.nseindia.com/"
+        else:
+            pdf_headers["Referer"] = "https://www.screener.in/"
+        for attempt in range(2):
+            try:
+                r = sess.get(link_url, headers=pdf_headers, timeout=20, allow_redirects=True)
+                if r.status_code != 200:
+                    print(f"  [CONCALL] {symbol}: PDF HTTP {r.status_code} ({link_url[:70]})", flush=True)
+                    if attempt == 0 and r.status_code in (429, 503):
+                        time.sleep(1.5)
+                        continue
                     return ""
-                if data[:4] == b"%PDF":
-                    return _extract_pdf_text(data)
-                # Some links redirect to HTML pages — skip raw HTML noise
+                data = r.content
+                if len(data) > 15 * 1024 * 1024:
+                    print(f"  [CONCALL] {symbol}: PDF too large ({len(data)//1024}KB)", flush=True)
+                    return ""
+                if b"%PDF" in data[:1024]:
+                    txt = _extract_pdf_text(data)
+                    print(f"  [CONCALL] {symbol}: PDF {len(data)//1024}KB -> {len(txt)} chars extracted", flush=True)
+                    return txt
+                print(f"  [CONCALL] {symbol}: non-PDF response ({r.headers.get('content-type', '')[:30]})", flush=True)
                 return ""
-        except Exception:
-            return ""
+            except Exception as e:
+                if attempt == 1:
+                    print(f"  [CONCALL] {symbol}: PDF download error ({str(e)[:60]})", flush=True)
+                else:
+                    time.sleep(1.0)
+        return ""
 
     latest_txt = dl_pdf(transcript_links[0]["url"])
     prev_txt = dl_pdf(transcript_links[1]["url"]) if len(transcript_links) >= 2 and latest_txt else ""
