@@ -1,5 +1,5 @@
 {
-  "updatedAtIST": "29-Dec-2026 10:49 IST",
+  "updatedAtIST": "29-Dec-2026 10:55 IST",
   "scoringModel": "Growth+Delta 35% | CashFlow 25% | BalanceSheet/ROE 20% | Valuation/PEG 20%",
   "source": "GitHub Actions Fundamental Refresh (yfinance .NS Multi-Year Statements + Governance/Profile)",
   "count": 50,
@@ -8,10 +8,10 @@
       "symbol": "RELIANCE",
       "company": "Reliance Industries",
       "sector": "Energy",
-      "mcapCr": 1653000.0,
-      "ltp": 1221.5,
-      "pe": 20.16,
-      "forwardPe": 16.66,
+      "mcapCr": 1652458.0,
+      "ltp": 1221.1,
+      "pe": 20.12,
+      "forwardPe": 16.55,
       "pb": 1.75,
       "evEbitda": 11.21,
       "roe": 8.76,
@@ -43,9 +43,9 @@
         "revAccelDelta": 3.28
       },
       "isFinancial": false,
-      "estBear": 1514.7,
-      "estBase": 1851.79,
-      "estBull": 1930.0,
+      "estBear": 1514.2,
+      "estBase": 1851.19,
+      "estBull": 1929.3,
       "estUpsidePct": 51.6,
       "profile": {
         "industry": "Oil & Gas Refining & Marketing",
@@ -284,7 +284,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/RELIANCE/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=RELIANCE",
         "highlights": [
@@ -317,9 +317,9 @@
             "tone": "Positive"
           },
           {
-            "title": "Lupin releases Q1FY27 earnings call transcript after record results - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNaUU1Tk13S2JKWDBpNWxwWUVtQUVKNndRRnJ1NW5FWDFwSWJSTGlfaDRDamVTNWZSdHVGQXBzV3BUSXljNVFsa2o5V0ZCR3kwZ2VoN2Q3LVJCTVpfcWpYN3o5VW5uUGUyNnRPQnY1NG1pQlh1Y3RFZGJ1TTR4YklxT3M3TDlhalR3NkN6Sld1Sk1YdmtMOFBPNE9zNWtzRkhjRWdRLWVadExSS0I0Qm9N?oc=5",
-            "pubDate": "Thu, 06 Aug 2026",
+            "title": "Cochin Shipyard Q1FY27 Results: Investor call recording uploaded - scanx.trade",
+            "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQc2ZhcU1rcEppZXNkTFhLR2Zmb2dqeEJlMUU0cEtiblRsbThPRjNHWDljQm5FRndHc0hYTjFlcmFGRGZjVHVrSVNKMnpQWFZVQUhpMXplQy1JcXJqX0UxRXBYczZNbHJ4ODJNZ0pvNEY4TEZ3VWlSOEN0MU5JczJXZ3FIa3VtU014cWNlaVZIX0pocWlzTnJQVXNiM0JBY3U3QUw1WXFJRUFLSm9tQWYwdWU3bEpmcXNraWk5Ng?oc=5",
+            "pubDate": "Thu, 10 Sep 2026",
             "tag": "Guidance",
             "tone": "Positive"
           },
@@ -354,10 +354,10 @@
       "symbol": "HDFCBANK",
       "company": "HDFC Bank",
       "sector": "Banking",
-      "mcapCr": 1320510.0,
-      "ltp": 855.45,
-      "pe": 18.7,
-      "forwardPe": 13.93,
+      "mcapCr": 1321359.0,
+      "ltp": 856.0,
+      "pe": 18.71,
+      "forwardPe": 13.94,
       "pb": 2.17,
       "evEbitda": null,
       "roe": 11.0,
@@ -389,9 +389,9 @@
         "revAccelDelta": -22.22
       },
       "isFinancial": true,
-      "estBear": 701.5,
-      "estBase": 879.4,
-      "estBull": 992.3,
+      "estBear": 701.9,
+      "estBase": 879.97,
+      "estBull": 993.0,
       "estUpsidePct": 2.8,
       "profile": {
         "industry": "Banks - Regional",
@@ -557,7 +557,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/HDFCBANK/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=HDFCBANK",
         "highlights": [
@@ -627,10 +627,10 @@
       "symbol": "JPL",
       "company": "Jio Platforms",
       "sector": "Telecom",
-      "mcapCr": 1262374.0,
-      "ltp": 1370.8,
-      "pe": 39.79,
-      "forwardPe": 26.99,
+      "mcapCr": 1261914.0,
+      "ltp": 1370.3,
+      "pe": 39.78,
+      "forwardPe": 26.98,
       "pb": 3.48,
       "evEbitda": 18.53,
       "roe": null,
@@ -662,9 +662,9 @@
         "revAccelDelta": -1.23
       },
       "isFinancial": false,
-      "estBear": 1322.8,
-      "estBase": 1637.01,
-      "estBull": 1788.9,
+      "estBear": 1322.3,
+      "estBase": 1636.41,
+      "estBull": 1788.2,
       "estUpsidePct": 19.42,
       "profile": {
         "industry": "Software - Infrastructure",
@@ -857,7 +857,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/JPL/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=JPL",
         "highlights": [
@@ -927,10 +927,10 @@
       "symbol": "BHARTIARTL",
       "company": "Bharti Airtel",
       "sector": "Telecom",
-      "mcapCr": 1214820.0,
-      "ltp": 1947.0,
-      "pe": 39.02,
-      "forwardPe": 23.45,
+      "mcapCr": 1213885.0,
+      "ltp": 1945.5,
+      "pe": 38.3,
+      "forwardPe": 23.43,
       "pb": 7.68,
       "evEbitda": 11.71,
       "roe": 21.39,
@@ -962,9 +962,9 @@
         "revAccelDelta": 7.08
       },
       "isFinancial": false,
-      "estBear": 1384.3,
-      "estBase": 1871.85,
-      "estBull": 2046.3,
+      "estBear": 1383.3,
+      "estBase": 1870.4,
+      "estBull": 2044.7,
       "estUpsidePct": -3.86,
       "profile": {
         "industry": "Telecom Services",
@@ -1208,7 +1208,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/BHARTIARTL/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=BHARTIARTL",
         "highlights": [
@@ -1278,10 +1278,10 @@
       "symbol": "ICICIBANK",
       "company": "ICICI Bank",
       "sector": "Banking",
-      "mcapCr": 1189089.0,
-      "ltp": 1654.4,
-      "pe": 20.32,
-      "forwardPe": 16.84,
+      "mcapCr": 1188370.0,
+      "ltp": 1653.4,
+      "pe": 20.3,
+      "forwardPe": 16.83,
       "pb": 3.04,
       "evEbitda": null,
       "roe": 16.49,
@@ -1313,9 +1313,9 @@
         "revAccelDelta": -8.98
       },
       "isFinancial": true,
-      "estBear": 1482.3,
-      "estBase": 1907.19,
-      "estBull": 2044.8,
+      "estBear": 1481.4,
+      "estBase": 1906.04,
+      "estBull": 2043.6,
       "estUpsidePct": 15.28,
       "profile": {
         "industry": "Banks - Regional",
@@ -1513,7 +1513,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/ICICIBANK/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=ICICIBANK",
         "highlights": [
@@ -1583,10 +1583,10 @@
       "symbol": "SBIN",
       "company": "State Bank of India",
       "sector": "Banking",
-      "mcapCr": 1005860.0,
-      "ltp": 1089.7,
-      "pe": 11.12,
-      "forwardPe": 10.26,
+      "mcapCr": 1005122.0,
+      "ltp": 1088.9,
+      "pe": 11.11,
+      "forwardPe": 10.25,
       "pb": 1.5,
       "evEbitda": null,
       "roe": 14.67,
@@ -1618,9 +1618,9 @@
         "revAccelDelta": -4.8
       },
       "isFinancial": true,
-      "estBear": 1021.0,
-      "estBase": 1249.01,
-      "estBull": 1391.5,
+      "estBear": 1020.3,
+      "estBase": 1248.1,
+      "estBull": 1390.5,
       "estUpsidePct": 14.62,
       "profile": {
         "industry": "Banks - Regional",
@@ -1831,7 +1831,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/SBIN/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=SBIN",
         "highlights": [
@@ -1857,16 +1857,16 @@
             "tone": "Positive"
           },
           {
-            "title": "SBI Q1 Results Today: Time, Earnings Call, Dividend, What To Watch, Share Price - NDTV Profit",
-            "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNR2VlYlkwV3E1V3VQejBhMTJkMXdmdzlXWklPWTZfaG5fMmh6eTFyaTl4dW9vS0ViZGEtZHBPWHFzdG9JbVhvWmRXOVYzUThBT2lFQmlpY25QeklySTh5clA5MGZxWnk0akhMaWw2ckgxMWtuZnZiLU1jcUl3VF9VLWEtT2dYSW05T3A2eEFWU3MwSkh3dGhrOTRuLWI0NFdfREhRNHFGWdIBrwFBVV95cUxNUkVlREhTN0F6OXpSSWRmUnhoaC1yOElYRGFRaGtLZERicEliZUlfLXE5M2h2VmRKOXZHNUowamxjN2g4bVd5cHNvX1VTSzUxUHhhOWRFZzdnd2Z6Z01HcHdnV3I3amtYeWk0bFZvMmQ5dlNNdm1hU3RMYlI1aUI1WWE1VTRkbkU3cDhubmcyUnpUUEVPVTFjMV8yWUQ5TzJGQWF0Wl9ueFRWTHVpYUNr?oc=5",
-            "pubDate": "Fri, 07 Aug 2026",
+            "title": "State Bank of India Q2 Earnings Set Focus With 13% NII Estimate - Multibagg AI",
+            "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNjJ4ZmxIQTZSNXVLbHZDTGdiX0M5WWl2a0F4N1VNemRTUXpPdG1rLXQyVjVjejBRZGwzOW9KTWpGODMxNjBYVGMzdTNqNFB4bXpfaU5UaUNHLUhpUUc3UFNxRmFQdFZVYWU0S0RKQ0dJMkpiR1V0aUM4amhZMktXMnB6d1hxTXVHa0NzQzFiY3NuWkdtbnBhWlFDV2xNMFBpY2N2T3pR?oc=5",
+            "pubDate": "Tue, 03 Nov 2026",
             "tag": "Growth & Results",
             "tone": "Neutral"
           },
           {
-            "title": "State Bank of India Q2 Earnings Set Focus With 13% NII Estimate - Multibagg AI",
-            "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNjJ4ZmxIQTZSNXVLbHZDTGdiX0M5WWl2a0F4N1VNemRTUXpPdG1rLXQyVjVjejBRZGwzOW9KTWpGODMxNjBYVGMzdTNqNFB4bXpfaU5UaUNHLUhpUUc3UFNxRmFQdFZVYWU0S0RKQ0dJMkpiR1V0aUM4amhZMktXMnB6d1hxTXVHa0NzQzFiY3NuWkdtbnBhWlFDV2xNMFBpY2N2T3pR?oc=5",
-            "pubDate": "Tue, 03 Nov 2026",
+            "title": "SBI Q1 Results Today: Time, Earnings Call, Dividend, What To Watch, Share Price - NDTV Profit",
+            "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNR2VlYlkwV3E1V3VQejBhMTJkMXdmdzlXWklPWTZfaG5fMmh6eTFyaTl4dW9vS0ViZGEtZHBPWHFzdG9JbVhvWmRXOVYzUThBT2lFQmlpY25QeklySTh5clA5MGZxWnk0akhMaWw2ckgxMWtuZnZiLU1jcUl3VF9VLWEtT2dYSW05T3A2eEFWU3MwSkh3dGhrOTRuLWI0NFdfREhRNHFGWdIBrwFBVV95cUxNUkVlREhTN0F6OXpSSWRmUnhoaC1yOElYRGFRaGtLZERicEliZUlfLXE5M2h2VmRKOXZHNUowamxjN2g4bVd5cHNvX1VTSzUxUHhhOWRFZzdnd2Z6Z01HcHdnV3I3amtYeWk0bFZvMmQ5dlNNdm1hU3RMYlI1aUI1WWE1VTRkbkU3cDhubmcyUnpUUEVPVTFjMV8yWUQ5TzJGQWF0Wl9ueFRWTHVpYUNr?oc=5",
+            "pubDate": "Fri, 07 Aug 2026",
             "tag": "Growth & Results",
             "tone": "Neutral"
           },
@@ -1878,18 +1878,18 @@
             "tone": "Neutral"
           },
           {
-            "title": "SBI shares trade higher ahead of Q1 FY27 earnings; key focus on NII and loan growth - Upstox",
-            "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPVkVfWFI2SXZwNi1jUHhLQzQ0NzdnbzhKSi03T1pzNHlCbnVtejdLdl8tWWpuSmtWRUp3bVZTTnI4UThGODBXOGMzdWdxNlUzS1ZiMk55bmtLVWRyQjE5SlU2WGdZVVJsbDAxeGlDZHBpbjBmdHJMdGwwaEhSdFpvTzRpenNjbEwwZDNPZmFNamdQaGc2ajFFd0JzZDRwOEpobkZvWkFFNWVWWW1VMGJLcDQ0c19FSW5aeEE4VkZNZ0tYeEpKcVhNWEpnZHpUbTdRNnB2ekZOM0g?oc=5",
-            "pubDate": "Thu, 06 Aug 2026",
-            "tag": "Guidance",
-            "tone": "Positive"
-          },
-          {
             "title": "SBI Q2 results 2026 today schedule, preview, expectations | Should you buy ahead of earnings announcement? - Livemint",
             "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNNV80anU5Y0l1Tlg1UUYxc1FvRHBFdW5lVDItZVZqc3VqSnpaY0gtQTJjUUd1SXM3X2trUFpCREY2SEgzeEwwRE9USWlNbTlDcDJKSlRtZUtoM1FSekhVQTZYNWRUSEo0aVVrdlJFYWpDcnhkNHNyLWpvX1FHcU0yRkg3c3hXSlVuOW9Selg5WkQ1U1ZQeGtfUHl3M3AyN05ock1hdHNWYmJNY1Zrc1ZvdFc4UEZvQ29ydngzdm9lamdlUTZyb3VaaEpjdG83dlcxdjNMd0pNTXFpRmNkTUZoMnNhVzEyLTdwcFg1X0FhbkwwX3VJY003SzNYcVRYSlF60gGGAkFVX3lxTFBRNTBDTjN2eEVXdjlzb1R6LWNhc1lRZWFJcGQ1WF9PLTduT3lscGtZVEhMc2JzdUpPZElheVBCN1piUDRjbDV2WnVDdXYzRWV2RW9JUzMwT2ZXVGEyYWREd0JTNEdKNEE4NWszdjVfVGVTUkEzekprZlIzY0lva0VBYUNNd1VSTk1aVU9ldWdZMGMxYlBhWTFGdmFuTmNWNzJFNmhkRzFzbmRQeEJMeVlWaWdKcUJyTFlCb0tPRE5QdzZSVVpfZHRoNE1BbE9MUWJ5QnFMOVFqZFhtNWtiT2JVcEdHOGc3bEhrNmVIcXhqUTJZWmpoMGVlcHRZWkFrZXllUVVCS2c?oc=5",
             "pubDate": "Tue, 03 Nov 2026",
             "tag": "Growth & Results",
             "tone": "Neutral"
+          },
+          {
+            "title": "SBI shares trade higher ahead of Q1 FY27 earnings; key focus on NII and loan growth - Upstox",
+            "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPVkVfWFI2SXZwNi1jUHhLQzQ0NzdnbzhKSi03T1pzNHlCbnVtejdLdl8tWWpuSmtWRUp3bVZTTnI4UThGODBXOGMzdWdxNlUzS1ZiMk55bmtLVWRyQjE5SlU2WGdZVVJsbDAxeGlDZHBpbjBmdHJMdGwwaEhSdFpvTzRpenNjbEwwZDNPZmFNamdQaGc2ajFFd0JzZDRwOEpobkZvWkFFNWVWWW1VMGJLcDQ0c19FSW5aeEE4VkZNZ0tYeEpKcVhNWEpnZHpUbTdRNnB2ekZOM0g?oc=5",
+            "pubDate": "Thu, 06 Aug 2026",
+            "tag": "Guidance",
+            "tone": "Positive"
           }
         ]
       },
@@ -1901,10 +1901,10 @@
       "symbol": "TCS",
       "company": "Tata Consultancy Services",
       "sector": "IT",
-      "mcapCr": 901627.0,
-      "ltp": 2492.0,
-      "pe": 17.47,
-      "forwardPe": 15.57,
+      "mcapCr": null,
+      "ltp": 2491.5,
+      "pe": 17.46,
+      "forwardPe": 15.56,
       "pb": 7.58,
       "evEbitda": 11.86,
       "roe": 45.57,
@@ -1915,11 +1915,11 @@
       "divYield": 1.93,
       "cfoPatRatio": 1.06,
       "fcfMargin": 17.96,
-      "fcfYield": 5.32,
-      "fundamentalScore": 60.9,
+      "fcfYield": null,
+      "fundamentalScore": 57.9,
       "scoreBreakdown": {
         "growthDelta": 6.0,
-        "cashFlow": 25.0,
+        "cashFlow": 22.0,
         "balanceSheet": 20.0,
         "valuation": 2.5,
         "quarterlyMomentum": 2.0,
@@ -1936,9 +1936,9 @@
         "revAccelDelta": -1.22
       },
       "isFinancial": false,
-      "estBear": 1886.4,
-      "estBase": 2455.62,
-      "estBull": 2733.7,
+      "estBear": 1886.1,
+      "estBase": 2455.12,
+      "estBull": 2733.2,
       "estUpsidePct": -1.46,
       "profile": {
         "industry": "Information Technology Services",
@@ -2182,7 +2182,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/TCS/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=TCS",
         "highlights": [
@@ -2191,6 +2191,13 @@
             "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNRFFKcUJMTXA2NVVJUWIwbzB5UkwxVkJ0eHRpTGsxaGNHN0Q1MXdqemVwcm9HMng2eFZDVldhbGRmbF9qLWdvbEZKZVRHbm01TDNfWHZEMEh4TVlsQ0Q3cDNKTU9QclBjbDNtN2swS2drYVZ0Q1l5UDAxNTEta1QzbnNDQ1hGNDVJbjctNGVTZlVSdEtzM0diX19fdXd6OUsyWkVHVnhMcG5QMEpGaTJJS3V2Zmpqb3dqbTZQanF1RWxzdWZmc2xhWWc1bmdnc0VKbDJzSXZIQQ?oc=5",
             "pubDate": "Thu, 08 Oct 2026",
             "tag": "Growth & Results",
+            "tone": "Positive"
+          },
+          {
+            "title": "10 Biggest Takeaways From TCS Q2 Results, Earnings Call: AI, Margins, Growth And What's Next - NDTV Profit",
+            "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOX0dMWDhvSkllZkc4TVVwSE02SWhzLV9hNzhpeU5kMm9TTHhrUFIta2JMOW1HeUctekt6QVhlZnFubzdWV25HaU5rTGIwVThsRDJUWThsVG5LN3BGaW9CaEE2S1padTEybHFFRkt2dDJUWVpySkFjYllxRUFRQ291OE9pTUtEZjFlMWdEZ3VIOVZRVTB1MzJQVU1KRGVhNFd3Nks2RDFodmZUVGhPaDlaS0lQVV95ZjhwMnlWcXFVNVVxaU1IN1FBR3hGbVJnSzUzd3o1X1hCOHpCWFJUX0t1Q1FKSzFjX0M2QVVkbVlHbU5kMzFK0gH8AUFVX3lxTE96ZTVMV0Vyd2JyNEZ3bmN3UFpvTEM1Si1DbS1OT1FjNFhrZzhmcVAxcGJURlBKcDBQN3Q4VFFaOUZJLWg4UmJ1dmIxN0hnQk9DU2tySDJSTlhzSEtNR0ItUmdqUzdtd3Z4aVZKUE44RjBvRFlZTzd1UW9EU0kyNkcwajk3ZEl4MWN3M3VXZjFlbnV5VlBPV3cwTlhBNDBQcWZmVldkZVQ2bkdBQ2Q5RTRYQzNoeW13M3RkMktEQnhjbTd0c1o3dUM5LTR3SkdlblNKTmJpMTZobjRWakxmVThuV2FwVWRvc0tkWmxwVElGdi14QWJnQy1oMTVENA?oc=5",
+            "pubDate": "Fri, 09 Oct 2026",
+            "tag": "Margins",
             "tone": "Positive"
           },
           {
@@ -2222,13 +2229,6 @@
             "tone": "Cautious"
           },
           {
-            "title": "KEC International releases Q1FY27 earnings call transcript for stakeholder review - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQbjRRaVQyelJUelc5Q3VNNjJ1Y3JhNUY1ZTZ3eER3bFZINUFQZjRqNDhTSXpoNTEzYkFxbzdmaXNEUjJMdjdSeUxLUGw3WnozRDVwUUdkUTVSeURRUDh5ZWxRRllCQnJFZHJBc0UxZDE2MEtWVEFaSFAyY0lvalZsWms3dklUeXY1ZUh0ejR3OEJhVEMzM245c1NFb2RiVkhBUVRRRzlzSUxLS0Zfc29rNUd0MXQxZloyTm0wMVp2cW00cFk?oc=5",
-            "pubDate": "Fri, 14 Aug 2026",
-            "tag": "Guidance",
-            "tone": "Neutral"
-          },
-          {
             "title": "HCL Tech Q1 FY27 Results Today: Dividend, FY27 Guidance, Deal Wins In Focus - Kotak Neo",
             "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTVYxTTdwc3dsOFZIdkN3R01SOWswQk44OS1aaEJ4YVhSRks1OGdfVzRSVXFrc0FDcUpiRFQzMVowM3BkNldnd1lrRXR1X3dNbUVsQXE2UEhPaE5RMEw1ZzNXd3ZxNVpZb3ZMb3dvbzRzNDZMMlFvTklud0lReF82aGRPZEhUYjhnVm9hV2h6bFcyaGtrZDFXSmItcEw0cmtuLXdBY2FTUkkybUxiR3FXMFB3TGo3Zkdy?oc=5",
             "pubDate": "Mon, 13 Jul 2026",
@@ -2236,15 +2236,15 @@
             "tone": "Positive"
           },
           {
-            "title": "10 Biggest Takeaways From TCS Q2 Results, Earnings Call: AI, Margins, Growth And What's Next - NDTV Profit",
-            "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOX0dMWDhvSkllZkc4TVVwSE02SWhzLV9hNzhpeU5kMm9TTHhrUFIta2JMOW1HeUctekt6QVhlZnFubzdWV25HaU5rTGIwVThsRDJUWThsVG5LN3BGaW9CaEE2S1padTEybHFFRkt2dDJUWVpySkFjYllxRUFRQ291OE9pTUtEZjFlMWdEZ3VIOVZRVTB1MzJQVU1KRGVhNFd3Nks2RDFodmZUVGhPaDlaS0lQVV95ZjhwMnlWcXFVNVVxaU1IN1FBR3hGbVJnSzUzd3o1X1hCOHpCWFJUX0t1Q1FKSzFjX0M2QVVkbVlHbU5kMzFK0gH8AUFVX3lxTE96ZTVMV0Vyd2JyNEZ3bmN3UFpvTEM1Si1DbS1OT1FjNFhrZzhmcVAxcGJURlBKcDBQN3Q4VFFaOUZJLWg4UmJ1dmIxN0hnQk9DU2tySDJSTlhzSEtNR0ItUmdqUzdtd3Z4aVZKUE44RjBvRFlZTzd1UW9EU0kyNkcwajk3ZEl4MWN3M3VXZjFlbnV5VlBPV3cwTlhBNDBQcWZmVldkZVQ2bkdBQ2Q5RTRYQzNoeW13M3RkMktEQnhjbTd0c1o3dUM5LTR3SkdlblNKTmJpMTZobjRWakxmVThuV2FwVWRvc0tkWmxwVElGdi14QWJnQy1oMTVENA?oc=5",
-            "pubDate": "Fri, 09 Oct 2026",
+            "title": "TCS Q1 results today: AI Strategy, Dividend, Margins \u2014 Key things to watch from IT major's earnings - Livemint",
+            "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQYWI5R2JmR3ZvbWNIejZsc1BWaEhFeXBuTDhRSFlna1JuaDczYTFfSDJCb0ZrMjJGdjk3bzVCb2haSGJIMEppQ2JvQVIyRkNoLVk1TkN1cDF5eGZja1RxS2xQdWZrel8yZlBaUFM4MUI3cTFUT0hxdFU3WHV0WkhWa2p1dDROdWNYcTZoSWxJT18tY3Q3TzJ2RWVCZEdwak1oSHAwODYyUDM2Mm0wSnR6MWNYcFdla1ZabjBFTW0zcG4tYzVUbEN3VGxvZTRBN21nVW5BVUZyUW9pc2dGQkJocGY3WXR4ZmVqcC1SNENzcUdXc0U2c2xvbDdENNIBgAJBVV95cUxQMjB6eW1zWGozaVBLR3d2SVJUbjlCeFRpNnRNVjVBUzA0SUpCd3J2T1VVVUIzdGFZQkswb0RlaE1RdzAxWEZZaWxpU21LbTQyVTh0U3FRaFNwU3JHeTBBYUtrcFozdEdXN1k3WTlkdXZHeHVra1ozN1V6YjB5d2k2RUlwZW9uTVFhU2tPS2pKTzZHSXl5dTIzcW5idUpqX2VPZHVDYWpVeWFCZHF1N3M5YzNTU1RxNEh4cWVJc0UwTmxGSWhzT0hXZ2g0YndleHowS05USEFFWXNaX1hQZDJCZC1pTVNKZlc0OFpTOFJ4VW1RWFBfUVd6QW92bnNtRVdq?oc=5",
+            "pubDate": "Thu, 09 Jul 2026",
             "tag": "Margins",
-            "tone": "Positive"
+            "tone": "Neutral"
           }
         ]
       },
-      "baseScoreAnnual": 53.5,
+      "baseScoreAnnual": 50.5,
       "baseUpsidePctAnnual": -6.3,
       "synced": true
     },
@@ -2252,11 +2252,11 @@
       "symbol": "BAJFINANCE",
       "company": "Bajaj Finance",
       "sector": "NBFC",
-      "mcapCr": 688756.0,
-      "ltp": 1086.7,
-      "pe": 31.24,
-      "forwardPe": 21.5,
-      "pb": 5.49,
+      "mcapCr": 687995.0,
+      "ltp": 1085.5,
+      "pe": 31.21,
+      "forwardPe": 21.48,
+      "pb": 5.48,
       "evEbitda": null,
       "roe": 19.03,
       "debtEq": 3.42,
@@ -2266,7 +2266,7 @@
       "divYield": 0.5,
       "cfoPatRatio": -3.46,
       "fcfMargin": -81.42,
-      "fcfYield": -9.69,
+      "fcfYield": -9.7,
       "fundamentalScore": 82.6,
       "scoreBreakdown": {
         "growthDelta": 17.5,
@@ -2287,9 +2287,9 @@
         "revAccelDelta": -6.41
       },
       "isFinancial": true,
-      "estBear": 1117.1,
-      "estBase": 1404.02,
-      "estBull": 1486.6,
+      "estBear": 1115.9,
+      "estBase": 1402.47,
+      "estBull": 1485.0,
       "estUpsidePct": 29.2,
       "profile": {
         "industry": "Credit Services",
@@ -2487,7 +2487,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/BAJFINANCE/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=BAJFINANCE",
         "highlights": [
@@ -2557,10 +2557,10 @@
       "symbol": "LT",
       "company": "Larsen & Toubro",
       "sector": "Capital Goods",
-      "mcapCr": 577898.0,
-      "ltp": 4200.1,
-      "pe": 32.35,
-      "forwardPe": 23.29,
+      "mcapCr": 577238.0,
+      "ltp": 4195.3,
+      "pe": 32.32,
+      "forwardPe": 23.26,
       "pb": 5.11,
       "evEbitda": 18.03,
       "roe": 17.88,
@@ -2571,7 +2571,7 @@
       "divYield": 0.9,
       "cfoPatRatio": 1.04,
       "fcfMargin": 4.17,
-      "fcfYield": 2.06,
+      "fcfYield": 2.07,
       "fundamentalScore": 60.0,
       "scoreBreakdown": {
         "growthDelta": 10.0,
@@ -2592,9 +2592,9 @@
         "revAccelDelta": -4.17
       },
       "isFinancial": false,
-      "estBear": 3603.7,
-      "estBase": 4695.71,
-      "estBull": 5031.7,
+      "estBear": 3599.6,
+      "estBase": 4690.35,
+      "estBull": 5026.0,
       "estUpsidePct": 11.8,
       "profile": {
         "industry": "Engineering & Construction",
@@ -2837,7 +2837,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/LT/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=LT",
         "highlights": [
@@ -2856,18 +2856,18 @@
             "tone": "Positive"
           },
           {
-            "title": "Q1 Results This Week: BEL, L&T, Bajaj Finance, Sun Pharma, Maruti Suzuki Earnings Calendar - Kotak Neo",
-            "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdm1HSHRfcVBHVkJNQWN2TFU1QzR1cXU4TnpXcXZ2Ylc0em5RS3M5YnlmSFNlVmtrMXFqY1FOUjZ1TkxkQXdhZzRXdUlMdWNBLVlqWE9ic2Y3OGpPMzNVY1RWX0x5MURBSUVFTW1ZeWExNEoyeXJpaWw3R3daVXh4YnVUMTNXRG93WEpFQ3p2UmUxMkRPNVBKMU9tUWItaDF6dkROMXNWYllRZDVpZmRQN1JWTEJZaGR5M1AxZ2QxZw?oc=5",
-            "pubDate": "Mon, 27 Jul 2026",
-            "tag": "Growth & Results",
-            "tone": "Neutral"
-          },
-          {
             "title": "India's L&T maintains FY27 outlook on strong order inflows despite geopolitical headwinds - Reuters",
             "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZTNpUUd3YnV4S21iNHptZlFBTjFyVThDeHlIVGEtWlJwVWlvdkZqTUhlejI5T2plQWJXUEtob2kzaE4yU1dvTVBVazZyWVVYcmxGbWx1R3NCWjZMeHhTRTd1VzVubk5SOGd4dGswczR5OGlQM01fejBXeGJhamNfNGJ0SkRLOV9JRlBJWGxNNkpqdFRPM2lKaDVfS1A0WnBPa3gtZUdwWWpwU3FvdlhB?oc=5",
             "pubDate": "Tue, 28 Jul 2026",
             "tag": "Guidance",
             "tone": "Positive"
+          },
+          {
+            "title": "Q1 Results This Week: BEL, L&T, Bajaj Finance, Sun Pharma, Maruti Suzuki Earnings Calendar - Kotak Neo",
+            "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdm1HSHRfcVBHVkJNQWN2TFU1QzR1cXU4TnpXcXZ2Ylc0em5RS3M5YnlmSFNlVmtrMXFqY1FOUjZ1TkxkQXdhZzRXdUlMdWNBLVlqWE9ic2Y3OGpPMzNVY1RWX0x5MURBSUVFTW1ZeWExNEoyeXJpaWw3R3daVXh4YnVUMTNXRG93WEpFQ3p2UmUxMkRPNVBKMU9tUWItaDF6dkROMXNWYllRZDVpZmRQN1JWTEJZaGR5M1AxZ2QxZw?oc=5",
+            "pubDate": "Mon, 27 Jul 2026",
+            "tag": "Growth & Results",
+            "tone": "Neutral"
           },
           {
             "title": "L&T's Mega Quarter: Highest-Ever Q2 Inflows Drives Order Book To Record Rs 8.5 Lakh Crore; Guidance Intact - NDTV Profit",
@@ -3188,7 +3188,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/SUNPHARMA/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=SUNPHARMA",
         "highlights": [
@@ -3258,10 +3258,10 @@
       "symbol": "KOTAKBANK",
       "company": "Kotak Mahindra Bank",
       "sector": "Banking",
-      "mcapCr": 515171.0,
-      "ltp": 517.75,
-      "pe": 23.99,
-      "forwardPe": 20.92,
+      "mcapCr": 514972.0,
+      "ltp": 517.55,
+      "pe": 23.98,
+      "forwardPe": 20.91,
       "pb": 2.64,
       "evEbitda": null,
       "roe": 11.83,
@@ -3272,7 +3272,7 @@
       "divYield": 13.0,
       "cfoPatRatio": 2.16,
       "fcfMargin": 60.77,
-      "fcfYield": 7.89,
+      "fcfYield": 7.9,
       "fundamentalScore": 35.1,
       "scoreBreakdown": {
         "growthDelta": 0.0,
@@ -3293,9 +3293,9 @@
         "revAccelDelta": -15.01
       },
       "isFinancial": true,
-      "estBear": 394.5,
-      "estBase": 507.81,
-      "estBull": 570.6,
+      "estBear": 394.4,
+      "estBase": 507.61,
+      "estBull": 570.3,
       "estUpsidePct": -1.92,
       "profile": {
         "industry": "Banks - Regional",
@@ -3508,7 +3508,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/KOTAKBANK/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=KOTAKBANK",
         "highlights": [
@@ -3578,8 +3578,8 @@
       "symbol": "LICI",
       "company": "LIC of India",
       "sector": "Insurance",
-      "mcapCr": 254265.0,
-      "ltp": 402.0,
+      "mcapCr": 508593.0,
+      "ltp": 402.05,
       "pe": 8.19,
       "forwardPe": 6.84,
       "pb": 3.01,
@@ -3592,7 +3592,7 @@
       "divYield": 2.49,
       "cfoPatRatio": null,
       "fcfMargin": -2.82,
-      "fcfYield": -10.75,
+      "fcfYield": -5.37,
       "fundamentalScore": 86.1,
       "scoreBreakdown": {
         "growthDelta": 17.0,
@@ -3613,9 +3613,9 @@
         "revAccelDelta": 1.46
       },
       "isFinancial": true,
-      "estBear": 424.9,
-      "estBase": 524.29,
-      "estBull": 561.6,
+      "estBear": 425.0,
+      "estBase": 524.35,
+      "estBull": 561.7,
       "estUpsidePct": 30.42,
       "profile": {
         "industry": "Insurance - Life",
@@ -3805,7 +3805,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/LICI/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=LICI",
         "highlights": [
@@ -3875,11 +3875,11 @@
       "symbol": "HINDUNILVR",
       "company": "Hindustan Unilever",
       "sector": "FMCG",
-      "mcapCr": 502296.0,
-      "ltp": 2137.8,
-      "pe": 47.46,
-      "forwardPe": 40.03,
-      "pb": 10.29,
+      "mcapCr": 501356.0,
+      "ltp": 2133.8,
+      "pe": 47.38,
+      "forwardPe": 39.99,
+      "pb": 10.27,
       "evEbitda": 32.96,
       "roe": 21.56,
       "debtEq": 0.03,
@@ -3910,9 +3910,9 @@
         "revAccelDelta": 3.02
       },
       "isFinancial": false,
-      "estBear": 2398.6,
-      "estBase": 2880.9,
-      "estBull": 3125.5,
+      "estBear": 2394.1,
+      "estBase": 2875.51,
+      "estBull": 3119.6,
       "estUpsidePct": 34.76,
       "profile": {
         "industry": "Household & Personal Products",
@@ -4151,7 +4151,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/HINDUNILVR/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=HINDUNILVR",
         "highlights": [
@@ -4221,10 +4221,10 @@
       "symbol": "INFY",
       "company": "Infosys",
       "sector": "IT",
-      "mcapCr": 439740.0,
-      "ltp": 1085.6,
-      "pe": 14.46,
-      "forwardPe": 13.65,
+      "mcapCr": 439416.0,
+      "ltp": 1084.8,
+      "pe": 14.44,
+      "forwardPe": 13.62,
       "pb": 4.51,
       "evEbitda": 903.48,
       "roe": 29.95,
@@ -4236,14 +4236,14 @@
       "cfoPatRatio": 1.22,
       "fcfMargin": 18.52,
       "fcfYield": 0.08,
-      "fundamentalScore": 64.2,
+      "fundamentalScore": 62.4,
       "scoreBreakdown": {
         "growthDelta": 9.5,
         "cashFlow": 22.0,
         "balanceSheet": 20.0,
         "valuation": 8.0,
         "quarterlyMomentum": 0.5,
-        "concallGuidance": 4.2
+        "concallGuidance": 2.4
       },
       "growthMetrics": {
         "revCagr": 3.44,
@@ -4256,10 +4256,10 @@
         "revAccelDelta": 1.13
       },
       "isFinancial": false,
-      "estBear": 927.1,
-      "estBase": 1154.21,
-      "estBull": 1296.2,
-      "estUpsidePct": 6.32,
+      "estBear": 926.4,
+      "estBase": 1141.64,
+      "estBull": 1295.3,
+      "estUpsidePct": 5.24,
       "profile": {
         "industry": "Information Technology Services",
         "businessSummary": "Infosys Limited provides consulting, technology, outsourcing, and digital services worldwide. The company offers insight services, such as applied and generative AI, sustainability services, and Infosys Topaz, an AI-first set of services, solutions, and platforms; blockchain, Internet of Things, and engineering services; cybersecurity and quality engineering services; and enterprise agile DevOps, API economy and microservices, application modernization, and digital process automation. It also provides digital supply chain, Microsoft business application services, Microsoft cloud business, Oracle, SAP, service experience transformation, Salesforce, energy transition, network transformation services, infrastructure services, global capability center, and Infosys Cobalt, a suite of services, solutions, and platforms. In addition, the company offers experience services, including digital marketing, digital commerce, digital interactions, digital workplace services, digital experience, metaverse, and Infosys Aster, a marketing suite; and EdgeVerve, Infosys Finacle, Infosys Live Enterprise Suite, Infosys Cortex, Infosys Meridian, Panaya, Infosys Equinox, Infosys Topaz Fabric, Infosys Wingspan, Infosys Helix, and Infosys Polycloud platforms. It serves aerospace and defense, agriculture, automotive, chemical manufacturing, communication services, consumer packaged goods, education, engineering procurement and construction, financial services, oil and gas, private equity, professional services, public sector, healthcare, high technology, industrial manufacturing, information services and publishing, insurance, life sciences, logistics and distribution, media, entertainment, mining, retail, semiconductor, travel and hospitality, utilities, and waste management industries. The company was formerly known as Infosys Technologies Limited and changed its name to Infosys Limited in June 2011. Infosys Limited was incorporated in 1981 and is headquartered in Bengaluru, India.",
@@ -4491,7 +4491,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:55 IST",
         "screenerDocsUrl": "https://www.screener.in/company/INFY/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=INFY",
         "highlights": [
@@ -4508,13 +4508,6 @@
             "pubDate": "Wed, 21 Oct 2026",
             "tag": "Growth & Results",
             "tone": "Positive"
-          },
-          {
-            "title": "Earnings call transcript: Infosys Q2 2026 guidance cut weighs on shares - Investing.com",
-            "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOcTVNbTBGck1nazlyM29HRmdTZ0ktN3BCLS1yaWRJV1dzeFlrQzRnTVhEOGxlZk9YQmM2RGJaczVlbWRvSWtRcVlkTDFUNkc5T2lHMXJDX1pTLTF0SlJaNWZsdk5LY2tyYkdRUDZvakRZdUN3RVVKTms4bXJwUVN6ZUk1MFR1VW1LOWF3aloxaklCaWFsT2ZtdFJaMUNJdEFiZFJScVFtZ3lqTGZxM3Vjb1Nsc2E2cUNkaGs1cW9NcWdtbDJ1?oc=5",
-            "pubDate": "Fri, 23 Oct 2026",
-            "tag": "Guidance",
-            "tone": "Neutral"
           },
           {
             "title": "Infosys Q1 results: FY27 revenue growth guidance narrowed to 1.5%-3.0% in constant currency - Upstox",
@@ -4545,6 +4538,13 @@
             "tone": "Positive"
           },
           {
+            "title": "Infosys Q2FY27 Results: EPS $0.20 misses estimates; FY27 guidance cut - scanx.trade",
+            "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRWxFQ3B3RmwwWHFmcXBxaEpFWGpsaHEyYW1ycWRKMHVVa0xJb2VYRW5JVXNVeUJfR19GbEtKRWJyREVwZHFYNEF6UVQwVGk3b1FvaHVkcTlXdjVLTVBlUDY0cGo1Q0FFU19BcFVMc1FqS0JHT2c5ZjlsR0o4SThKQl9KNHZTR0Rneko0ajBRYTNvYmJ2cmVxaEVhYTBFbElKSVRkRUM5Z1dTSW5jeXlvOWtHYi1RenNFT25RRg?oc=5",
+            "pubDate": "Fri, 23 Oct 2026",
+            "tag": "Guidance",
+            "tone": "Cautious"
+          },
+          {
             "title": "Infosys share price: IT major jumps 4% ahead of its Q2 results, dividend 2026 announcement today: What to expect? - Livemint",
             "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPbHFVUTZ6X2VBbTYydVk5dk84X3I2S2ZQOVdJdnZUODF3Ui1VaHBWWmZHNHRlZmtqZ1NMVzNXUFlpRHR6Qkt1Z3hsbm5VTWIxdlBFb3k2WFRaU21Id3FwYy1MN01CVXB1blQtdC1TQ2xsRVFqbEd2b0xFMkRxV0NzU1hUd3hTWnNUY29IZ0FQakJhMXZqbGc2QnhFd0ZWd2NFM0I5ajRxd0UyeE9EN1l1M0pHeC1Jd2EzRDFJZmxCajUwQ0l2RkF0R1d1V2pmWUE0QjBHdW16NW5QMXlud1dOTlVqRFR6aEV4WHpPS1NmM3E0dkotY0t1aTk3SWxrY1I3bnU2clM0c2RtQdIBjwJBVV95cUxOd1d4UG9CUFdaM3l4UkdWVUVKXzhITWNpUEMwZTBUbGoxNGhtLTM3X21GOXROSXpTVkZ1S3Qwdm14YmdoMmJaY0ZTeXNlUWFiWUN5elktM1otZ2t4ZWVCSGd2VHNFNUhRUDJwQ0VzQzN6VkxSQmNVSXJYX05DSVNuWU1KeldGTWtDVzEzWjV0Q2diNHdGdThtcmxlSEZvMS1uelk2ejR0ZG4yRS1RY0lJbElQXzRsXzNLV1ZjNWFJRC03Y3lid2pMdmlReS1SZUZDemVHTG1Xd2JNTXZaU3M0bFlKTlZyUVlSTDRrcWtOaFZXTkhxZ0Y0b2ZJWnQ4WmhkSzRnSDBrY0RYLWx6T0dz?oc=5",
             "pubDate": "Fri, 23 Oct 2026",
@@ -4561,10 +4561,10 @@
       "symbol": "AXISBANK",
       "company": "Axis Bank",
       "sector": "Banking",
-      "mcapCr": 437450.0,
-      "ltp": 1403.8,
-      "pe": 14.65,
-      "forwardPe": 12.0,
+      "mcapCr": 437076.0,
+      "ltp": 1402.6,
+      "pe": 14.64,
+      "forwardPe": 11.99,
       "pb": 1.89,
       "evEbitda": null,
       "roe": 13.88,
@@ -4596,9 +4596,9 @@
         "revAccelDelta": -8.15
       },
       "isFinancial": true,
-      "estBear": 1068.3,
-      "estBase": 1349.05,
-      "estBull": 1545.6,
+      "estBear": 1067.4,
+      "estBase": 1347.9,
+      "estBull": 1544.3,
       "estUpsidePct": -3.9,
       "profile": {
         "industry": "Banks - Regional",
@@ -4796,17 +4796,10 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/AXISBANK/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=AXISBANK",
         "highlights": [
-          {
-            "title": "Q2 Results FY 2026-27: HCLTech, HDFC Bank, Axis Bank And Infosys Dates - Kotak Neo",
-            "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQblVvYkVqbmZwTFFIOHNOV1ZwZDFMejVQUmJYYzZfajNkbktWcEVIdmhQQ3JvNThyRS1Pbk1IUF9QLXlQa2xrMzFyRXpjUlJtX3FhYXF4dXNiWjQ5cm5rTkttazVOaVNQbHRZcUFFN0JSV1NxbEZ3WjNDNEhfc1F3bXEwOF81ejA4NUtCbzJuUmtxRHdTb0tPeXZ5N3hTc0g3TTg0d1JiaWNEUQ?oc=5",
-            "pubDate": "Tue, 22 Sep 2026",
-            "tag": "Growth & Results",
-            "tone": "Neutral"
-          },
           {
             "title": "Weekly Recap: Axis Bank Q1 FY27 earnings and filings to exchanges - TradingView",
             "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZ1RPM2dUbEQxbHRJN1NEUmVqM0Z4QnRoajVLNzdsdU83QjFTTzlpSG9JZFBCcVF0eUZtcEwwWHpCclBoTXNhcHg0ckk3dzVkM3lCUUQwWUNhbTNVUlNjSnZXUGRBVVNwb1YyMDlXdENkR0gtRktsRG5fZEtWZ0tXUUp4cXczSm9xYmhLWE1TYmdFOGlpMmZ3QjFkMWlfSnFvelZUQm9tcndZZzZkbElzN2ZyR0lqTUtYWUJCNDBGT01hWTdi?oc=5",
@@ -4855,6 +4848,13 @@
             "pubDate": "Mon, 20 Jul 2026",
             "tag": "Growth & Results",
             "tone": "Neutral"
+          },
+          {
+            "title": "Sri Lotus Developers Q2 FY27: call, results, guidance - Multibagg AI",
+            "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQmdRNVE5dFFoeGgteGU2U1d5Q3EzbDd3QzhlVHMzeWpINnRSMzVoMXZ4T2VsTnVfeV9YYVllRk80d3Y4WkFZSlFvR2ExcTFLVW1aNmdHR05aYThLRHpRalFyUldGQTExSjBETFdKMTJ6b1hmaFpydl9oNmdIVVExc2VJblhNQU40WUJ6dFRuMzR4T3AxTnR2ZE9oTHZiTGx2MzlzT2hn?oc=5",
+            "pubDate": "Thu, 15 Oct 2026",
+            "tag": "Guidance",
+            "tone": "Neutral"
           }
         ]
       },
@@ -4866,11 +4866,11 @@
       "symbol": "TITAN",
       "company": "Titan Company",
       "sector": "Consumer Durables",
-      "mcapCr": 422600.0,
-      "ltp": 4762.7,
-      "pe": 60.11,
-      "forwardPe": 53.76,
-      "pb": 23.15,
+      "mcapCr": 421926.0,
+      "ltp": 4755.1,
+      "pe": 60.02,
+      "forwardPe": 53.87,
+      "pb": 23.11,
       "evEbitda": 46.01,
       "roe": 45.27,
       "debtEq": 2.19,
@@ -4901,9 +4901,9 @@
         "revAccelDelta": 15.63
       },
       "isFinancial": false,
-      "estBear": 5905.7,
-      "estBase": 7031.65,
-      "estBull": 7525.1,
+      "estBear": 5896.3,
+      "estBase": 7020.43,
+      "estBull": 7513.1,
       "estUpsidePct": 47.64,
       "profile": {
         "industry": "Luxury Goods",
@@ -5147,7 +5147,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/TITAN/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=TITAN",
         "highlights": [
@@ -5217,10 +5217,10 @@
       "symbol": "ADANIPORTS",
       "company": "Adani Ports & SEZ",
       "sector": "Infrastructure",
-      "mcapCr": 420265.0,
-      "ltp": 1824.1,
-      "pe": 31.1,
-      "forwardPe": 22.86,
+      "mcapCr": 419712.0,
+      "ltp": 1821.7,
+      "pe": 31.06,
+      "forwardPe": 22.83,
       "pb": 4.11,
       "evEbitda": 19.5,
       "roe": 15.63,
@@ -5252,9 +5252,9 @@
         "revAccelDelta": 4.18
       },
       "isFinancial": false,
-      "estBear": 2261.9,
-      "estBase": 2725.94,
-      "estBull": 2882.1,
+      "estBear": 2258.9,
+      "estBase": 2722.35,
+      "estBull": 2878.3,
       "estUpsidePct": 49.44,
       "profile": {
         "industry": "Marine Shipping",
@@ -5493,7 +5493,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/ADANIPORTS/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=ADANIPORTS",
         "highlights": [
@@ -5563,10 +5563,10 @@
       "symbol": "M&M",
       "company": "Mahindra & Mahindra",
       "sector": "Auto",
-      "mcapCr": 415800.0,
-      "ltp": 3462.8,
-      "pe": 20.23,
-      "forwardPe": 22.52,
+      "mcapCr": 415392.0,
+      "ltp": 3459.4,
+      "pe": 20.04,
+      "forwardPe": 22.51,
       "pb": 3.95,
       "evEbitda": 11.7,
       "roe": 20.07,
@@ -5578,14 +5578,14 @@
       "cfoPatRatio": 0.68,
       "fcfMargin": 1.04,
       "fcfYield": 0.49,
-      "fundamentalScore": 84.4,
+      "fundamentalScore": 82.6,
       "scoreBreakdown": {
         "growthDelta": 33.5,
         "cashFlow": 9.5,
         "balanceSheet": 16.0,
         "valuation": 19.0,
         "quarterlyMomentum": 1.0,
-        "concallGuidance": 5.4
+        "concallGuidance": 3.6
       },
       "growthMetrics": {
         "revCagr": 17.71,
@@ -5598,10 +5598,10 @@
         "revAccelDelta": 6.88
       },
       "isFinancial": false,
-      "estBear": 4103.4,
-      "estBase": 4866.62,
-      "estBull": 5280.8,
-      "estUpsidePct": 40.54,
+      "estBear": 4099.4,
+      "estBase": 4824.48,
+      "estBull": 5275.6,
+      "estUpsidePct": 39.46,
       "profile": {
         "industry": "Auto Manufacturers",
         "businessSummary": "Mahindra & Mahindra Limited provides mobility products and farm solutions in India and internationally. It operates through Automotive; Farm Equipment; Auto Investments; Farm Investments; and Investments in Industrial Businesses and Consumer Services segments. The Automotive segment provides automobiles, two wheelers, spares, construction equipment and related services. The Farm Equipment segment sells tractors, implements, spares, powerol, and related services. The Auto Investments segment invests in automotive-related subsidiaries, associates and joint ventures. The Farm Investments segment is involved in the investment of farm equipment related subsidiaries, associates, and joint ventures. The Industrial Businesses and Consumer Services' segment invests in automotive & farm related subsidiaries, associates and joint ventures. The company was incorporated in 1945 and is headquartered in Mumbai, India.",
@@ -5839,7 +5839,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:49 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/M%26M/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=M%26M",
         "highlights": [
@@ -5847,6 +5847,20 @@
             "title": "Should You Buy, Sell Or Hold Wipro, Tech Mahindra And HCLTech After Q1 FY27 Results? - Kotak Neo",
             "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbXlMcGFXSVJkT0xSQVNFU3JZRUdyQXVlT2F4SGxUUkN6bk1wVEI2NFViWWNfUThCQ0sybmF1QmJZVm9XaFU1T3VqQm5VUTFucGxQOU1QWURtNEotNnkyd19tY21sWGp4WldwS0FiSG1EYk9wZVM0a0xhdWtIdVFUd25FR25xVGQ2ZEtkTW9wbTFINE9xMS15M0d4REE?oc=5",
             "pubDate": "Fri, 17 Jul 2026",
+            "tag": "Guidance",
+            "tone": "Neutral"
+          },
+          {
+            "title": "Weekly Recap: Q2 FY27 results and interim dividend Rs15, 1:1 bonus - TradingView",
+            "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQYk1FY1hEdUpaOHJHbTRoMExYaUQ5NkZQVDNEaDZnVGRJemdSR2lyZ1BlM0RlWTJVSEcxM1ZSbU53aDlraXQ2YkQ5VW9NNkIxVW4wVEs4SHJMMXRaRnIxNmpaelA1cXBUQWQxMTBjNDY3cHNzQXBxRUFVWmdKekgzS043Q3RTYVExQ2FTbEhsWE1WWk5qcUtZYUQzOGd2RkFVWEpzZnV6WjZQTU9OQVJrc2lXTGs5QVVYa2JlNWN4SWVmU0Zv?oc=5",
+            "pubDate": "Sun, 18 Oct 2026",
+            "tag": "Guidance",
+            "tone": "Neutral"
+          },
+          {
+            "title": "IT Q2 Results Dates: When TCS, Infosys, Wipro, HCLTech, Tech Mahindra Will Report FY27 Earnings - NDTV Profit",
+            "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxORVZHQWlsajhFMFJPMWdLZ3JST3F1bHowNEw4MHJVTTZKRndyb2hiMmpaMjRxSjZHNXVYeTZrbHdxWG5TOW5UNjVlampVdlNSTHBsaGtYNUdzNVNQMlZJdnJvaXlsSmJaODAtYTN0QW5sVHVmR2dnbk4wb3Q0TDdXbXhmakpIX3ZIWlE4bThLZGlsTGtEOThCQ0lDOGpuc2NydEhodEpKNnBQdkJnelZnN29RVTRQUDY5WllHNkxmZFZXWjg2dmt2STI0U3RIMm_SAdcBQVVfeXFMUFFYSHNJRzN4U1BSWFJJanVPdFpMU2dzX0NCWkcwVE5aMjFOSFUzZlo4aHZLU2dzVzNnR2EtQ3BnYkRidlNsSnNHYm5sTW1Eak5WdE9aT2wtSGprWWl6UnNEX2Y2OXVzOGtUbTdmUlVTMUdjNWlleXFYcHk3ZXFvODVHQ0hsRzhpd2Q0cWxNa2kxWlFtTVVBQV9UY3B4SG9xU2xTTk0tOEQybkpDYWt5MVMxYUxJcE00S0NQMW5qQlJtZFZweS1jNUhXb2JIdk9aM3NFNllfV2s?oc=5",
+            "pubDate": "Sat, 03 Oct 2026",
             "tag": "Guidance",
             "tone": "Neutral"
           },
@@ -5884,20 +5898,6 @@
             "pubDate": "Thu, 16 Jul 2026",
             "tag": "Guidance",
             "tone": "Positive"
-          },
-          {
-            "title": "DDev Plastiks Q2FY27 Results: Net profit up 10% to \u20b952 crore, guidance raised - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQm9jRWNYWm1KOVRhWlVzaU1sRFNnZTJhSkN5bVFGZWtKNVpjUkhON0VnYk9TemRzMHpMbWNRNFFBZWYtSUtzOXphVjMyRGFSOXFMX3FleGNrcVBJT2VfUXljM2FuMEJia3Fhb191cU5kbFp5ZndjVVhsYjdPSzBhM1VMRFBWVV9DQ0x0TVF6Zk9DY2dlaFdRWFhwY040TXY4U2kyNFZtWjRVQzBaRExCQ0dJcw?oc=5",
-            "pubDate": "Thu, 12 Nov 2026",
-            "tag": "Guidance",
-            "tone": "Positive"
-          },
-          {
-            "title": "IT Q2 Results Dates: When TCS, Infosys, Wipro, HCLTech, Tech Mahindra Will Report FY27 Earnings - NDTV Profit",
-            "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxORVZHQWlsajhFMFJPMWdLZ3JST3F1bHowNEw4MHJVTTZKRndyb2hiMmpaMjRxSjZHNXVYeTZrbHdxWG5TOW5UNjVlampVdlNSTHBsaGtYNUdzNVNQMlZJdnJvaXlsSmJaODAtYTN0QW5sVHVmR2dnbk4wb3Q0TDdXbXhmakpIX3ZIWlE4bThLZGlsTGtEOThCQ0lDOGpuc2NydEhodEpKNnBQdkJnelZnN29RVTRQUDY5WllHNkxmZFZXWjg2dmt2STI0U3RIMm_SAdcBQVVfeXFMUFFYSHNJRzN4U1BSWFJJanVPdFpMU2dzX0NCWkcwVE5aMjFOSFUzZlo4aHZLU2dzVzNnR2EtQ3BnYkRidlNsSnNHYm5sTW1Eak5WdE9aT2wtSGprWWl6UnNEX2Y2OXVzOGtUbTdmUlVTMUdjNWlleXFYcHk3ZXFvODVHQ0hsRzhpd2Q0cWxNa2kxWlFtTVVBQV9UY3B4SG9xU2xTTk0tOEQybkpDYWt5MVMxYUxJcE00S0NQMW5qQlJtZFZweS1jNUhXb2JIdk9aM3NFNllfV2s?oc=5",
-            "pubDate": "Sat, 03 Oct 2026",
-            "tag": "Guidance",
-            "tone": "Neutral"
           }
         ]
       },
@@ -5909,11 +5909,11 @@
       "symbol": "MARUTI",
       "company": "Maruti Suzuki",
       "sector": "Auto",
-      "mcapCr": 413880.0,
-      "ltp": 13164.0,
-      "pe": 30.77,
-      "forwardPe": 23.98,
-      "pb": 3.8,
+      "mcapCr": 413502.0,
+      "ltp": 13152.0,
+      "pe": 30.74,
+      "forwardPe": 23.96,
+      "pb": 3.79,
       "evEbitda": 19.52,
       "roe": 12.89,
       "debtEq": 0.0,
@@ -5944,9 +5944,9 @@
         "revAccelDelta": 4.2
       },
       "isFinancial": false,
-      "estBear": 11373.7,
-      "estBase": 14459.34,
-      "estBull": 15849.5,
+      "estBear": 11363.3,
+      "estBase": 14446.16,
+      "estBull": 15835.0,
       "estUpsidePct": 9.84,
       "profile": {
         "industry": "Auto Manufacturers",
@@ -6185,23 +6185,23 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/MARUTI/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=MARUTI",
         "highlights": [
-          {
-            "title": "Maruti Suzuki Q1 FY27 Results on July 31, 5:15 PM IST: Revenue May Jump Over 30% - NiftyTrader",
-            "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE96NjYwVVBvNHJHZHYxbWdBSGk3UGtaLUpUWFg5N3p5a0s3ZlY4Z3R6NE9tSmNZVzE3empieF96YkxXNU54N2VlZm5HQWV3eWxzV091aFdDYUs2Nm9hQ1llbE1aZEdMNXBBS2dmcmpyV2R4U2ZpVEVrWGFFMmU3UQ?oc=5",
-            "pubDate": "Thu, 30 Jul 2026",
-            "tag": "Guidance",
-            "tone": "Positive"
-          },
           {
             "title": "Q1 Results This Week: BEL, L&T, Bajaj Finance, Sun Pharma, Maruti Suzuki Earnings Calendar - Kotak Neo",
             "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdm1HSHRfcVBHVkJNQWN2TFU1QzR1cXU4TnpXcXZ2Ylc0em5RS3M5YnlmSFNlVmtrMXFqY1FOUjZ1TkxkQXdhZzRXdUlMdWNBLVlqWE9ic2Y3OGpPMzNVY1RWX0x5MURBSUVFTW1ZeWExNEoyeXJpaWw3R3daVXh4YnVUMTNXRG93WEpFQ3p2UmUxMkRPNVBKMU9tUWItaDF6dkROMXNWYllRZDVpZmRQN1JWTEJZaGR5M1AxZ2QxZw?oc=5",
             "pubDate": "Mon, 27 Jul 2026",
             "tag": "Growth & Results",
             "tone": "Neutral"
+          },
+          {
+            "title": "Maruti Suzuki Q1 FY27 Results on July 31, 5:15 PM IST: Revenue May Jump Over 30% - NiftyTrader",
+            "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE96NjYwVVBvNHJHZHYxbWdBSGk3UGtaLUpUWFg5N3p5a0s3ZlY4Z3R6NE9tSmNZVzE3empieF96YkxXNU54N2VlZm5HQWV3eWxzV091aFdDYUs2Nm9hQ1llbE1aZEdMNXBBS2dmcmpyV2R4U2ZpVEVrWGFFMmU3UQ?oc=5",
+            "pubDate": "Thu, 30 Jul 2026",
+            "tag": "Guidance",
+            "tone": "Positive"
           },
           {
             "title": "Ajanta Pharma Q4 FY26 Results: Revenue Up 21%, PAT Up 18%; FY27 Guidance 16-18% - scanx.trade",
@@ -6211,18 +6211,18 @@
             "tone": "Positive"
           },
           {
-            "title": "Stock Picks Today: Maruti Suzuki, Bajaj Auto, L&T, Paytm, SBI Life, And More On Brokerages' Radar - NDTV Profit",
-            "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPT182MzJPX3M0VWkxR0pETEt4YXlfQU13VndDNmtEaDNwMUlLZ2RPaHRNaHctcktYTFdlUnhmRGNFcEFnMF9DNHlBcWsyaHBOdy1BbTRDN0paYk9kV2hkM3hjZmNUUTBRcUpQLXJCcGJNRnpBcEktelNVZ0hiZWowWXN6WEhwb0xFdFdPdW83OTNJVjMtYmJ0R3hONEZRLTQxclp2Wkx2VmliMWJmbEpocFNvVU9JZ0lydFBwSWJvVk1WSGtTMWRWZWtsMkhJUWhuTGk3N21IdHBJdUs3LW9KYXZKWngxWGh4V2doNVZMX1JEaV9FOTdDY2NneEVzc0dvMVBhRDlQcnVucWM0TUhPMkk5a3BiYWhkSl9PYm1aQdIBpwJBVV95cUxQa0l1U3k0cTJ6c2dhNUstNUVOZi1NVmJaaXNJbVJ1VlgzX0xoXzlPSjZrOE5fcm1hWG52eXkzYkZUZXJSbW1Ob1h2d2lGWXgzMG44R3ZWRHFWanFWOUd3N1FfUk5qRlRObDVNNnpmSXhPdXZrQmE0cWxnUjRneDZKblA5SFZDTllBMkJIRWxKRF9TZFUwckxDcF9PYzVIVVp4eDJ5cngtYTIzcnBIc0tNUmVMOTFpeXk5QVZqdkRHSE0wNEQwWXkxMDA0ZG5SbE1fanhERFNuU2NQT0gyVzFJWDRyTTdNVVZSeWVOWWRjR1JzclVkMFRWVEJqM1ZMYnhQa2ZVZVQ0cHZLLU1SWVRpSFN4M3NTQlVIQndZcjNjYlBGUGtuQi1R?oc=5",
-            "pubDate": "Wed, 28 Oct 2026",
-            "tag": "Growth & Results",
-            "tone": "Neutral"
-          },
-          {
             "title": "Earnings call transcript: Maruti Suzuki Q1 2026 sales jump, profit falls - Investing.com",
             "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNdG1LS2J0M1YyRVVzS1hXWVVidXgyenpQbDlSZEFYT0I0UDliUDA3d2NxMktqbkN6OE5fcWw2TWZmZUh4NXF2R2NxS0JVMkJQYU9mVU9UX0pTbFBkOGNaV3lfU25Ndk5TRkI2dzVINFdSOVRMbXZJcWJVOE96RUNFb2sxR1Zkc2ptR296OUlwTDhXUV9xRDRkQXowRnF0cEVrWlpoQXU1QUQydzc1VzNqaGJVVC11SG1sWTFnb1BSQ0hZWl80?oc=5",
             "pubDate": "Fri, 31 Jul 2026",
             "tag": "Growth & Results",
             "tone": "Positive"
+          },
+          {
+            "title": "Stock Picks Today: Maruti Suzuki, Bajaj Auto, L&T, Paytm, SBI Life, And More On Brokerages' Radar - NDTV Profit",
+            "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPT182MzJPX3M0VWkxR0pETEt4YXlfQU13VndDNmtEaDNwMUlLZ2RPaHRNaHctcktYTFdlUnhmRGNFcEFnMF9DNHlBcWsyaHBOdy1BbTRDN0paYk9kV2hkM3hjZmNUUTBRcUpQLXJCcGJNRnpBcEktelNVZ0hiZWowWXN6WEhwb0xFdFdPdW83OTNJVjMtYmJ0R3hONEZRLTQxclp2Wkx2VmliMWJmbEpocFNvVU9JZ0lydFBwSWJvVk1WSGtTMWRWZWtsMkhJUWhuTGk3N21IdHBJdUs3LW9KYXZKWngxWGh4V2doNVZMX1JEaV9FOTdDY2NneEVzc0dvMVBhRDlQcnVucWM0TUhPMkk5a3BiYWhkSl9PYm1aQdIBpwJBVV95cUxQa0l1U3k0cTJ6c2dhNUstNUVOZi1NVmJaaXNJbVJ1VlgzX0xoXzlPSjZrOE5fcm1hWG52eXkzYkZUZXJSbW1Ob1h2d2lGWXgzMG44R3ZWRHFWanFWOUd3N1FfUk5qRlRObDVNNnpmSXhPdXZrQmE0cWxnUjRneDZKblA5SFZDTllBMkJIRWxKRF9TZFUwckxDcF9PYzVIVVp4eDJ5cngtYTIzcnBIc0tNUmVMOTFpeXk5QVZqdkRHSE0wNEQwWXkxMDA0ZG5SbE1fanhERFNuU2NQT0gyVzFJWDRyTTdNVVZSeWVOWWRjR1JzclVkMFRWVEJqM1ZMYnhQa2ZVZVQ0cHZLLU1SWVRpSFN4M3NTQlVIQndZcjNjYlBGUGtuQi1R?oc=5",
+            "pubDate": "Wed, 28 Oct 2026",
+            "tag": "Growth & Results",
+            "tone": "Neutral"
           },
           {
             "title": "Maruti Suzuki India Q2 Results: Higher costs, MTM losses impact margins; revenue grows 26% - CNBC TV18",
@@ -6255,10 +6255,10 @@
       "symbol": "HCLTECH",
       "company": "HCL Technologies",
       "sector": "IT",
-      "mcapCr": 378440.0,
-      "ltp": 1398.2,
-      "pe": 20.69,
-      "forwardPe": 17.46,
+      "mcapCr": 378007.0,
+      "ltp": 1396.6,
+      "pe": 20.66,
+      "forwardPe": 17.44,
       "pb": 5.05,
       "evEbitda": 1362.33,
       "roe": 24.65,
@@ -6269,7 +6269,7 @@
       "divYield": 3.4,
       "cfoPatRatio": 1.2,
       "fcfMargin": 14.26,
-      "fcfYield": 4.9,
+      "fcfYield": 4.91,
       "fundamentalScore": 64.1,
       "scoreBreakdown": {
         "growthDelta": 8.0,
@@ -6290,9 +6290,9 @@
         "revAccelDelta": 2.53
       },
       "isFinancial": false,
-      "estBear": 1092.0,
-      "estBase": 1429.8,
-      "estBull": 1567.4,
+      "estBear": 1090.7,
+      "estBase": 1428.16,
+      "estBull": 1565.6,
       "estUpsidePct": 2.26,
       "profile": {
         "industry": "Information Technology Services",
@@ -6536,7 +6536,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/HCLTECH/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=HCLTECH",
         "highlights": [
@@ -6606,11 +6606,11 @@
       "symbol": "ETERNAL",
       "company": "Eternal (Zomato)",
       "sector": "Consumer Tech",
-      "mcapCr": 375697.0,
-      "ltp": 407.8,
-      "pe": 769.43,
-      "forwardPe": 131.02,
-      "pb": 11.64,
+      "mcapCr": 376618.0,
+      "ltp": 408.8,
+      "pe": 771.32,
+      "forwardPe": 131.34,
+      "pb": 11.67,
       "evEbitda": 271.31,
       "roe": 1.59,
       "debtEq": 0.18,
@@ -6641,9 +6641,9 @@
         "revAccelDelta": 71.27
       },
       "isFinancial": false,
-      "estBear": 424.5,
-      "estBase": 525.82,
-      "estBull": 563.2,
+      "estBear": 425.6,
+      "estBase": 527.11,
+      "estBull": 564.6,
       "estUpsidePct": 28.94,
       "profile": {
         "industry": "Internet Retail",
@@ -6877,7 +6877,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/ETERNAL/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=ETERNAL",
         "highlights": [
@@ -6947,10 +6947,10 @@
       "symbol": "ITC",
       "company": "ITC",
       "sector": "FMCG",
-      "mcapCr": 373107.0,
-      "ltp": 297.7,
-      "pe": 19.93,
-      "forwardPe": 18.07,
+      "mcapCr": 372730.0,
+      "ltp": 297.4,
+      "pe": 19.7,
+      "forwardPe": 18.05,
       "pb": 5.23,
       "evEbitda": 14.4,
       "roe": 26.79,
@@ -6961,7 +6961,7 @@
       "divYield": 5.38,
       "cfoPatRatio": 0.89,
       "fcfMargin": 18.11,
-      "fcfYield": 4.36,
+      "fcfYield": 4.37,
       "fundamentalScore": 68.1,
       "scoreBreakdown": {
         "growthDelta": 12.5,
@@ -6982,9 +6982,9 @@
         "revAccelDelta": 4.65
       },
       "isFinancial": false,
-      "estBear": 213.2,
-      "estBase": 284.36,
-      "estBull": 314.4,
+      "estBear": 212.9,
+      "estBase": 284.08,
+      "estBull": 314.1,
       "estUpsidePct": -4.48,
       "profile": {
         "industry": "Tobacco",
@@ -7223,7 +7223,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/ITC/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=ITC",
         "highlights": [
@@ -7293,10 +7293,10 @@
       "symbol": "ADANIPOWER",
       "company": "Adani Power",
       "sector": "Power",
-      "mcapCr": 362070.0,
-      "ltp": 187.75,
-      "pe": 19.87,
-      "forwardPe": 23.42,
+      "mcapCr": 361877.0,
+      "ltp": 187.65,
+      "pe": 19.86,
+      "forwardPe": 23.41,
       "pb": 4.71,
       "evEbitda": 16.4,
       "roe": 27.02,
@@ -7328,9 +7328,9 @@
         "revAccelDelta": -15.33
       },
       "isFinancial": false,
-      "estBear": 130.9,
-      "estBase": 178.02,
-      "estBull": 194.7,
+      "estBear": 130.8,
+      "estBase": 177.93,
+      "estBull": 194.6,
       "estUpsidePct": -5.18,
       "profile": {
         "industry": "Utilities - Independent Power Producers",
@@ -7568,7 +7568,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/ADANIPOWER/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=ADANIPOWER",
         "highlights": [
@@ -7638,11 +7638,11 @@
       "symbol": "HAL",
       "company": "Hindustan Aeronautics",
       "sector": "Defence",
-      "mcapCr": 364750.0,
-      "ltp": 5454.0,
-      "pe": 38.27,
-      "forwardPe": 31.37,
-      "pb": 8.29,
+      "mcapCr": 365519.0,
+      "ltp": 5465.5,
+      "pe": 38.12,
+      "forwardPe": 31.44,
+      "pb": 8.31,
       "evEbitda": 39.33,
       "roe": 23.64,
       "debtEq": 0.0,
@@ -7653,14 +7653,14 @@
       "cfoPatRatio": 1.2,
       "fcfMargin": 25.26,
       "fcfYield": 2.29,
-      "fundamentalScore": 61.4,
+      "fundamentalScore": 60.8,
       "scoreBreakdown": {
         "growthDelta": 10.5,
         "cashFlow": 23.5,
         "balanceSheet": 20.0,
         "valuation": 2.5,
         "quarterlyMomentum": 2.5,
-        "concallGuidance": 2.4
+        "concallGuidance": 1.8
       },
       "growthMetrics": {
         "revCagr": 7.11,
@@ -7673,10 +7673,10 @@
         "revAccelDelta": -0.31
       },
       "isFinancial": false,
-      "estBear": 4374.1,
-      "estBase": 5543.45,
-      "estBull": 6228.5,
-      "estUpsidePct": 1.64,
+      "estBear": 4383.3,
+      "estBase": 5535.46,
+      "estBull": 6241.6,
+      "estUpsidePct": 1.28,
       "profile": {
         "industry": "Aerospace & Defense",
         "businessSummary": "Hindustan Aeronautics Limited engages in the design, development, manufacture, repair, overhaul, upgrade, and servicing of aircraft, helicopters, aero-engines, avionics, accessories, and aerospace structures in India and internationally. It serves national and international defense customers, as well as civil customers. Hindustan Aeronautics Limited was incorporated in 1963 and is based in Bengaluru, India.",
@@ -7903,7 +7903,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/HAL/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=HAL",
         "highlights": [
@@ -7922,18 +7922,18 @@
             "tone": "Neutral"
           },
           {
-            "title": "HAL Q2 Results on Nov 12: Will Tejas Deliveries and Rs 2.54 Lakh Crore Order Book Drive Earnings? - NiftyTrader",
-            "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBocXVoT0lUZE5teHhSSElpZEJKeXU1OWdYTExGU3ZtdnFCTV8xNzI3Yk5RRVhjLTVoYlktSDNReEVmUHQ0VGhadGtZeGlLX2ZnQURXQVVhX2hSSWlyMEVycVpCR3Q2U1R0WWc1MA?oc=5",
-            "pubDate": "Wed, 11 Nov 2026",
-            "tag": "Deal Wins",
-            "tone": "Neutral"
-          },
-          {
             "title": "Hindustan Aeronautics Q2 Results: Stock falls after margins miss expectations; Revenue up 15% - CNBC TV18",
             "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOU1N2cGZSbUlvWGp5am45M1Y4akFETTZza0R2NEFwOGJvN21pYTVNQ0FfY1o1YXhxNGdnQk9lUEZZMzhnNjNVZ2NSUUI3WFl1UzJHa25FcHdPQXZNV2ZLaFZfandqRFhSbU0wT1BsQVhLTndXLWxVNm15U3djcHgwSm5Tc1llN2FJQmNRdnJrOFl2eGpwXzJyc014QjdMcWE5TVU0b0RqdWZKWUZJZ2tKaVNRbkt3SFdNT2dMNnZZVExiVE9DUHp0elRobWRjT2lQM0hDWjF6Qm9DMWRoTGlF0gHkAUFVX3lxTE9kbWdWZ1FVaVppVkFKTmtjSXdWZGhPd0tEdlR3TV9WczBEOEFnbWJjQVBQNmhDTkktVnVYaC1PVWRXRVhjemZvRjBoS0hCaE80TlZnamZtcnRKYVVobklSaDNCa2RGV013bHQtZV9qVVl1VnBUN292c0VHWnBVOVJOVXE3Z1FOTVVUQl9kUlVMZDZWWF9tRGhBZXMzX1BodHFZZFF1TGRYZC1ybzlRYXp2WlRDYURSb19iLWh3b05kOVBIOGFGTTVWZlBWaGxNdUc4RnczVlJ0WDBCcnJTODdDTEpDTQ?oc=5",
             "pubDate": "Thu, 12 Nov 2026",
             "tag": "Margins",
             "tone": "Positive"
+          },
+          {
+            "title": "HAL Q2 Results on Nov 12: Will Tejas Deliveries and Rs 2.54 Lakh Crore Order Book Drive Earnings? - NiftyTrader",
+            "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBocXVoT0lUZE5teHhSSElpZEJKeXU1OWdYTExGU3ZtdnFCTV8xNzI3Yk5RRVhjLTVoYlktSDNReEVmUHQ0VGhadGtZeGlLX2ZnQURXQVVhX2hSSWlyMEVycVpCR3Q2U1R0WWc1MA?oc=5",
+            "pubDate": "Wed, 11 Nov 2026",
+            "tag": "Deal Wins",
+            "tone": "Neutral"
           },
           {
             "title": "HAL Q1 Results Today: Time, Earnings Call, Dividend, What To Watch, Share Price - NDTV Profit",
@@ -7950,18 +7950,18 @@
             "tone": "Neutral"
           },
           {
-            "title": "Zen Tech, Mazagon Dock Fall After Q4; HAL Gets New CMD - Kotak Neo",
-            "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxONU00MXNZU29lUHFyUHNqMi1UOTA1c3dFNm1UblNZQ01wcnFkdmlGSVNEV3J6dmg3MEljUGJTeU9RcnBBVHZ0UWRhVTItT2F1N1VlNy1TNUxSendZaDN3andOUzNGZUFSc2h1YXlRUHNiZ3Rya1V4UDVJSDhSWHJQOHMwVzBmZjVaVHVtME03RWl0WHJ4QUhiQ1d5d210Yi1HTHF4cVFR?oc=5",
-            "pubDate": "Mon, 25 May 2026",
-            "tag": "Growth & Results",
-            "tone": "Cautious"
-          },
-          {
             "title": "Hindustan Aeronautics shares gain 11% in a month; all eyes on Q1 result amid easing engine supply issues - Upstox",
             "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQZnJ6NzhIX0lVV1J6MEpHbVB2Z0tVZGJzX29zYTM0V2VRd2tQVlVXQ3h4SlhSN19GVWtIMmI2OEpjQUxsVmtmbDFtTXFBMnYzUVRPMlZEd0VTT3NPS3ZHaTZJaXFnYVlqRE9PT25hbHVGQzNBY0dIMzd2REtsNHUyM05WbGh6amZoU1puS01xcWtuMXpLeFBRRFEyb05UbnFMVDJuTVVtV1RjSFlYRFBDdFVjdDV3QUNXaDJBa3BRMFRBZDMwelB5Q1ZEb1dEVkFwckIwZjdtSGJUZFN1WmZZeDNfMXpwRWRxSmZIUkxlTmc5Q0E?oc=5",
             "pubDate": "Fri, 07 Aug 2026",
             "tag": "Growth & Results",
             "tone": "Neutral"
+          },
+          {
+            "title": "Hindustan Aeronautics falls 5% on Q4 results; weak margins drag sentiment - Business Standard",
+            "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxONTdLOS1sSmF1X285azVHR242ZmhjNVRxZ3ByZFlRV2xtem5yNURYNTJUY0UyU0VLU0RQY2wwRjJBYllQbEFvS0hlajgtVGVlOVVKS0FTNXQtOE5FaE8wYmgyMHlVYTlBZERFSHQ1X1FkaDJOeWUyOVk5bmhBdW5NTmNqeXlYUktPVVVpZlJVaEFROVdER0dKRXJ0NFlCZWJwQUxiQmpDcV94WEhQVXl3aXE0OTQwSlptTEV1ZmgxNG1zUm5Ca1hCbGlQOFRPazNQVkdKbdIB2gFBVV95cUxNdm9vLTJPbmh4RkFKZWtXNXM5TjQxREp2SFNobkt2Yjd2WVBGZXZZQUNwaHlsZEtPU0xlZlh0Qm9qUHJQYXhzcVE0bWtGNFRVZmVYT2o2U1c0UWY0WWxkaTJpNmRjNE9MS2hpZXN1NHZKbTR2VWxDNHZBYnZNNXNuYUozbUp3TXRiMWpYeWpId2ZjS0pvc0k3OVNzOURxY1lhdnBTazhscXBlOFRHYVE1eVF1b0lyd20xNTBHMVRkNGVGcmNfRkVBM1hpZ3dVSUg0c1U0N1Z0cUFCdw?oc=5",
+            "pubDate": "Fri, 15 May 2026",
+            "tag": "Margins",
+            "tone": "Cautious"
           }
         ]
       },
@@ -7973,11 +7973,11 @@
       "symbol": "DIVISLAB",
       "company": "Divi's Laboratories",
       "sector": "Pharma",
-      "mcapCr": 349755.0,
-      "ltp": 13175.0,
-      "pe": 103.96,
-      "forwardPe": 74.6,
-      "pb": 19.42,
+      "mcapCr": 350604.0,
+      "ltp": 13207.0,
+      "pe": 104.21,
+      "forwardPe": 74.25,
+      "pb": 19.46,
       "evEbitda": 73.43,
       "roe": 20.13,
       "debtEq": 0.0,
@@ -8008,9 +8008,9 @@
         "revAccelDelta": 2.04
       },
       "isFinancial": false,
-      "estBear": 13491.2,
-      "estBase": 17032.64,
-      "estBull": 17970.7,
+      "estBear": 13524.0,
+      "estBase": 17074.01,
+      "estBull": 18014.3,
       "estUpsidePct": 29.28,
       "profile": {
         "industry": "Drug Manufacturers - Specialty & Generic",
@@ -8249,7 +8249,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/DIVISLAB/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=DIVISLAB",
         "highlights": [
@@ -8319,10 +8319,10 @@
       "symbol": "ULTRACEMCO",
       "company": "UltraTech Cement",
       "sector": "Cement",
-      "mcapCr": 345702.0,
-      "ltp": 11756.0,
-      "pe": 39.75,
-      "forwardPe": 28.66,
+      "mcapCr": 345849.0,
+      "ltp": 11761.0,
+      "pe": 39.77,
+      "forwardPe": 28.68,
       "pb": 4.7,
       "evEbitda": 20.97,
       "roe": 11.5,
@@ -8354,9 +8354,9 @@
         "revAccelDelta": 4.67
       },
       "isFinancial": false,
-      "estBear": 13860.3,
-      "estBase": 15656.64,
-      "estBull": 17857.4,
+      "estBear": 13866.2,
+      "estBase": 15663.3,
+      "estBull": 17865.0,
       "estUpsidePct": 33.18,
       "profile": {
         "industry": "Building Materials",
@@ -8600,7 +8600,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/ULTRACEMCO/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=ULTRACEMCO",
         "highlights": [
@@ -8670,11 +8670,11 @@
       "symbol": "JSWSTEEL",
       "company": "JSW Steel",
       "sector": "Metals",
-      "mcapCr": 318763.0,
-      "ltp": 1305.4,
-      "pe": 11.22,
-      "forwardPe": 17.13,
-      "pb": 2.81,
+      "mcapCr": 317762.0,
+      "ltp": 1301.3,
+      "pe": 11.14,
+      "forwardPe": 17.19,
+      "pb": 2.8,
       "evEbitda": 9.85,
       "roe": 31.93,
       "debtEq": 0.62,
@@ -8684,7 +8684,7 @@
       "divYield": 0.54,
       "cfoPatRatio": 1.13,
       "fcfMargin": 5.66,
-      "fcfYield": 3.29,
+      "fcfYield": 3.3,
       "fundamentalScore": 98.0,
       "scoreBreakdown": {
         "growthDelta": 30.0,
@@ -8705,9 +8705,9 @@
         "revAccelDelta": 6.09
       },
       "isFinancial": false,
-      "estBear": 1543.0,
-      "estBase": 1882.39,
-      "estBull": 1986.8,
+      "estBear": 1538.1,
+      "estBase": 1876.47,
+      "estBull": 1980.6,
       "estUpsidePct": 44.2,
       "profile": {
         "industry": "Steel",
@@ -8951,7 +8951,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/JSWSTEEL/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=JSWSTEEL",
         "highlights": [
@@ -8977,13 +8977,6 @@
             "tone": "Positive"
           },
           {
-            "title": "Stock Research Platform and Advisory Services in Indian Stock Market | marketsmithindia.com - MarketSmith India",
-            "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQTRQcVFBUEN2LXRVYllwMHJ1cGdxM3hJRG9kdXRGT3NJMW9Gbmw5TDE3QzF3aVRNLV8tbkRHOGJXM0dZSGI0MWFQUWZRTGk4blpwQVFsNF9qc2ViZ2xHODZkZF9qZnQ0aGc1MkxQMDBJcVkwdFRkcm5vZGptcGxCTEpIT1hZN1lONnc?oc=5",
-            "pubDate": "Sun, 29 Nov 2026",
-            "tag": "Update",
-            "tone": "Neutral"
-          },
-          {
             "title": "Garware Hi-Tech Q2FY27 Results: Revenue up 22%, EBITDA guidance raised - scanx.trade",
             "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQblR5T3BDSFprZ3ZRZUlDcFhlazA1cVEyNmF5eHRhS3FfQXRwdUFrZFlQbXB4amFVaUhBQmpuQnFiWGp6Y2ItNDAzZ1ZpcURqbWFuLXF5aDBMa1Jjc0g3NG82VUlBYzg3Q2dGd0tRYnhMNDJnMnJXSG1VUXVQNjJpcDd2aXB5b2ZVMFc5aUcyM1F3Z2lRd1hhQkFEV1NfV2JiUzNTUEtibHA?oc=5",
             "pubDate": "Sat, 26 Dec 2026",
@@ -8996,6 +8989,13 @@
             "pubDate": "Fri, 23 Oct 2026",
             "tag": "Guidance",
             "tone": "Positive"
+          },
+          {
+            "title": "Stock Research Platform and Advisory Services in Indian Stock Market | marketsmithindia.com - MarketSmith India",
+            "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQTRQcVFBUEN2LXRVYllwMHJ1cGdxM3hJRG9kdXRGT3NJMW9Gbmw5TDE3QzF3aVRNLV8tbkRHOGJXM0dZSGI0MWFQUWZRTGk4blpwQVFsNF9qc2ViZ2xHODZkZF9qZnQ0aGc1MkxQMDBJcVkwdFRkcm5vZGptcGxCTEpIT1hZN1lONnc?oc=5",
+            "pubDate": "Sun, 29 Nov 2026",
+            "tag": "Update",
+            "tone": "Neutral"
           },
           {
             "title": "DELL: Dell Stock Pumps 20% on Huang Return as Traders Shift Focus to Earnings Report - TradingView",
@@ -9021,10 +9021,10 @@
       "symbol": "NTPC",
       "company": "NTPC",
       "sector": "Power",
-      "mcapCr": 306948.0,
-      "ltp": 316.55,
-      "pe": 10.53,
-      "forwardPe": 11.19,
+      "mcapCr": 306706.0,
+      "ltp": 316.3,
+      "pe": 10.61,
+      "forwardPe": 11.18,
       "pb": 1.44,
       "evEbitda": 9.07,
       "roe": 14.46,
@@ -9056,9 +9056,9 @@
         "revAccelDelta": -2.47
       },
       "isFinancial": false,
-      "estBear": 309.6,
-      "estBase": 383.15,
-      "estBull": 417.2,
+      "estBear": 309.3,
+      "estBase": 382.85,
+      "estBull": 416.9,
       "estUpsidePct": 21.04,
       "profile": {
         "industry": "Utilities - Regulated Electric",
@@ -9299,17 +9299,10 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/NTPC/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=NTPC",
         "highlights": [
-          {
-            "title": "Glass Wall Systems Q1FY27 Results: Revenue up 36% YoY, EBITDA margin falls to 21.1% - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZjNseUxVVlpTOVRXNmlxLVJ4SEg1RUJxV0trQXpxdm1qZ3Nqa2lmT0NseHppd0lKZGdja0czdExrWVN0OGsweE95VHZaWUo1blBaalE2amktd2dXb0lxQ0RqWFNuQ1RHOFROWVV1NW5kRDFPbW1leXo0eG9idHQ4T2RVRzIzNC04a2NSa2FmaUxnNm1remR4Q0VXZHM1Sk1QNHZ4aE1CWlBJTDBVNmQzZQ?oc=5",
-            "pubDate": "Sat, 26 Dec 2026",
-            "tag": "Guidance",
-            "tone": "Positive"
-          },
           {
             "title": "NTPC Q2 results: Net profit soars 41% YoY to \u20b97,351 crore; dividend of \u20b93/share declared - Upstox",
             "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPY1FxMVlUWGxjek9VbkctQkxsYlh0WnljLURLSV9ta3pUSUFOOUJTYnpKVTVXQnRLOXE3RzFBV3VEUGY5VlpOUk03ZVNVZUYwSkhHcl90cUk1dzBtUjk3SFFqVVRZSlJFc3VVc2FmeTBDY2V3aUZ2THJkNmJvMzBibXNZOVoybVRBaV9QNjlUekFRZ0REa3JTeS1GREN0cXM2N2laTS0zdUIxR3QzdWhPRGZ5bi1Eb2Ezc3U4UXM3dWJFTnMzZnhqVGVlNDJWTExTcHNNVmFFWGNHMFJ6OUE?oc=5",
@@ -9339,10 +9332,24 @@
             "tone": "Positive"
           },
           {
+            "title": "Ajanta Pharma Q4 FY26 Results: Revenue Up 21%, PAT Up 18%; FY27 Guidance 16-18% - scanx.trade",
+            "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUkRObG9uS1Azelp0LUR1N3hPNVhKeWh3SFF2SThBTjRxckFwTWxSQUlyakRUajFuMzhCRjhsbEJBWFdUWlNibGVJVkhFbU8tcEwxbzNhRy1UdU9zUTQ3SkItZTZSMFA2cE5Nd0VjRVAwRE5pOEhHWGQ1eWltWFZ5QUxYWnBIMTBvTndBX2RleVl2endVSmpNakwtblVWaEhhMm9xanpscThGN2ZkRTI2TlNadkwwbE54Nnc4VzBDWXAwUW1pVlQ1Y2tjd1M3Sl9BZng4c2FR?oc=5",
+            "pubDate": "Sat, 19 Dec 2026",
+            "tag": "Guidance",
+            "tone": "Positive"
+          },
+          {
             "title": "Q1 results today: NTPC, SAIL, Bank of Baroda among 81 firms on July 24 - Business Standard",
             "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQVkR0NDllNWdsSWFjTWlNYUU1dkYxRzEyTjNoX0xuTjZpRmVBWW9ES05qMHR2TzFCRXFvRUcwRzlSdm1wdHVyNFBJOUxoWktBT1l4S0FFMEVFNVAwS3FaV0xOenVTYTVEYndWNS1fdXM0Ql84b25ZTnRkdkJvVDY4Wk1xU2hIYm1mVm9YMUtYWmlVVGp4X2ota0dMSEZReEhDSFpDVW9oS0hNR3dsUUlqSEgzd1hwSHJqVW1fTDRDUERpWmd3VzBiZUlIV0tZWXFFeGJSQzM4ZjJSUk50Yk5xaEVGY9IB6AFBVV95cUxQWGNiT2ZyQzhHVFgwT1p6X0tlbzEzTHlNSlVxdUlXc3pTN0NEN3RsWVZHelpjTEtmQVJDbXZFM0pzbUtSUW4tRHFBZVdBc29zVG1jUWt3U3Rzbjd0T1JMU05IbUR1UWktMWdvdTE4UXBaMkNkRXlReXBrTm5sdllYYWdKNGtRRFFvMm12OG42Zmc3WjhfUHNmOXZuU0taUmZiUGZQbEJUcGNWczZtUFRZNVM2aHZfTDlGQ2RNa3FRa1dnVG9oczZzVHpqb21uekJyYU0zZmZmc29pd19vdFVWUnRpMmtHckdw?oc=5",
             "pubDate": "Fri, 24 Jul 2026",
             "tag": "Growth & Results",
+            "tone": "Neutral"
+          },
+          {
+            "title": "Earnings call transcript: Inox Wind Q1 2026 margin gains offset flat revenue - Investing.com India",
+            "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdE0xNjdPZHZRVS02aW5KV1FJZVZldUdWVjYyOHNCalB5ZU9NMFFIOC1SVG5rNDNnZmVWa1g1b0RhVjdlaFVxQUxjWHo1cWg1ak5xVm8xaHV6YVJDTHotNFNiVy1pM05ZSzc4ODIyS2Fhbkc1aWRTN0NLNDlxWVN6RHRoX1NIbm9DRXl4anFBazB6dVpRblpVbl9RTklraG5FMHYtNkg2amR2SlY1aFcxWTA2M1g2UVB4czhMSzFMZ2JKWm9VcDlCZGR3?oc=5",
+            "pubDate": "Fri, 07 Aug 2026",
+            "tag": "Margins",
             "tone": "Neutral"
           },
           {
@@ -9351,13 +9358,6 @@
             "pubDate": "Sat, 31 Oct 2026",
             "tag": "Growth & Results",
             "tone": "Positive"
-          },
-          {
-            "title": "Earnings call transcript: Inox Wind Q1 2026 margin gains offset flat revenue - Investing.com India",
-            "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdE0xNjdPZHZRVS02aW5KV1FJZVZldUdWVjYyOHNCalB5ZU9NMFFIOC1SVG5rNDNnZmVWa1g1b0RhVjdlaFVxQUxjWHo1cWg1ak5xVm8xaHV6YVJDTHotNFNiVy1pM05ZSzc4ODIyS2Fhbkc1aWRTN0NLNDlxWVN6RHRoX1NIbm9DRXl4anFBazB6dVpRblpVbl9RTklraG5FMHYtNkg2amR2SlY1aFcxWTA2M1g2UVB4czhMSzFMZ2JKWm9VcDlCZGR3?oc=5",
-            "pubDate": "Fri, 07 Aug 2026",
-            "tag": "Margins",
-            "tone": "Neutral"
           }
         ]
       },
@@ -9369,11 +9369,11 @@
       "symbol": "ADANIENT",
       "company": "Adani Enterprises",
       "sector": "Conglomerate",
-      "mcapCr": 306131.0,
-      "ltp": 2261.4,
-      "pe": 48.21,
-      "forwardPe": 40.2,
-      "pb": 3.12,
+      "mcapCr": 305819.0,
+      "ltp": 2259.1,
+      "pe": 48.16,
+      "forwardPe": 40.16,
+      "pb": 3.11,
       "evEbitda": 23.56,
       "roe": 6.44,
       "debtEq": 1.14,
@@ -9383,7 +9383,7 @@
       "divYield": 6.0,
       "cfoPatRatio": 0.25,
       "fcfMargin": -30.87,
-      "fcfYield": -10.13,
+      "fcfYield": -10.14,
       "fundamentalScore": 46.5,
       "scoreBreakdown": {
         "growthDelta": 19.5,
@@ -9404,9 +9404,9 @@
         "revAccelDelta": 10.27
       },
       "isFinancial": false,
-      "estBear": 2383.5,
-      "estBase": 2871.98,
-      "estBull": 3152.4,
+      "estBear": 2381.1,
+      "estBase": 2869.06,
+      "estBull": 3149.2,
       "estUpsidePct": 27.0,
       "profile": {
         "industry": "Thermal Coal",
@@ -9645,7 +9645,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/ADANIENT/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=ADANIENT",
         "highlights": [
@@ -9715,11 +9715,11 @@
       "symbol": "BEL",
       "company": "Bharat Electronics",
       "sector": "Defence",
-      "mcapCr": 294730.0,
-      "ltp": 403.2,
-      "pe": 46.08,
-      "forwardPe": 36.29,
-      "pb": 11.21,
+      "mcapCr": 293780.0,
+      "ltp": 401.9,
+      "pe": 45.93,
+      "forwardPe": 36.18,
+      "pb": 11.17,
       "evEbitda": 34.31,
       "roe": 26.75,
       "debtEq": 0.0,
@@ -9750,9 +9750,9 @@
         "revAccelDelta": 0.26
       },
       "isFinancial": false,
-      "estBear": 390.7,
-      "estBase": 494.73,
-      "estBull": 527.8,
+      "estBear": 389.4,
+      "estBase": 493.13,
+      "estBull": 526.1,
       "estUpsidePct": 22.7,
       "profile": {
         "industry": "Aerospace & Defense",
@@ -9991,7 +9991,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/BEL/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=BEL",
         "highlights": [
@@ -10061,10 +10061,10 @@
       "symbol": "BAJAJFINSV",
       "company": "Bajaj Finserv",
       "sector": "Financial Services",
-      "mcapCr": 291725.0,
-      "ltp": 1823.0,
-      "pe": 27.55,
-      "forwardPe": 19.41,
+      "mcapCr": 291693.0,
+      "ltp": 1822.8,
+      "pe": 28.63,
+      "forwardPe": 19.36,
       "pb": 3.48,
       "evEbitda": 12.36,
       "roe": 15.22,
@@ -10075,7 +10075,7 @@
       "divYield": 7.0,
       "cfoPatRatio": -5.64,
       "fcfMargin": -37.71,
-      "fcfYield": -19.45,
+      "fcfYield": -19.46,
       "fundamentalScore": 74.1,
       "scoreBreakdown": {
         "growthDelta": 14.0,
@@ -10096,9 +10096,9 @@
         "revAccelDelta": -9.19
       },
       "isFinancial": true,
-      "estBear": 1888.6,
-      "estBase": 2348.75,
-      "estBull": 2508.4,
+      "estBear": 1888.4,
+      "estBase": 2348.5,
+      "estBull": 2508.2,
       "estUpsidePct": 28.84,
       "profile": {
         "industry": "Financial Conglomerates",
@@ -10304,7 +10304,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/BAJAJFINSV/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=BAJAJFINSV",
         "highlights": [
@@ -10374,11 +10374,11 @@
       "symbol": "BAJAJ-AUTO",
       "company": "Bajaj Auto",
       "sector": "Auto",
-      "mcapCr": 286742.0,
-      "ltp": 10443.0,
-      "pe": 22.18,
-      "forwardPe": 20.62,
-      "pb": 7.87,
+      "mcapCr": 286785.0,
+      "ltp": 10436.0,
+      "pe": 22.16,
+      "forwardPe": 20.61,
+      "pb": 7.86,
       "evEbitda": 16.48,
       "roe": 35.56,
       "debtEq": 0.7,
@@ -10409,9 +10409,9 @@
         "revAccelDelta": 3.42
       },
       "isFinancial": false,
-      "estBear": 12406.3,
-      "estBase": 14770.58,
-      "estBull": 15956.9,
+      "estBear": 12398.0,
+      "estBase": 14760.68,
+      "estBull": 15946.2,
       "estUpsidePct": 41.44,
       "profile": {
         "industry": "Auto Manufacturers",
@@ -10644,7 +10644,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/BAJAJ-AUTO/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=BAJAJ-AUTO",
         "highlights": [
@@ -10714,8 +10714,8 @@
       "symbol": "ONGC",
       "company": "ONGC",
       "sector": "Oil & Gas",
-      "mcapCr": 271721.0,
-      "ltp": 215.99,
+      "mcapCr": 271394.0,
+      "ltp": 215.73,
       "pe": 5.49,
       "forwardPe": 5.2,
       "pb": 0.68,
@@ -10728,7 +10728,7 @@
       "divYield": 9.79,
       "cfoPatRatio": 2.72,
       "fcfMargin": 8.87,
-      "fcfYield": 21.61,
+      "fcfYield": 21.64,
       "fundamentalScore": 77.3,
       "scoreBreakdown": {
         "growthDelta": 11.0,
@@ -10749,9 +10749,9 @@
         "revAccelDelta": 0.96
       },
       "isFinancial": false,
-      "estBear": 226.1,
-      "estBase": 279.88,
-      "estBull": 299.6,
+      "estBear": 225.9,
+      "estBase": 279.54,
+      "estBull": 299.2,
       "estUpsidePct": 29.58,
       "profile": {
         "industry": "Oil & Gas Integrated",
@@ -10979,7 +10979,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/ONGC/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=ONGC",
         "highlights": [
@@ -11049,10 +11049,10 @@
       "symbol": "POWERGRID",
       "company": "Power Grid Corp",
       "sector": "Power",
-      "mcapCr": 249303.0,
-      "ltp": 268.05,
-      "pe": 15.39,
-      "forwardPe": 13.87,
+      "mcapCr": 249210.0,
+      "ltp": 267.95,
+      "pe": 15.38,
+      "forwardPe": 13.88,
       "pb": 2.33,
       "evEbitda": 9.92,
       "roe": 15.75,
@@ -11063,7 +11063,7 @@
       "divYield": 2.78,
       "cfoPatRatio": 2.57,
       "fcfMargin": 7.81,
-      "fcfYield": 1.46,
+      "fcfYield": 1.47,
       "fundamentalScore": 43.5,
       "scoreBreakdown": {
         "growthDelta": 0.0,
@@ -11084,9 +11084,9 @@
         "revAccelDelta": 1.23
       },
       "isFinancial": false,
-      "estBear": 207.5,
-      "estBase": 267.51,
-      "estBull": 298.6,
+      "estBear": 207.4,
+      "estBase": 267.41,
+      "estBull": 298.5,
       "estUpsidePct": -0.2,
       "profile": {
         "industry": "Utilities - Regulated Electric",
@@ -11325,7 +11325,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/POWERGRID/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=POWERGRID",
         "highlights": [
@@ -11372,10 +11372,10 @@
             "tone": "Cautious"
           },
           {
-            "title": "Rajesh Power H1FY27: PAT up 35%, targets \u20b95,000 crore order book - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQaUJqX3p0eVM4eUxxR2NxQlJUTmpiQ1FWZ29RMFVzUGZsSWd5bTNBUkNfaTdmNXFYMHZ6UFlDM2l0X2pndHd4V2pBOHFEa09ZSVJUN0tJckhUM1V1bkYzeWlxajhvTHlObDJ0N3dEaGNybFJDZnY3NDk3ejV0VFRGc2dqaU5xelB6alBraGRfVWJobGl6VERvTktCMzNHWkhRQURCVGgxWEI0ZnBJVWU1b29CcXE0Qldi?oc=5",
-            "pubDate": "Mon, 02 Nov 2026",
-            "tag": "Guidance",
+            "title": "Vikran Engineering wins Rs 120.69 crore work order from Power Grid Corporation of India Limited - scanx.trade",
+            "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNeDFvVmRjc3hqYUFTcmVDSUNNdXFRMGRFY0lxV192bTVEaDMxRGVGaFVtQTZYeXMybzMzelJjZlhkc00xSkVrbEtIdVA3b2pwY1RtWks5MHFVWEFjUTV3eExaNmlYYUh2UGEwWm1HT3E0VWx6RlhlRTBxVXlUX3hBUExLZU9sbHh3aGphODlNUVJlTzR6UnBIZ3EzOU9kSUYzSy1reEZsNnFvOWU0UnROVXBySVplMWRicHJtaFIwMk1RNEEyMklJd004a0dhYWtFVlpOM3lDWmpDY0VKTi1HcllpVjFnN28?oc=5",
+            "pubDate": "Thu, 30 Jul 2026",
+            "tag": "Update",
             "tone": "Positive"
           },
           {
@@ -11395,11 +11395,11 @@
       "symbol": "NESTLEIND",
       "company": "Nestle India",
       "sector": "FMCG",
-      "mcapCr": 248193.0,
-      "ltp": 1287.1,
-      "pe": 61.41,
-      "forwardPe": 51.77,
-      "pb": 42.93,
+      "mcapCr": 247441.0,
+      "ltp": 1283.2,
+      "pe": 61.22,
+      "forwardPe": 51.61,
+      "pb": 42.8,
       "evEbitda": 41.44,
       "roe": 79.86,
       "debtEq": 0.08,
@@ -11430,9 +11430,9 @@
         "revAccelDelta": 5.54
       },
       "isFinancial": false,
-      "estBear": 1386.2,
-      "estBase": 1692.02,
-      "estBull": 1823.8,
+      "estBear": 1382.0,
+      "estBase": 1686.89,
+      "estBull": 1818.3,
       "estUpsidePct": 31.46,
       "profile": {
         "industry": "Packaged Foods",
@@ -11659,10 +11659,17 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/NESTLEIND/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=NESTLEIND",
         "highlights": [
+          {
+            "title": "Q1 earnings review: What Nestle India and Tata Consumer results say about FMCG demand - Upstox",
+            "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOUlp3LUVqaWIyTV9mcERtelk3WDU5bnV4LWNoYkliejcxNmtTT3ZHb0U2bzBQeVBxOUFGRU5JTTRjSFQ2cVhjMDkxazhMZXljbE9yUEhzVG1LMHozSlo3anBXMWZfeG04OHFYbUQxaHBJZXVZNzAwS1d2LU5vU3REY3RWakpZazJsWDM5ODJsU3pwTklsR2dHOHdfTWdhWk1EVERoMTF3ck5zalRWN2ttWG9iQ0t1TjQwRHhEMWhVSzFZVlpXSmpvOHIxR0gtdnVFMlN6d1Q3QTZyV0liX2Z4MTlkUlJ4T3N2RVFn?oc=5",
+            "pubDate": "Tue, 28 Jul 2026",
+            "tag": "Growth & Results",
+            "tone": "Neutral"
+          },
           {
             "title": "Earnings call transcript: Nestl\u00e9 posts stronger Q3 2026 growth, shares steady - Investing.com",
             "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPOS15dVAxNTZzRDRYeDlZNjE3RWg5dnNuc01MaTE5Z05ENFh3Um5Rdk9RZ0hEcUpSdHUxamYzMklINXBBWUloX19ScDhRajhxN0swTXNEMWVTckMwZDd5ZzRNQ1Z6Q2hxQWFWUUF4VFNXWkdTdUc0TzRtTkw2Q01NT3g3dzJKb2FocVA4ZzVmNFZoVEI3RU9hcWU4U2VGUWpEblZ6SkxNZkxQM1d0MEpjcmpLY0ZqRDhpN011TDJmNG0wX0VkZ1lYOERhOA?oc=5",
@@ -11688,13 +11695,6 @@
             "title": "Q2 earnings may support market sentiments but global cues remain negative - The New Indian Express",
             "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPeldCQ0RqVW1DdlhrckRBdXdVSDMwRjJtOUFvYmFLWGhMdnh5QWQza3ZXOVJLOU9OdmVMYzNRM1o1blRRbXhiNWxVbElNVmRaYVF5VkVjMEV0VkliMi10M21mbDBmTFlkY0VwWEZTRTNZbWVMU0tIQnpBeUhtV1pVSTFLZkM0Vk0tSVNQeGk2SkNEZFBGNkp2QUV1LTAza2o5RzQ2WEwzRzZVeWVod0hFYjRvT2hkTHpsd0IxTDhHSHF3UVNld0HSAdMBQVVfeXFMT25LZVVra0tJZkRNQmxuSFRGd3VOMUdVeFpQakg3YlA1UkwyaUswb29VTE9BMGh2ZV9RWFliV1oxOUs5Sl9oLUduNjdxSzNORlV1Z0tEZ3kzNWlDcjlMXzZUOVlEQ1FkWW1QQmlqSzlkbHNXV3VRbk5GSFNzVjBSX0FSVkVqNVdIS0owcjY3bGFPUjIycURoSGpuMWlwVG1SZUNuZ3FsTnV2cXVoNHZ5ejhrX0ZHT0JNOUk2a0d5NGluZV9EOFY3Z2t6UDRmWEd4TFhpNA?oc=5",
             "pubDate": "Sun, 11 Oct 2026",
-            "tag": "Growth & Results",
-            "tone": "Neutral"
-          },
-          {
-            "title": "Bandhan Bank shares tumble 19% post Q1 results; here\u2019s why the stock crashed despite healthy earnings - Upstox",
-            "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNemFzaFFhRkM3OVdaTU5US1JLRm9kVHltVTFzZzItdkhUMFlVYjhLYTRjWFQtUDU5NEQ0UHRLYTFOUkx5VnN0cVBGS1lBY2lNaklFN0hvS3kzdkp0d0JwNEtET1V0ME15Q3lJRkZxN0wyOWpyc3VIN3Z0NG5hdjl5eHpJWm9VMll1dzByWlpuajhiYVJ3TnQ0eHYzel9icGJKRURZZk1RRzVUbXJqRUhtaEdHbURTX0hXbjNiSTZpNHJRMDJCZlRMR0t6RWdncTVaN3dSZ2tKWmo0VDNQTXJldkJqdFcteEx0MEJJdlRNQQ?oc=5",
-            "pubDate": "Wed, 22 Jul 2026",
             "tag": "Growth & Results",
             "tone": "Neutral"
           },
@@ -11729,11 +11729,11 @@
       "symbol": "ASIANPAINT",
       "company": "Asian Paints",
       "sector": "Consumer Durables",
-      "mcapCr": 235945.0,
-      "ltp": 2461.7,
-      "pe": 48.79,
-      "forwardPe": 40.72,
-      "pb": 10.85,
+      "mcapCr": 235591.0,
+      "ltp": 2458.0,
+      "pe": 48.71,
+      "forwardPe": 40.61,
+      "pb": 10.84,
       "evEbitda": 34.31,
       "roe": 23.02,
       "debtEq": 0.21,
@@ -11743,15 +11743,15 @@
       "divYield": 1.16,
       "cfoPatRatio": 1.64,
       "fcfMargin": 15.76,
-      "fcfYield": 2.37,
-      "fundamentalScore": 72.6,
+      "fcfYield": 2.38,
+      "fundamentalScore": 70.8,
       "scoreBreakdown": {
         "growthDelta": 21.0,
         "cashFlow": 23.5,
         "balanceSheet": 20.0,
         "valuation": 6.5,
         "quarterlyMomentum": -0.2,
-        "concallGuidance": 1.8
+        "concallGuidance": 0.0
       },
       "growthMetrics": {
         "revCagr": 1.1,
@@ -11764,10 +11764,10 @@
         "revAccelDelta": 4.0
       },
       "isFinancial": false,
-      "estBear": 2190.9,
-      "estBase": 2656.67,
-      "estBull": 3027.9,
-      "estUpsidePct": 7.92,
+      "estBear": 2187.6,
+      "estBase": 2626.13,
+      "estBull": 3023.3,
+      "estUpsidePct": 6.84,
       "profile": {
         "industry": "Specialty Chemicals",
         "businessSummary": "Asian Paints Limited, together with its subsidiaries, engages in the manufacture, distribution, and sale of paints, coatings, and products related to home decoration and bath fittings, kitchen, and wardrobe in India, Asia, the Middle East, Africa, and the South Pacific region. The company offers wall coverings, waterproofing products, adhesives; and bath fittings and sanitaryware, modular kitchens and wardrobes, fabric, furnishings, rugs, decorative lightings, unplasticized polyvinyl chloride windows and door systems, furniture, textures and painting aids, and mechanized tools. It also provides color consultancy, projects, home painting services, waterproofing and wood solutions, and assure services; and interior and exterior wall finishes, enamels, tools, undercoats, thinners, and varnishers. The company offers its products under the Asian Paints, SCIB Paints, Apco Coatings, Asian Paints Berger, Taubmans, Asian Paints Causeway, and Kadisco Asian Paints brand names. It serves homeowners, large projects, dealers, corporates, architects, interior designers, contractors, and influencers through multi-channel distribution network comprising wholesalers, distributors, retail outlets, and e-commerce platforms. Asian Paints Limited was founded in 1942 and is headquartered in Mumbai, India.",
@@ -11997,7 +11997,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/ASIANPAINT/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=ASIANPAINT",
         "highlights": [
@@ -12009,18 +12009,18 @@
             "tone": "Cautious"
           },
           {
+            "title": "Asian Paints Q1: Margin Surprise Steals the Show Despite Volume Miss - NiftyTrader",
+            "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVVotWDZBMDR3cHFMLVc4QncxWmlaR3JEU0gwR3lIRUI0VEx0WEhjZXVvMGN2N1ZicEN1Wk1FQk5XZXJuU3pabll2ZFpGc29uM3cwWEl2djFxTGNsNm9XalNSWlZzX0NuN1lZWDE2WkRvRFdTbVUta25fSnI5R0QwY2Zwem1ldw?oc=5",
+            "pubDate": "Wed, 29 Jul 2026",
+            "tag": "Margins",
+            "tone": "Cautious"
+          },
+          {
             "title": "Asian Paints Limited Reports 16.9% Q2 Sales Growth, Margin Drops - Multibagg AI",
             "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRENkamdXZlFOaFZoU2VOeWhxaE1VSnhrRVB0Yld3N2tucFp4VUpNMUpac09RaFhkRkZfUGpNNGtMcDlBYXNma21EQ0p0d2cxeU9lUmZkSHdWbGN4RTU4MUlvMEtPOXhubWFDZDlJekR1c3JqazhYTHl1SVhCWUFDMFFjUHVoQ25wbVlQdHZ4b3RFUFI0N3NvZjBxMzhNelFpWlJz?oc=5",
             "pubDate": "Tue, 03 Nov 2026",
             "tag": "Margins",
             "tone": "Positive"
-          },
-          {
-            "title": "Stocks to Watch Today Oct 29: Jio Rally Faces Test as Suzlon, Asian Paints Report - NiftyTrader",
-            "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQeTZ5d3M5RTlTc04ySGlzWjFESDhZZEpBYy1nb0FJYi1PZE5KRzA3dXZZTGJFRmhfMnVyUURYQnEtR0ZfLWItZXU0QzV4TFU3dWJGMHFxcDIyanNJYWlVOEtqeF9USFpqeS1sZnJzR2REME5YTnJBYmM2M0ctcWJnZw?oc=5",
-            "pubDate": "Thu, 29 Oct 2026",
-            "tag": "Update",
-            "tone": "Neutral"
           },
           {
             "title": "Asian Paints Q2 net profit rises 7.5% to Rs 1,068 cr, revenue jumps 17%; margins shrink amid raw material... - Moneycontrol.com",
@@ -12067,9 +12067,9 @@
       "symbol": "COALINDIA",
       "company": "Coal India",
       "sector": "Metals & Mining",
-      "mcapCr": 234892.0,
-      "ltp": 381.15,
-      "pe": 7.04,
+      "mcapCr": 234708.0,
+      "ltp": 380.85,
+      "pe": 7.03,
       "forwardPe": 6.77,
       "pb": 1.84,
       "evEbitda": 4.3,
@@ -12081,7 +12081,7 @@
       "divYield": 10.66,
       "cfoPatRatio": 1.39,
       "fcfMargin": 18.24,
-      "fcfYield": 13.08,
+      "fcfYield": 13.09,
       "fundamentalScore": 65.0,
       "scoreBreakdown": {
         "growthDelta": 0.0,
@@ -12102,9 +12102,9 @@
         "revAccelDelta": -7.26
       },
       "isFinancial": false,
-      "estBear": 322.8,
-      "estBase": 408.21,
-      "estBull": 452.4,
+      "estBear": 322.6,
+      "estBase": 407.89,
+      "estBull": 452.1,
       "estUpsidePct": 7.1,
       "profile": {
         "industry": "Thermal Coal",
@@ -12332,7 +12332,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/COALINDIA/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=COALINDIA",
         "highlights": [
@@ -12402,10 +12402,10 @@
       "symbol": "EICHERMOT",
       "company": "Eicher Motors",
       "sector": "Auto",
-      "mcapCr": 232308.0,
-      "ltp": 8461.5,
-      "pe": 38.91,
-      "forwardPe": 30.67,
+      "mcapCr": 232075.0,
+      "ltp": 8453.0,
+      "pe": 38.87,
+      "forwardPe": 30.64,
       "pb": 8.95,
       "evEbitda": 36.67,
       "roe": 24.89,
@@ -12437,9 +12437,9 @@
         "revAccelDelta": 6.58
       },
       "isFinancial": false,
-      "estBear": 9011.5,
-      "estBase": 11096.41,
-      "estBull": 11888.4,
+      "estBear": 9002.4,
+      "estBase": 11085.26,
+      "estBull": 11876.5,
       "estUpsidePct": 31.14,
       "profile": {
         "industry": "Auto Manufacturers",
@@ -12667,7 +12667,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/EICHERMOT/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=EICHERMOT",
         "highlights": [
@@ -12693,17 +12693,17 @@
             "tone": "Neutral"
           },
           {
-            "title": "TaMo PV narrows Q2 loss to \u20b95,451 cr as JLR recovery offsets costs - Business Standard",
-            "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOemszV015eGtLRThZTnVhU0I1Nkh6UVhmUGdjcGk4Z0JCNmxjMWFZSkdwWGFRN1U2bGVhWmpuLVpwdVBBNTRVY2xEbnlwdGZsMUJYdjMzSzVVd0N2SjFDVVVjVVloaUdvcUo4enJwMGtvXzJJMFo4T0lPU3F2VzhSMzgxMFduWjJweThvbk9vQ3NVSmJtcTZ0YWRmQnJUbUNMaERIUVZmbEtHT2lfYm4ycVhtZDFFZ1VtWThTQ3N3T2RXcEd0TkR1YUpyNjhKdHBRd25ocS1xQ04zUnFiQXfSAeMBQVVfeXFMUDF6d2hkdWlBdmhzaUNES3ZScWZGUXREYmd0N25oQzZzcnBYRkM3NVdRSnU2Ul90dDhCU05GRzBWel8zUTVBTE5BSm8tSGJaekFGMzVlRk1Qb3BIbGplb3RFSU5QVmdyeEpRNFUtRHdGOFJjbFRaMFZGdUNWZ1VCVDVuenNuRUVrSm1WQTNKZDVVU0hPakVhVi0xZHdFbVRaOTduTC1vUGpWZjBUNE9hS0xPLTU0enhwTUsyLXhfZVdXck5EWC1hclBPTlM4UW96a21YZXRLdS00NHZRU1E5NFQ3VVk?oc=5",
-            "pubDate": "Fri, 13 Nov 2026",
-            "tag": "Margins",
-            "tone": "Neutral"
-          },
-          {
             "title": "Eicher Motors Limited Q2 FY27 Revenue Rises 20% to \u20b97,422 Crore - Multibagg AI",
             "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPM1RVSy1tY2VQVFdFcGVvSllzRTNXaHNZc0l2akJlTHFqZ09BYVJqSzVraEJVT2UtYkFFSFpVYlFpQWtKN0NOYlVkcmFyY01vQTlmSGRFZXR2UTNOVmg3MXRoci1KNFQ0ckdIS0JDUmMtbTlPclJ3UnlaSlQ3OGdaVmVRNk5VVUlVdG5rd3d3OHhkZUpKT3QxYjhjeWszUk83SUR5Wg?oc=5",
             "pubDate": "Tue, 17 Nov 2026",
             "tag": "Guidance",
+            "tone": "Neutral"
+          },
+          {
+            "title": "TaMo PV narrows Q2 loss to \u20b95,451 cr as JLR recovery offsets costs - Business Standard",
+            "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOemszV015eGtLRThZTnVhU0I1Nkh6UVhmUGdjcGk4Z0JCNmxjMWFZSkdwWGFRN1U2bGVhWmpuLVpwdVBBNTRVY2xEbnlwdGZsMUJYdjMzSzVVd0N2SjFDVVVjVVloaUdvcUo4enJwMGtvXzJJMFo4T0lPU3F2VzhSMzgxMFduWjJweThvbk9vQ3NVSmJtcTZ0YWRmQnJUbUNMaERIUVZmbEtHT2lfYm4ycVhtZDFFZ1VtWThTQ3N3T2RXcEd0TkR1YUpyNjhKdHBRd25ocS1xQ04zUnFiQXfSAeMBQVVfeXFMUDF6d2hkdWlBdmhzaUNES3ZScWZGUXREYmd0N25oQzZzcnBYRkM3NVdRSnU2Ul90dDhCU05GRzBWel8zUTVBTE5BSm8tSGJaekFGMzVlRk1Qb3BIbGplb3RFSU5QVmdyeEpRNFUtRHdGOFJjbFRaMFZGdUNWZ1VCVDVuenNuRUVrSm1WQTNKZDVVU0hPakVhVi0xZHdFbVRaOTduTC1vUGpWZjBUNE9hS0xPLTU0enhwTUsyLXhfZVdXck5EWC1hclBPTlM4UW96a21YZXRLdS00NHZRU1E5NFQ3VVk?oc=5",
+            "pubDate": "Fri, 13 Nov 2026",
+            "tag": "Margins",
             "tone": "Neutral"
           },
           {
@@ -12714,17 +12714,17 @@
             "tone": "Positive"
           },
           {
-            "title": "Weekly News Wrap: Tata Motors PV Slips to Loss, Royal Enfield Brings Forward Capacity, BYD Launches Denza in India - Autocar Professional",
-            "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWm9iSmpiaTZWNXFHQkJyb3ZYckVCc0pxNlJRSjNvX0owLUE4WmdSNDVwdzFyVGZiR1dvZ2V2X0JXSVRXMl8zakMwTXJWOS11WnFJOXVkdVFrWjBrc3NoSTZmQU1TLXNIbDBVdGpmZlFNZXN4c0dRTHFwcW5oT3ZXWlZPRU9jRUl4Q2VwR2FNcWd6M0tLQU9QRlk3bmd4TkEyU05tTnN4bnFLcjZZSUFZdnhBUk1BMlhMY3VRZjYzM3hneWVQZFB6aUl3WFlUSUFLc2ZUWFBZM3hCYlFySUYxTTdNY9IB6wFBVV95cUxPMDg4ZXh5SktJbFlBaDAySXBrREhXeGEwSmxpejdqazhDZC1KMkllV3UzS2NHMTdqZUxKNUdOVjdidnNndDQ2NlRoYnFfd18xXzlRUHdLeHVjX0IwYWt0UHo1bDZXenh2Y0Vra21GT1BuYnBZdk5tQS1peGp0aUxTSjFJMkRTaXV6QjZoWm9VMXVyaHpWSDBxMW5QS3JlU2ZvUFpBc0F5ZzMtdkxVc09vbG9TUEQtdEFFUjZpNlBuSHROMFVia1FwUlR0ZTBqbnM1WDd1anBVZ1l3Vl9HZkNFbDRSbDFjc2JEVGM0?oc=5",
-            "pubDate": "Sun, 15 Nov 2026",
-            "tag": "Update",
-            "tone": "Neutral"
-          },
-          {
             "title": "Adani Enterprises Q1 FY27 Results Today, July 29, 2026; Conference Call Scheduled for 5:00 PM IST - NiftyTrader",
             "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5EOXY0TDFyZnFGZ0VMdlQ1NHo4V3NjeTl1Z0cxX1RVU0kwM2FucU54dXpxVlEwQjE2OEhVdHVock1zNDU0Ukt1cDhPT29ZNlJJdjg0aWNDQnAxZWZRV19jOWpZZklQb0N0ekw0UGRR?oc=5",
             "pubDate": "Wed, 29 Jul 2026",
             "tag": "Guidance",
+            "tone": "Neutral"
+          },
+          {
+            "title": "Weekly News Wrap: Tata Motors PV Slips to Loss, Royal Enfield Brings Forward Capacity, BYD Launches Denza in India - Autocar Professional",
+            "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWm9iSmpiaTZWNXFHQkJyb3ZYckVCc0pxNlJRSjNvX0owLUE4WmdSNDVwdzFyVGZiR1dvZ2V2X0JXSVRXMl8zakMwTXJWOS11WnFJOXVkdVFrWjBrc3NoSTZmQU1TLXNIbDBVdGpmZlFNZXN4c0dRTHFwcW5oT3ZXWlZPRU9jRUl4Q2VwR2FNcWd6M0tLQU9QRlk3bmd4TkEyU05tTnN4bnFLcjZZSUFZdnhBUk1BMlhMY3VRZjYzM3hneWVQZFB6aUl3WFlUSUFLc2ZUWFBZM3hCYlFySUYxTTdNY9IB6wFBVV95cUxPMDg4ZXh5SktJbFlBaDAySXBrREhXeGEwSmxpejdqazhDZC1KMkllV3UzS2NHMTdqZUxKNUdOVjdidnNndDQ2NlRoYnFfd18xXzlRUHdLeHVjX0IwYWt0UHo1bDZXenh2Y0Vra21GT1BuYnBZdk5tQS1peGp0aUxTSjFJMkRTaXV6QjZoWm9VMXVyaHpWSDBxMW5QS3JlU2ZvUFpBc0F5ZzMtdkxVc09vbG9TUEQtdEFFUjZpNlBuSHROMFVia1FwUlR0ZTBqbnM1WDd1anBVZ1l3Vl9HZkNFbDRSbDFjc2JEVGM0?oc=5",
+            "pubDate": "Sun, 15 Nov 2026",
+            "tag": "Update",
             "tone": "Neutral"
           }
         ]
@@ -12737,11 +12737,11 @@
       "symbol": "HINDZINC",
       "company": "Hindustan Zinc",
       "sector": "Metals & Mining",
-      "mcapCr": 223477.0,
-      "ltp": 528.9,
-      "pe": 10.73,
+      "mcapCr": 223350.0,
+      "ltp": 528.6,
+      "pe": 10.72,
       "forwardPe": 10.39,
-      "pb": 7.46,
+      "pb": 7.45,
       "evEbitda": 6.85,
       "roe": 95.41,
       "debtEq": 0.22,
@@ -12772,9 +12772,9 @@
         "revAccelDelta": 12.77
       },
       "isFinancial": false,
-      "estBear": 627.3,
-      "estBase": 763.73,
-      "estBull": 807.1,
+      "estBear": 626.9,
+      "estBase": 763.3,
+      "estBull": 806.6,
       "estUpsidePct": 44.4,
       "profile": {
         "industry": "Other Industrial Metals & Mining",
@@ -13013,7 +13013,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/HINDZINC/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=HINDZINC",
         "highlights": [
@@ -13083,11 +13083,11 @@
       "symbol": "DMART",
       "company": "Avenue Supermarts",
       "sector": "Retail",
-      "mcapCr": 223163.0,
-      "ltp": 3421.0,
-      "pe": 71.93,
-      "forwardPe": 51.48,
-      "pb": 8.55,
+      "mcapCr": 223398.0,
+      "ltp": 3424.6,
+      "pe": 71.61,
+      "forwardPe": 51.65,
+      "pb": 8.56,
       "evEbitda": 42.94,
       "roe": 12.72,
       "debtEq": 0.16,
@@ -13118,9 +13118,9 @@
         "revAccelDelta": -1.18
       },
       "isFinancial": false,
-      "estBear": 2883.9,
-      "estBase": 3629.68,
-      "estBull": 4047.0,
+      "estBear": 2886.9,
+      "estBase": 3633.5,
+      "estBull": 4051.3,
       "estUpsidePct": 6.1,
       "profile": {
         "industry": "Discount Stores",
@@ -13354,7 +13354,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/DMART/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=DMART",
         "highlights": [
@@ -13424,8 +13424,8 @@
       "symbol": "GRASIM",
       "company": "Grasim Industries",
       "sector": "Cement",
-      "mcapCr": 211565.0,
-      "ltp": 3119.1,
+      "mcapCr": 211586.0,
+      "ltp": 3119.4,
       "pe": 43.22,
       "forwardPe": 30.19,
       "pb": 1.98,
@@ -13439,14 +13439,14 @@
       "cfoPatRatio": -3.59,
       "fcfMargin": -19.06,
       "fcfYield": -15.8,
-      "fundamentalScore": 61.8,
+      "fundamentalScore": 63.0,
       "scoreBreakdown": {
         "growthDelta": 30.0,
         "cashFlow": 1.5,
         "balanceSheet": 6.5,
         "valuation": 20.0,
         "quarterlyMomentum": -1.0,
-        "concallGuidance": 4.8
+        "concallGuidance": 6.0
       },
       "growthMetrics": {
         "revCagr": 14.25,
@@ -13459,10 +13459,10 @@
         "revAccelDelta": 3.9
       },
       "isFinancial": false,
-      "estBear": 3867.7,
-      "estBase": 4494.0,
-      "estBull": 4928.2,
-      "estUpsidePct": 44.08,
+      "estBear": 3868.1,
+      "estBase": 4516.89,
+      "estBull": 4928.7,
+      "estUpsidePct": 44.8,
       "profile": {
         "industry": "Building Materials",
         "businessSummary": "Grasim Industries Limited, together with its subsidiaries, primarily produces cellulosic fibres, diversified chemicals, fashion yarns, and fabrics in india and internationally. The company operates through Cellulosic Fibres, Chemicals, Building Materials, Financial Services, and Others segments. It offers cellulosic staple fibre; and cellulosic fashion yarn; chlor-alkali comprising caustic soda; chlorine derivatives; and specialty chemicals, such as epoxy polymers and curing agents. The company also provides grey cement, white cement-based putty, and ready-mix concrete; and decorative paints, including exterior and interior emulsions, waterproofing, textures and designer finishes, enamels, colorants, wallpapers, stainers and non-mechanized tools, and wood finishes under the Birla opus brand name. In addition, it operates Birla Pivot, a business-to-business e-commerce platform for building and construction materials; and offers non-banking financial services, housing finance, equity broking, wealth management, asset management and reconstruction, and health and life insurance services. Further, the company provides textile products, such as linen fabrics, wool tops and worsted yarn, and cotton fabrics under Linen Club, Cavallo, Soktas, and Giza House brands; and manufactures and sells ceramic and composite insulators for transmission and distribution lines, sub-stations, equipment, and railway industries, as well as engages in generating clean energy using solar, wind, hybrid, floating solar systems, and battery storage solutions. The company was incorporated in 1947 and is based in Mumbai, India.",
@@ -13704,13 +13704,13 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/GRASIM/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=GRASIM",
         "highlights": [
           {
-            "title": "Glass Wall Systems Q1FY27 Results: Revenue up 36% YoY, EBITDA margin falls to 21.1% - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZjNseUxVVlpTOVRXNmlxLVJ4SEg1RUJxV0trQXpxdm1qZ3Nqa2lmT0NseHppd0lKZGdja0czdExrWVN0OGsweE95VHZaWUo1blBaalE2amktd2dXb0lxQ0RqWFNuQ1RHOFROWVV1NW5kRDFPbW1leXo0eG9idHQ4T2RVRzIzNC04a2NSa2FmaUxnNm1remR4Q0VXZHM1Sk1QNHZ4aE1CWlBJTDBVNmQzZQ?oc=5",
+            "title": "Garware Hi-Tech Q2FY27 Results: Revenue up 22%, EBITDA guidance raised - scanx.trade",
+            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQblR5T3BDSFprZ3ZRZUlDcFhlazA1cVEyNmF5eHRhS3FfQXRwdUFrZFlQbXB4amFVaUhBQmpuQnFiWGp6Y2ItNDAzZ1ZpcURqbWFuLXF5aDBMa1Jjc0g3NG82VUlBYzg3Q2dGd0tRYnhMNDJnMnJXSG1VUXVQNjJpcDd2aXB5b2ZVMFc5aUcyM1F3Z2lRd1hhQkFEV1NfV2JiUzNTUEtibHA?oc=5",
             "pubDate": "Sat, 26 Dec 2026",
             "tag": "Guidance",
             "tone": "Positive"
@@ -13723,31 +13723,10 @@
             "tone": "Neutral"
           },
           {
-            "title": "Garware Hi-Tech Q2FY27 Results: Revenue up 22%, EBITDA guidance raised - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQblR5T3BDSFprZ3ZRZUlDcFhlazA1cVEyNmF5eHRhS3FfQXRwdUFrZFlQbXB4amFVaUhBQmpuQnFiWGp6Y2ItNDAzZ1ZpcURqbWFuLXF5aDBMa1Jjc0g3NG82VUlBYzg3Q2dGd0tRYnhMNDJnMnJXSG1VUXVQNjJpcDd2aXB5b2ZVMFc5aUcyM1F3Z2lRd1hhQkFEV1NfV2JiUzNTUEtibHA?oc=5",
-            "pubDate": "Sat, 26 Dec 2026",
-            "tag": "Guidance",
-            "tone": "Positive"
-          },
-          {
             "title": "Stock Research Platform and Advisory Services in Indian Stock Market | marketsmithindia.com - MarketSmith India",
             "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQTRQcVFBUEN2LXRVYllwMHJ1cGdxM3hJRG9kdXRGT3NJMW9Gbmw5TDE3QzF3aVRNLV8tbkRHOGJXM0dZSGI0MWFQUWZRTGk4blpwQVFsNF9qc2ViZ2xHODZkZF9qZnQ0aGc1MkxQMDBJcVkwdFRkcm5vZGptcGxCTEpIT1hZN1lONnc?oc=5",
             "pubDate": "Sun, 29 Nov 2026",
             "tag": "Update",
-            "tone": "Neutral"
-          },
-          {
-            "title": "Infosys Q2 results, dividend 2026 amount, record date announcement date-time: Preview, earnings schedule, history, yield - Livemint",
-            "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOSWFuX2FpdmNSWjZscFVoVXZyaFBDMFJENktVWktHQUlJT3UyVFdGMUZJUTA2NmZzUmc1Vng4MGxkdDFxcHpySVVtVWJIOVJYb2pncHdkR0NBUjdxT1NuYzJXRmVWYTZzbTMwcjV5NXA3dl9VRkJKaVlyLWZDREZKNVRGdXY0YVhvVVFSOHZFNENzYkx5aURaUDBtbUNGTGRLQlZ4Z2RadDY0Sy1PSnd4aHFPdVA5aEFkcXFqRloxWUQ2WFFjVmJoQmtYUFdIUlpXSGc0YzlORjFzcXlpdHpTZHIwM0dCRFBwYlpteTAyNWMwWnAzVDdqMXpsM0hQTDgxck5LU05VZmhqUTg4TEJQSU930gGXAkFVX3lxTE92M3hlaEhsUDlKaTBqRG5sS1hEbjYxWG5YMUgxbGdCaXdfamhBdXFTVjRyVWM5VExnRUNuWmJQSHYtQmVPTDZ6bmlrMkR1UmgzVU1qUFBvRHVfQ0hPQ0xzQ1d4WW55QlpnekNGVlRDNF9IUElXQVk0bTNIMTdQZW1SamdSVnVDc09jZUNKT252MnlyazBGR2JtdjBRTEl6alFSMVl5eW1xbGxqOHBBdXU1clpOVi1DN2ZyNklHTjQ4UU1RRzhJSHpVLTlmdm1pSGI2WDZMUDRHbzFZVTRURWt1YkxYQ1psXzZoTWNJTGNhMUhlQlhiUVVYWEo2ckZZdS1tZ1VZMU1FdldHRE10V0E3bnNLSERBSQ?oc=5",
-            "pubDate": "Wed, 21 Oct 2026",
-            "tag": "Growth & Results",
-            "tone": "Positive"
-          },
-          {
-            "title": "Grasim Industries Q4 Results 2026: Date, Revenue, PAT - Univest",
-            "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5SSkVWdEcwaVlsa19TZHJtdVJBUVVEdGNfX0NtODV4THNFR2g2MlJsVEFSaEl4cFk1TzYxYjJZalFkeW1wTGUtcU9xaFN0QmExVGd1UllRTW83NDlKcG5UR3dDSlBJMjZGZXc?oc=5",
-            "pubDate": "Mon, 23 Nov 2026",
-            "tag": "Growth & Results",
             "tone": "Neutral"
           },
           {
@@ -13758,11 +13737,32 @@
             "tone": "Positive"
           },
           {
-            "title": "IDFC First Bank upgrades FY27 NIM to 5.8%, cuts credit cost guidance - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZEZ0anVyaVZfZHE1ZUpZMGp0MUx3cDZReWZoVUZpLV9OeGh0UF9Xb0o4d0xYWHFZVC10cm85dlozNlI3RkNmYmRISlRsTWswcmRqOW16LWpuN3Nlb3N0N3ZtTjc3ZURqTUEwdkhCU044SV91M3dKbTdLbFgyUmxULUVyemo3aXo3UkM3eFpQaVhrSm9OUlpwbldZU0duYmxyY1c1dlJHZTJUZ3JRbU91UjFqa3Bza25FMnJmaEZ1VjVXQkJZZFVycw?oc=5",
-            "pubDate": "Sat, 26 Dec 2026",
+            "title": "Infosys Q2 results, dividend 2026 amount, record date announcement date-time: Preview, earnings schedule, history, yield - Livemint",
+            "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOSWFuX2FpdmNSWjZscFVoVXZyaFBDMFJENktVWktHQUlJT3UyVFdGMUZJUTA2NmZzUmc1Vng4MGxkdDFxcHpySVVtVWJIOVJYb2pncHdkR0NBUjdxT1NuYzJXRmVWYTZzbTMwcjV5NXA3dl9VRkJKaVlyLWZDREZKNVRGdXY0YVhvVVFSOHZFNENzYkx5aURaUDBtbUNGTGRLQlZ4Z2RadDY0Sy1PSnd4aHFPdVA5aEFkcXFqRloxWUQ2WFFjVmJoQmtYUFdIUlpXSGc0YzlORjFzcXlpdHpTZHIwM0dCRFBwYlpteTAyNWMwWnAzVDdqMXpsM0hQTDgxck5LU05VZmhqUTg4TEJQSU930gGXAkFVX3lxTE92M3hlaEhsUDlKaTBqRG5sS1hEbjYxWG5YMUgxbGdCaXdfamhBdXFTVjRyVWM5VExnRUNuWmJQSHYtQmVPTDZ6bmlrMkR1UmgzVU1qUFBvRHVfQ0hPQ0xzQ1d4WW55QlpnekNGVlRDNF9IUElXQVk0bTNIMTdQZW1SamdSVnVDc09jZUNKT252MnlyazBGR2JtdjBRTEl6alFSMVl5eW1xbGxqOHBBdXU1clpOVi1DN2ZyNklHTjQ4UU1RRzhJSHpVLTlmdm1pSGI2WDZMUDRHbzFZVTRURWt1YkxYQ1psXzZoTWNJTGNhMUhlQlhiUVVYWEo2ckZZdS1tZ1VZMU1FdldHRE10V0E3bnNLSERBSQ?oc=5",
+            "pubDate": "Wed, 21 Oct 2026",
+            "tag": "Growth & Results",
+            "tone": "Positive"
+          },
+          {
+            "title": "Dollar Industries Q2FY27 Results: EBITDA margin dips 155 bps, guides 11-13% revenue growth - scanx.trade",
+            "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdTFwV1d1U0pFYURJM2NmQmw2ckRSY3Q1Wk9ibDZ0aVJoSXpUelowOUFnRFFtSDlFQWlPc05EdV9mak40Zk1mbWZNQTJjQlRWdG5pbFIzaDctMWxHckFUYkFkb05mUnBlXzZUUV8zOGhrT0o3VnV2bG11czkxSm9wM21NUkw5NnJUZHlBME5qYnZoeVRFNUcwWWZkR2lhNkJHcWU5MWhrc1FZcEUyUElKT1l3eVZJNU9SMU9uTllualU?oc=5",
+            "pubDate": "Thu, 12 Nov 2026",
             "tag": "Guidance",
-            "tone": "Cautious"
+            "tone": "Positive"
+          },
+          {
+            "title": "Grasim Industries Q4FY26 Concall: Birla Pivot Eyes EBITDA Breakeven, UltraTech Targets 240+ MTPA - scanx.trade",
+            "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPOU00ZjU5cHFDMXZuVnFfQks4S2RPY0FrZmdPd2Q5NW4wOS15MmQ4ckpnV3BRS21LT0NTTlZGYko5Rnd1cXhNYS00NVB0VGE0bFJCZ2FvdFMxVGphYWs1aFJRWGFlWGVWSHR1MDNIejNnTHdHQ25NZVl4dnp5b2ZTeElSX1lEd2UwMHVsY0puMFNyNGJRTnZzWUpWTEFQdUt6bU1BNEo4N05vTUx4cFZMYnJzYlQxOXRLdWNOdGxTdlVyejZJUHl5bW9DQ1JQdDYyZjlqb0RiTVpSZ3ZYU0FMNDFLVzhzalg3UEE?oc=5",
+            "pubDate": "Mon, 18 May 2026",
+            "tag": "Guidance",
+            "tone": "Neutral"
+          },
+          {
+            "title": "Glass Wall Systems Q2FY27 Results: Management reaffirms 20-22% growth guidance - scanx.trade",
+            "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTjNKQ1dleDZkeXpVdDhiZWZfbjZvS0dkTWxoYVRmZENxMlNFTEpPc0xRV2RrTXBNLTJtZ0lRb2xrRU5md0JFckpacjdQcTVDYloxTVpxeWZGZFJFdEJHWTAxRmx5NlFGMTNpVEpKNDRVOVNyZGNnZVR0U2ZpZmxSTVdONTVjb3VHLW9SRW8wM040OWcxeHlSaDMwb3pidjZZaTVHSUxqVE9lM1JvbTR1YVh5RUlWcGY1LUVNeEtn?oc=5",
+            "pubDate": "Tue, 03 Nov 2026",
+            "tag": "Guidance",
+            "tone": "Positive"
           }
         ]
       },
@@ -13774,10 +13774,10 @@
       "symbol": "IOC",
       "company": "Indian Oil Corp",
       "sector": "Oil & Gas",
-      "mcapCr": 207836.0,
-      "ltp": 147.18,
-      "pe": 4.29,
-      "forwardPe": 7.87,
+      "mcapCr": null,
+      "ltp": 147.06,
+      "pe": 4.21,
+      "forwardPe": 7.65,
       "pb": 0.87,
       "evEbitda": 3.64,
       "roe": 22.62,
@@ -13788,15 +13788,15 @@
       "divYield": 2.21,
       "cfoPatRatio": 1.81,
       "fcfMargin": 5.3,
-      "fcfYield": 22.99,
-      "fundamentalScore": 94.5,
+      "fcfYield": null,
+      "fundamentalScore": 90.3,
       "scoreBreakdown": {
         "growthDelta": 26.0,
-        "cashFlow": 21.5,
+        "cashFlow": 18.5,
         "balanceSheet": 17.5,
         "valuation": 19.0,
         "quarterlyMomentum": 4.5,
-        "concallGuidance": 6.0
+        "concallGuidance": 4.8
       },
       "growthMetrics": {
         "revCagr": -1.78,
@@ -13809,10 +13809,10 @@
         "revAccelDelta": 6.68
       },
       "isFinancial": false,
-      "estBear": 175.4,
-      "estBase": 212.53,
-      "estBull": 225.5,
-      "estUpsidePct": 44.4,
+      "estBear": 175.3,
+      "estBase": 211.3,
+      "estBull": 225.3,
+      "estUpsidePct": 43.68,
       "profile": {
         "industry": "Oil & Gas Refining & Marketing",
         "businessSummary": "Indian Oil Corporation Limited, together with its subsidiaries, engages in the oil, gas, petrochemicals, and alternative energy source businesses in India and internationally. It operates through Sale of Petroleum Products; Sale of Petrochemicals; Sale of Gas; and Other segments. The company is involved in the refining, pipeline transportation and marketing, exploration and production of crude oil and gas, petrochemicals, gas marketing, alternative energy sources; operates crude oil, petroleum product, and natural gas pipelines; research and development, marketing, and petrochemical businesses; wind mill and solar power generation and downstream operations. It also engages in provision of natural gas; city gas distribution; invests in e and p; bulk explosives and blast-based services for coal, iron ore, and copper mining industries; and design and production of vacuum insulated cryogenic storage and transport vessels, such as aluminum cyrocans, small sized industrial use cryogenic vessels, small and large sized cryogenic vessels, and large and heavy pressure vessels, lube, and aviation equipment. In addition, the company offers XP95, XtraGreen, compressed natural gas, petrol gasoline, high speed diesel, XP100, SERVO lubes and greases, autogas, and XTRAPOWER-fleet card; PNG domestic, indane cooking gas, kerosene, non-fuel product, and LPG services; and indoor solar cooking system, indane LPG, bulk industrial fuels, Fuel@Call, aviation fuel, AVGAS 100 LL, marine oils, bitumen, fuel mgmt consumer pumps, non fuel alliances, natural gas, petrochemicals, special products, non PDS superior kerosene oil, consultancy, and technologies for licensing for motorist, households, businesses, society, suppliers, business partner, investor, overseas, and sports. The company was formerly known as Indian Oil Company Limited and changed its name to Indian Oil Corporation Limited in September 1964. Indian Oil Corporation Limited was incorporated in 1959 and is based in New Delhi, India.",
@@ -14050,7 +14050,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/IOC/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=IOC",
         "highlights": [
@@ -14083,13 +14083,6 @@
             "tone": "Positive"
           },
           {
-            "title": "Indian Oil posts first quarterly loss in 15 on crude price surge - Reuters",
-            "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTkhvaHY1MFJWVUlUUkNNSjhsMHVXa0NEanlyVlYxUmdIY0l3ZndEeXQtQ2cyVnJ4X05EcHhSQjQyb2dCb1VqMFkzRkQzQTF4VzBWY2dCVVQ3QXcwVkp1Tzg5dnRxR2NvMjNqbWJ4cEN3M0hOR2ZiMmpuejR2U2Nwc1lLMGpOSjBaRGpUdjh4SktIZE9tY25RNEYxQ0k4N1AtdWUxcDFscHF2czItcEI4?oc=5",
-            "pubDate": "Fri, 31 Jul 2026",
-            "tag": "Update",
-            "tone": "Positive"
-          },
-          {
             "title": "Indian Oil Corporation Limited outlook balances value and risks - Multibagg AI",
             "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxObVM0RG9hZWtHNWdyX08wbGhjOGplalZOZzlMZmZZdzhHZUJoUTU0eXY2MUpYZzBHMWxxTnBCdER1dkhjYkJwbjZPWWpnTmE2dVlpdEVkX25UcTMxbm1RSHdhdUxlMVJSRDBOSW44MlJmdl9pYkZzZDdUbzZjbkdRdllUZ3A4LWFKZl9VblBxTkxFbGlwWW5nZHVJZ09qaGtMNHc0Sk1LMA?oc=5",
             "pubDate": "Mon, 16 Nov 2026",
@@ -14109,10 +14102,17 @@
             "pubDate": "Sun, 01 Nov 2026",
             "tag": "Growth & Results",
             "tone": "Neutral"
+          },
+          {
+            "title": "COMMENTARY: India File: Reliance's results offer a real-world read on the Iran war - Reuters",
+            "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPel9Pck9kTFhkZVR0Y29oaWtaOW0xa2VPWVJyMzAxOHBadENMb3hUYlpZWGw5YlZyQlp5YUdKaXFMMHlIQks1dXhIVVFvckNmODJfalFnNXJJZUhkRG5uMHNNQzF0dWFVV2hZTHdkYmVQNzF4R3RGYnRQaFlmamhsdnVuSjdxVlAtUy1xSFlUaWo3UE9sNHp0eFlfck9XcDNlSXY2MkYzYkxacFE?oc=5",
+            "pubDate": "Mon, 27 Apr 2026",
+            "tag": "Growth & Results",
+            "tone": "Neutral"
           }
         ]
       },
-      "baseScoreAnnual": 84.0,
+      "baseScoreAnnual": 81.0,
       "baseUpsidePctAnnual": 37.2,
       "synced": true
     },
@@ -14120,11 +14120,11 @@
       "symbol": "INDIGO",
       "company": "InterGlobe Aviation",
       "sector": "Aviation",
-      "mcapCr": 206983.0,
-      "ltp": 5353.0,
+      "mcapCr": 206712.0,
+      "ltp": 5346.0,
       "pe": null,
-      "forwardPe": 24.74,
-      "pb": 41.44,
+      "forwardPe": 24.71,
+      "pb": 41.39,
       "evEbitda": 26.85,
       "roe": -60.12,
       "debtEq": 17.39,
@@ -14134,15 +14134,15 @@
       "divYield": 0.0,
       "cfoPatRatio": null,
       "fcfMargin": 25.61,
-      "fcfYield": 10.51,
-      "fundamentalScore": 28.9,
+      "fcfYield": 10.53,
+      "fundamentalScore": 29.5,
       "scoreBreakdown": {
         "growthDelta": 0.0,
         "cashFlow": 19.5,
         "balanceSheet": 2.0,
         "valuation": 2.5,
         "quarterlyMomentum": -0.5,
-        "concallGuidance": 5.4
+        "concallGuidance": 6.0
       },
       "growthMetrics": {
         "revCagr": 15.99,
@@ -14155,10 +14155,10 @@
         "revAccelDelta": -10.84
       },
       "isFinancial": false,
-      "estBear": 3575.8,
-      "estBase": 4691.37,
-      "estBull": 5395.8,
-      "estUpsidePct": -12.36,
+      "estBear": 3571.1,
+      "estBase": 4704.48,
+      "estBull": 5388.8,
+      "estUpsidePct": -12.0,
       "profile": {
         "industry": "Airlines",
         "businessSummary": "InterGlobe Aviation Limited, together with its subsidiaries, provides air transportation services under the IndiGo brand in India and internationally. The company offers pre-flight and post-flight ground handling operations; passenger and cargo services; and related allied services, such as in-flight sales, and other allied services at the airports. It also engages in aircraft and other aircraft-related equipment leasing. In addition, the company provides cargo transport; charter flights; hotel booking services through its website and mobile app. As of March 31, 2025, its fleet consisted of 441 aircraft. The company serves business and leisure travelers, students, and families. InterGlobe Aviation Limited was incorporated in 2004 and is based in Gurugram, India.",
@@ -14393,7 +14393,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/INDIGO/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=INDIGO",
         "highlights": [
@@ -14412,44 +14412,44 @@
             "tone": "Positive"
           },
           {
-            "title": "IDFC First Bank upgrades FY27 NIM to 5.8%, cuts credit cost guidance - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZEZ0anVyaVZfZHE1ZUpZMGp0MUx3cDZReWZoVUZpLV9OeGh0UF9Xb0o4d0xYWHFZVC10cm85dlozNlI3RkNmYmRISlRsTWswcmRqOW16LWpuN3Nlb3N0N3ZtTjc3ZURqTUEwdkhCU044SV91M3dKbTdLbFgyUmxULUVyemo3aXo3UkM3eFpQaVhrSm9OUlpwbldZU0duYmxyY1c1dlJHZTJUZ3JRbU91UjFqa3Bza25FMnJmaEZ1VjVXQkJZZFVycw?oc=5",
-            "pubDate": "Sat, 26 Dec 2026",
-            "tag": "Guidance",
-            "tone": "Cautious"
-          },
-          {
-            "title": "Supriya Lifescience cuts FY27 EBITDA guidance to 23-25% on LATAM issues - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNVk16d3k0c18xNnRJSlNLZEJqRWVVTmRqNTFvQWpIR29yNzZCVnJiUmJyaTB4U1RYNDNBMUlsV2xhcEZGM0l0WGJIREs2S05felJHX1gzbDdYNmljaS1SenBBelVfVC1fMm45V3c1Q2tuZmV1QldOZGFtaTFtNE5ZZEU5T2cydTRUdkNBZTNkd1hhc2NuMkdGb05nci12VkFDMDh2NjE2OVdqOHV1RzhwakEyMGVYNzJyS1BoZg?oc=5",
-            "pubDate": "Fri, 06 Nov 2026",
-            "tag": "Guidance",
-            "tone": "Cautious"
-          },
-          {
-            "title": "Rubicon Research Q2FY27 Results: EBITDA margin expands to 25%, profit up 32% - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPMnMxQ0NoR1JFNFc0dUFRcDBkTXE0X00wb25rSllpdFVOM1FRZXBSWXhac09ENmhRRG1IcmhqM3pPTXo5Sy0tNzBPSzJEb2lrRlpBeHBzX0dqWnVRT0lnSFJTU0xBRUdkVmJLUTBWN2VkMWdGSlB6TXRoWDlFMHM4SFJXTmFxX2YyVmNEdnh5azZGaG5Oa2cxN3JpZEJRejJOTVZQcVBWMEl4cml6bk1OQnN6STVtYlU?oc=5",
-            "pubDate": "Thu, 05 Nov 2026",
-            "tag": "Guidance",
+            "title": "Earnings call transcript: Indigo Paints posts strong Q1 2026 growth, shares rise - Investing.com",
+            "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQd0x3X0RNYUZIWTdGeTRpNnBBRGhIT3NEN08zQ3hfQ2Y3ck1jaUN5SnNmaktzM1lXY3QxM2d3RWdCdW92TlZmak5kSU9rcTVaTFBMTGVCYllIeDZka1JrZlBRWWdydmZkeFVnM0t5M04ySEt6RE03LUV3Z2VLODY0dGljalVTbmp4TmVXT0ZSQUJVMzczanhFMk12VlItbnFTMXpvWFZnemtuU0ttWkVzanZyZXRWaWU5QlR3WW5FVlBYRjdNOGdnMjNjN0pNUEU?oc=5",
+            "pubDate": "Fri, 14 Aug 2026",
+            "tag": "Growth & Results",
             "tone": "Positive"
           },
           {
-            "title": "Glass Wall Systems Q2FY27 Results: Management reaffirms 20-22% growth guidance - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTjNKQ1dleDZkeXpVdDhiZWZfbjZvS0dkTWxoYVRmZENxMlNFTEpPc0xRV2RrTXBNLTJtZ0lRb2xrRU5md0JFckpacjdQcTVDYloxTVpxeWZGZFJFdEJHWTAxRmx5NlFGMTNpVEpKNDRVOVNyZGNnZVR0U2ZpZmxSTVdONTVjb3VHLW9SRW8wM040OWcxeHlSaDMwb3pidjZZaTVHSUxqVE9lM1JvbTR1YVh5RUlWcGY1LUVNeEtn?oc=5",
-            "pubDate": "Tue, 03 Nov 2026",
-            "tag": "Guidance",
-            "tone": "Positive"
-          },
-          {
-            "title": "Shriram Finance Q2FY27 Results: Net profit rises 59% YoY to \u20b93,677 crore - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQZmJiYXdDLVBzQXAyWmZQWV84Mzl0c0ZadFFCNnNUYjh0LWdXT1Z4UDVaWkpaOVhxX0h4MmdVTjMyV3Axa1IzeENGN2hzZ3VmOTQwYU5zZGJhZkkzRlJpNUN3TUtiaXhKLWF6SWtIenYtUmlqdWhOMXBTbTFhN2dHNGF4dlJlUjBpLW80U2lwbTVnMzRVWlNfSkRycGIwTWU2cXcxcXRISllCT1RXVEw0cUNXM2F0SzBS?oc=5",
-            "pubDate": "Thu, 29 Oct 2026",
+            "title": "Indigo Paints (NSEI:INDIGOPNTS) Stock Forecast & Analyst Predictions - Simply Wall St",
+            "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbE44ajNkTFY4ZXZvZGVZbmpxbXJaZko3ZzNtaUc3RTRJSXI5YnMtaWVKNm1iVTI4SF8zTkhaMnd4R1k1RGpFQkczVnRIUUlYeXdiblNqOW5tYXgzdkVmNGVLZDc5ZUFJSXluS2dlaHlNNFZRS01BSno1NUFxcFVSSE5mZS0yU01Ga2txag?oc=5",
+            "pubDate": "Tue, 22 Dec 2026",
             "tag": "Guidance",
             "tone": "Neutral"
           },
           {
-            "title": "Lupin releases Q1FY27 earnings call transcript after record results - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNaUU1Tk13S2JKWDBpNWxwWUVtQUVKNndRRnJ1NW5FWDFwSWJSTGlfaDRDamVTNWZSdHVGQXBzV3BUSXljNVFsa2o5V0ZCR3kwZ2VoN2Q3LVJCTVpfcWpYN3o5VW5uUGUyNnRPQnY1NG1pQlh1Y3RFZGJ1TTR4YklxT3M3TDlhalR3NkN6Sld1Sk1YdmtMOFBPNE9zNWtzRkhjRWdRLWVadExSS0I0Qm9N?oc=5",
-            "pubDate": "Thu, 06 Aug 2026",
+            "title": "Jet fuel, fares and demand: What could shape IndiGo\u2019s earnings? - The Financial Express",
+            "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdU1taTlLVzlJMUZoS1NHTGFoWHhrVXJDMldRWlUtcGFhc3pYS3VGQ1ZUYUdFM2RTVFd1dGw2Z0h0NGJzUnA1bVVnWmxTVTYzQ3JDTXJMRDlSVXhuQ2tNOGxURXVPak0ybjNhUkRpVGFEeU9NZjJxNzZ4MWR0MFlDTFpSMEszY1VRa0FNVU5jZEl2UEs2dExJWlpnSnlaRlhyem41ckxpWkhEODZ2T2VoekpOU0hhcmdoVVJz0gHCAUFVX3lxTE1lN3RBd2c5eERwQzlmR3NNdUVYY3RRN1lnc1ZPLUVzLTVxZDN3WTBIU1VpblR5V1Q1WHFnd3h5ODJxSFl1OWNSLU1ORnVDekVDbkFoYlladHhRRWROaEFXc2VHVzd3amM0V2NlTzV1TWFSVS1yTG94TzFXNE1yLU5xa0JEMFZCX1ROdUJGRGd0dEpHNnpibHR4TzIxclhVLXIzR1pYdm5rdzlEQWc4ZFgyMnpkLW5fakhJVjg2SEFzX1JR?oc=5",
+            "pubDate": "Wed, 07 Oct 2026",
+            "tag": "Growth & Results",
+            "tone": "Neutral"
+          },
+          {
+            "title": "Stock Picks Today: Axis Bank, HDFC Bank, IndiGo, Mankind Pharma And More On Brokerages' Radar - NDTV Profit",
+            "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxOckFhVUhOQ205Qm01bkNzLVlQQjNKSmUzcUFHRC13cGh3ck1YSThYakt3Q1pMLThUUnN1RDlWTnZuVFpNejdrM0Z6a0hMU011NjZCUlJPMEZubnF0NVUxNUxwWDIzNUxyaUxNMlRiOGo5RWFMdC1KQS1SYlZDeVc2dkFPUjlIMkJGZXFMNVpCdzFVUC1EUnBtVXNhWURINlo4dnEyUFlPSWxpZGx0MGMwbUxQczFISERvY0NYc3FQU3NDa2VZVXlpMzBRTy1oenFGNnNUeUJqeGhrZUUtTDRMNWRFODMzTFJQVk5sSlc4N0FsZGdfSDV4cThSdVl0SWpWbFhncEtLLTBibHZfclF0VzZNdTJzRlFVb1hCSFdB0gGmAkFVX3lxTE5LMlJvYlhBUjlLRTRDNjRxRzZqbmZ1MDB3VXZWTEFheDBlWEdNQ195YWItSEx0N1FyNllia2hkTjJHSjNjQnJsNl9nd2JPOXhjTnBvV1NDZEtkNXJQTm5WdG5laTJjcjNLRGRTNXdJNTNXRzNHN21TbnA4Y3R4U1p6YkpCZTdvdWc4RXFOdm1YUWluTnZzam9aNF9Qb2o3bnpqaDBrR2R2a1psTXNlTHdFREs4bWh2RlJXUWJOZ01DeGRaZ2VleWY0aDJ0SVQtbjI4SUFuZDNCd0UtR2Q1NThoM3ZXSWJxM0tQaFdvZl95OUxrY21GRDRvMlB4NHNWMzRNeldCNm1mcG03WDBKeEpBV2xHcjBKanVXZFpHeW9lbGJCOVJiUQ?oc=5",
+            "pubDate": "Mon, 19 Oct 2026",
+            "tag": "Growth & Results",
+            "tone": "Neutral"
+          },
+          {
+            "title": "Indigo Paints Q2FY27: Profit down 46% on cost headwinds, margins normalize in Sept - scanx.trade",
+            "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVURPNUt0NzVuazBUYmF2WVhTTHZWcVduUTZsY2tLbmtxRUQ3T253UGFsRVZBc1NTTkZSMUx4Nmh5OFdaOFRiUWFESndVQk50aGZLQUc0aS1WSUhncTVreXI2LXJEa0NZNFp0X1dkd0RHOE1LemFKRkFfZEFkSFJ3dy10UjhLbzdDcmpHRkNrSjVsZG9aYUtKSXk4cHVEVEdObkVvWXRBakRVWjAtYlNBSXFtMkwtc2hOYTdLbUlzNE0?oc=5",
+            "pubDate": "Fri, 30 Oct 2026",
+            "tag": "Guidance",
+            "tone": "Neutral"
+          },
+          {
+            "title": "GE Aerospace Q3FY26 Results: Orders up 49%, guidance raised - scanx.trade",
+            "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPRGxlNHMzVkhiVmpRM2xNUWxVQmZKM3dsa2pmd3pNMU5rQzVQT2o3eUJoYVJjTDRHeUVtbDlEc01XNWtCMDY4TXVfSmxHWkhfUl9wNUJFTlh4WV9Oekt6S2p2UGszdzF1cGszV1lCUU9YekJHLWZEakluczdFLU1tN3Nrd3ZJaWdscnJrdXZoczNIR0lhdFhWZ1kyU1l2STBnX0ZoSmNuclU3OXAyd0ZDUnVGTWk1NGxQaFlrRVBR?oc=5",
+            "pubDate": "Tue, 13 Oct 2026",
             "tag": "Guidance",
             "tone": "Positive"
           }
@@ -14463,11 +14463,11 @@
       "symbol": "TVSMOTOR",
       "company": "TVS Motor",
       "sector": "Auto",
-      "mcapCr": 204727.0,
-      "ltp": 4308.0,
-      "pe": 53.48,
-      "forwardPe": 34.43,
-      "pb": 18.04,
+      "mcapCr": null,
+      "ltp": 4298.4,
+      "pe": 53.36,
+      "forwardPe": 34.35,
+      "pb": 18.0,
       "evEbitda": 25.43,
       "roe": 37.23,
       "debtEq": 3.21,
@@ -14477,11 +14477,11 @@
       "divYield": 28.0,
       "cfoPatRatio": 0.62,
       "fcfMargin": -2.44,
-      "fcfYield": -0.67,
-      "fundamentalScore": 81.7,
+      "fcfYield": null,
+      "fundamentalScore": 84.2,
       "scoreBreakdown": {
         "growthDelta": 33.5,
-        "cashFlow": 7.0,
+        "cashFlow": 9.5,
         "balanceSheet": 11.5,
         "valuation": 20.0,
         "quarterlyMomentum": 5.5,
@@ -14498,9 +14498,9 @@
         "revAccelDelta": 6.58
       },
       "isFinancial": false,
-      "estBear": 5341.9,
-      "estBase": 6415.47,
-      "estBull": 6806.6,
+      "estBear": 5330.0,
+      "estBase": 6401.18,
+      "estBull": 6791.5,
       "estUpsidePct": 48.92,
       "profile": {
         "industry": "Auto Manufacturers",
@@ -14742,7 +14742,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/TVSMOTOR/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=TVSMOTOR",
         "highlights": [
@@ -14789,10 +14789,10 @@
             "tone": "Neutral"
           },
           {
-            "title": "Weekly News Wrap: Tata Motors PV Slips to Loss, Royal Enfield Brings Forward Capacity, BYD Launches Denza in India - Autocar Professional",
-            "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWm9iSmpiaTZWNXFHQkJyb3ZYckVCc0pxNlJRSjNvX0owLUE4WmdSNDVwdzFyVGZiR1dvZ2V2X0JXSVRXMl8zakMwTXJWOS11WnFJOXVkdVFrWjBrc3NoSTZmQU1TLXNIbDBVdGpmZlFNZXN4c0dRTHFwcW5oT3ZXWlZPRU9jRUl4Q2VwR2FNcWd6M0tLQU9QRlk3bmd4TkEyU05tTnN4bnFLcjZZSUFZdnhBUk1BMlhMY3VRZjYzM3hneWVQZFB6aUl3WFlUSUFLc2ZUWFBZM3hCYlFySUYxTTdNY9IB6wFBVV95cUxPMDg4ZXh5SktJbFlBaDAySXBrREhXeGEwSmxpejdqazhDZC1KMkllV3UzS2NHMTdqZUxKNUdOVjdidnNndDQ2NlRoYnFfd18xXzlRUHdLeHVjX0IwYWt0UHo1bDZXenh2Y0Vra21GT1BuYnBZdk5tQS1peGp0aUxTSjFJMkRTaXV6QjZoWm9VMXVyaHpWSDBxMW5QS3JlU2ZvUFpBc0F5ZzMtdkxVc09vbG9TUEQtdEFFUjZpNlBuSHROMFVia1FwUlR0ZTBqbnM1WDd1anBVZ1l3Vl9HZkNFbDRSbDFjc2JEVGM0?oc=5",
-            "pubDate": "Sun, 15 Nov 2026",
-            "tag": "Update",
+            "title": "Q2 Earnings Scorecard: Which sectors outperformed and which fell behind? - The Economic Times",
+            "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOOFFZblRjQ3FFZ1hmdUU3bm1od3lWbjVPMU1XQlJYS3hTOWRfaEdOSUpwRkJhT1RiM3B0ZHJZSFpsM3JkeGh4SGdOSTF3YXJMejlVOTZTWEZQTFBmOXFQLUxiclBFVFIyYlByX3ZaV0gtdUdnTFV3YWFvQUJaUlNQQkdQVkJSRXFzbnJHRHZQaUZ6RG5ZTGdfZFRHTnNuQkNqcWpRZU5mbFk4WUMzSHEtNmROSWRLWTY5T3JvVHk3eExCWV9oRmllUVkxbHNqVGZaTzM4WndTU0x5ZmVBaGM0VjVDVWVSNEpaamI4dlBLQjZKSXZNMm1GaG9oZWbSAYICQVVfeXFMUGtKRmxodGtBaDdBODd5V1NicUJ5U01pWUlBQjkyd1p4TXhDQWFlVWdJLUhrRnB3SHNCQUhwd0NhX0F1Q3hSbWZSMXVMUm1XNUV3OVB2T2Z3dTFDcVhCUGV6UjdGTFRzSnJ1WWp4ZzQ2U1NwLUM4UWtvTzdpeGFqOFdoNFJkSS1VbDMyWWstTlhtV2V1eVdzMTRZNExPRE4tMC1PS3RWOUwzY2RSOG9weUpjWHhPQ1B2Z0x1ZDlfNEo3bW5sdGxUQ2UydG5EcnBFV0xUQkUxdk9hc09wbF9ldW9RckxHVFB4cVlQeWpKSFh6S2gwYld1UlNfX3A0aURmQmJB?oc=5",
+            "pubDate": "Tue, 10 Nov 2026",
+            "tag": "Growth & Results",
             "tone": "Neutral"
           },
           {
@@ -14804,7 +14804,7 @@
           }
         ]
       },
-      "baseScoreAnnual": 72.0,
+      "baseScoreAnnual": 74.5,
       "baseUpsidePctAnnual": 42.0,
       "synced": true
     },
@@ -14812,10 +14812,10 @@
       "symbol": "HINDALCO",
       "company": "Hindalco Industries",
       "sector": "Metals & Mining",
-      "mcapCr": 202471.0,
-      "ltp": 912.1,
+      "mcapCr": 202449.0,
+      "ltp": 912.0,
       "pe": 10.58,
-      "forwardPe": 8.23,
+      "forwardPe": 8.14,
       "pb": 1.27,
       "evEbitda": 6.63,
       "roe": 13.03,
@@ -14847,9 +14847,9 @@
         "revAccelDelta": 8.08
       },
       "isFinancial": false,
-      "estBear": 678.6,
-      "estBase": 891.67,
-      "estBull": 988.7,
+      "estBear": 678.5,
+      "estBase": 891.57,
+      "estBull": 988.6,
       "estUpsidePct": -2.24,
       "profile": {
         "industry": "Aluminum",
@@ -15080,7 +15080,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/HINDALCO/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=HINDALCO",
         "highlights": [
@@ -15127,18 +15127,18 @@
             "tone": "Neutral"
           },
           {
-            "title": "Hindalco shares fall 4% after analysts cite Novelis margin pressures but see recovery in FY27 - CNBC TV18",
-            "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNU2ltY1JuRC1PUGpCUTZNNjAweFNuQ0NPTFBXU2dIbFVFRnUwRF9uNmpTdTk5d3Q0ZGh6SFBXUXJzc1JTbTRBMjFFcVNZLUFZRFVjQmlrcThfamgzcV9SaGhDVnJIamJTRGprbFIzMk96eHBlS20yZGFweTJ4V0lGMEpGRVNEeVFGbG5CaklwR0M3NjhuRTh4MUFUYkQxd2d6c0VTVjhoRVExNk0ydkFfM2kzTkpkamx3VnpIQVlFN1JVbHdrZWJWbDZwYS1yMTY0eEtEeHZ0MzI1eHhGb2FKamNZOWVSdkHSAewBQVVfeXFMUER2VVFTRG9NZXdLM0F0NjgyNUcwRmN3R1V6dmF3V0Z6dktqa3ZHYUNtVUliUnV3SW5icDBKS0JMSmxrYmJIdWM4UVZvdWFMcUhxYWd0YW41dGoxRW9qUTZsWDZCOU0xMW0tUVBhOE9Md05sT3ZEZ21BN0VVOFhaT1ZEZi1oUlh0VkcwSS1YTnZacE1pSi1lQkY2NDRMT2tWR1dGVnBWUVp6YW5rQTU3ejdHdmx1cEtGSW1EVnZfS1pWbGZTRVZNX0Q3bTR4TWloREpBT3RFTEo5OGVxMVN6RGEwcWZER3h6VVkySjY?oc=5",
-            "pubDate": "Fri, 06 Nov 2026",
-            "tag": "Guidance",
-            "tone": "Cautious"
-          },
-          {
             "title": "Infosys Q2 results, dividend 2026 amount, record date announcement date-time: Preview, earnings schedule, history, yield - Livemint",
             "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOSWFuX2FpdmNSWjZscFVoVXZyaFBDMFJENktVWktHQUlJT3UyVFdGMUZJUTA2NmZzUmc1Vng4MGxkdDFxcHpySVVtVWJIOVJYb2pncHdkR0NBUjdxT1NuYzJXRmVWYTZzbTMwcjV5NXA3dl9VRkJKaVlyLWZDREZKNVRGdXY0YVhvVVFSOHZFNENzYkx5aURaUDBtbUNGTGRLQlZ4Z2RadDY0Sy1PSnd4aHFPdVA5aEFkcXFqRloxWUQ2WFFjVmJoQmtYUFdIUlpXSGc0YzlORjFzcXlpdHpTZHIwM0dCRFBwYlpteTAyNWMwWnAzVDdqMXpsM0hQTDgxck5LU05VZmhqUTg4TEJQSU930gGXAkFVX3lxTE92M3hlaEhsUDlKaTBqRG5sS1hEbjYxWG5YMUgxbGdCaXdfamhBdXFTVjRyVWM5VExnRUNuWmJQSHYtQmVPTDZ6bmlrMkR1UmgzVU1qUFBvRHVfQ0hPQ0xzQ1d4WW55QlpnekNGVlRDNF9IUElXQVk0bTNIMTdQZW1SamdSVnVDc09jZUNKT252MnlyazBGR2JtdjBRTEl6alFSMVl5eW1xbGxqOHBBdXU1clpOVi1DN2ZyNklHTjQ4UU1RRzhJSHpVLTlmdm1pSGI2WDZMUDRHbzFZVTRURWt1YkxYQ1psXzZoTWNJTGNhMUhlQlhiUVVYWEo2ckZZdS1tZ1VZMU1FdldHRE10V0E3bnNLSERBSQ?oc=5",
             "pubDate": "Wed, 21 Oct 2026",
             "tag": "Growth & Results",
             "tone": "Positive"
+          },
+          {
+            "title": "Hindalco shares fall 4% after analysts cite Novelis margin pressures but see recovery in FY27 - CNBC TV18",
+            "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNU2ltY1JuRC1PUGpCUTZNNjAweFNuQ0NPTFBXU2dIbFVFRnUwRF9uNmpTdTk5d3Q0ZGh6SFBXUXJzc1JTbTRBMjFFcVNZLUFZRFVjQmlrcThfamgzcV9SaGhDVnJIamJTRGprbFIzMk96eHBlS20yZGFweTJ4V0lGMEpGRVNEeVFGbG5CaklwR0M3NjhuRTh4MUFUYkQxd2d6c0VTVjhoRVExNk0ydkFfM2kzTkpkamx3VnpIQVlFN1JVbHdrZWJWbDZwYS1yMTY0eEtEeHZ0MzI1eHhGb2FKamNZOWVSdkHSAewBQVVfeXFMUER2VVFTRG9NZXdLM0F0NjgyNUcwRmN3R1V6dmF3V0Z6dktqa3ZHYUNtVUliUnV3SW5icDBKS0JMSmxrYmJIdWM4UVZvdWFMcUhxYWd0YW41dGoxRW9qUTZsWDZCOU0xMW0tUVBhOE9Md05sT3ZEZ21BN0VVOFhaT1ZEZi1oUlh0VkcwSS1YTnZacE1pSi1lQkY2NDRMT2tWR1dGVnBWUVp6YW5rQTU3ejdHdmx1cEtGSW1EVnZfS1pWbGZTRVZNX0Q3bTR4TWloREpBT3RFTEo5OGVxMVN6RGEwcWZER3h6VVkySjY?oc=5",
+            "pubDate": "Fri, 06 Nov 2026",
+            "tag": "Guidance",
+            "tone": "Cautious"
           }
         ]
       },
@@ -15150,8 +15150,8 @@
       "symbol": "SHRIRAMFIN",
       "company": "Shriram Finance",
       "sector": "NBFC",
-      "mcapCr": 202243.0,
-      "ltp": 859.45,
+      "mcapCr": 202208.0,
+      "ltp": 859.3,
       "pe": 14.32,
       "forwardPe": 12.16,
       "pb": 1.81,
@@ -15164,15 +15164,15 @@
       "divYield": 1.45,
       "cfoPatRatio": -1.32,
       "fcfMargin": -28.0,
-      "fcfYield": -6.66,
-      "fundamentalScore": 71.0,
+      "fcfYield": -6.67,
+      "fundamentalScore": 69.2,
       "scoreBreakdown": {
         "growthDelta": 17.0,
         "cashFlow": 16.1,
         "balanceSheet": 13.5,
         "valuation": 15.5,
         "quarterlyMomentum": 3.5,
-        "concallGuidance": 5.4
+        "concallGuidance": 3.6
       },
       "growthMetrics": {
         "revCagr": 17.33,
@@ -15185,10 +15185,10 @@
         "revAccelDelta": -2.27
       },
       "isFinancial": true,
-      "estBear": 828.5,
-      "estBase": 1035.12,
-      "estBull": 1120.7,
-      "estUpsidePct": 20.44,
+      "estBear": 828.4,
+      "estBase": 1025.66,
+      "estBull": 1120.5,
+      "estUpsidePct": 19.36,
       "profile": {
         "industry": "Credit Services",
         "businessSummary": "Shriram Finance Limited, a non-banking finance company, provides financing services in India. It offers fixed and recurring deposits; commercial vehicle loans for commercial goods vehicles, passenger commercial vehicles, tractors and farm equipment, and construction equipment; two-wheeler, gold, used car loan, and personal loans; and green finance services. The company also provides business loans, such as MSME loans; working capital loans, including tyre, tax, fuel, toll financing, repair/top-up loans, fuel finance, challan discounting and vehicle insurance premium loans; motor insurance, including four-wheeler, two-wheeler, passenger and goods carrying vehicle insurance products; non motor insurance products, such as personal accident, shri criti care, and home insurance; and life insurance products comprising savings, retirement, child, protection plans, as well as recharges, including mobile recharge, mobile postpaid, landline postpaid, DTH, and FASTag recharge services. In addition, it offers utilities and bills services, such as electricity, LPG gas, gas bill payment, broadband postpaid, water, and cable tv; financial services and taxes comprising credit card, loan repayment, insurance, municipal services, and recurring deposit; and other services, such as housing society, clubs and associations, and education fees. It serves first time buyers, small road transport operators, commercial vehicles operators, micro, small, and medium enterprises (MSMEs), and individuals. The company was formerly known as Shriram Transport Finance Company Limited and changed its name to Shriram Finance Limited in November 2022. Shriram Finance Limited was incorporated in 1979 and is based in Mumbai, India.",
@@ -15394,7 +15394,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/SHRIRAMFIN/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=SHRIRAMFIN",
         "highlights": [
@@ -15441,17 +15441,17 @@
             "tone": "Positive"
           },
           {
-            "title": "Ujjivan Small Finance Bank raises FY27 ROA guidance to 1.8%-2.0% on lower credit costs - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPai1ER21Ec3dXblRiM3JSQ2xUa2E0Y2ZXU0tKNjJDbmZFdlF4R0NVY0J2b0tXeVRNU0xPN004MVJLZGxyTjFMYzZITEJ3ZWxTemJmcWFKMk0wU0xXcC00cmYyU3h6Mk8xWk9ZMURyX1VDRXEzZTRpUjF2MFdlZnpyMFhvZElDa18yTGM5YVhrYmxCVkkzUFZKLXNRcF90QkNfU0k4QW1GbGZ2YjE2SzFSSGdGZGxFUkFwVGt5czR3?oc=5",
-            "pubDate": "Sun, 27 Dec 2026",
-            "tag": "Guidance",
-            "tone": "Positive"
-          },
-          {
             "title": "Q1 Results Today: Bharti Airtel, ONGC, Nykaa, Pidilite Industries, Marico, Shriram Finance Among 100+ Companies Reporting Earnings - NDTV Profit",
             "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPM1BMek1HZUVVQ1VNWTBRY2FHMXVFbk5ESEJhS1VIOGxITDhNTjdFRVBDZlpDRE1ULXM5NGppRmhGa1N1TU14eHBwSnJYMHFKRm9wTS1TVkFHLU5Kakk3aGZXS3JSd0VsWjhvNkowWHlzT3JNYm9QMFRXZVByek1wTDRJMWNaLWY3MXBWX1NmYlRZdEc2MmVxY0FEWHdRaXNVYWk0SUtlbENRNFo2dEZMcklrZy02bWpKbDdzdm4xdm5HV2pIX0FyTW5jS0RDbmpGbVV2d2M5OVBaVlEzYUx5dEZNYmdZRE1XVm0ybVVlSkpaV3FJXzFlLXZIc9IBgwJBVV95cUxNaHBfbHhlalNEVkZxMldQcWtmWC1MNWF2dlBya0hKTGFtWWpOblhzdjJfMUpVV0JsU2hvV1NrczZ2TFVpQTRneVMzMG1JV3NtbFJkd2JfZmprWEZBdm9kV3R1WG1tZElnVjJVSkp5M3I2QWlKVWdzTlVrQzJ0c1lKTDF6MXV1UGNtVjhpUXVyLUF6bXMzdE9Lemd0bjZMRHhlVWNISkRyTDh6T211azI3MERiZjZ3ODA3dGpfWWg4RmdJdWM4NVRwellONm9RNS10STJuNXh3OHZ2UkViRkFDVmtmNWhwRlN3bk5xS1Q4QTJ6d09sZ1JHYk9aWnNPbXNtTERN?oc=5",
             "pubDate": "Tue, 04 Aug 2026",
             "tag": "Growth & Results",
+            "tone": "Neutral"
+          },
+          {
+            "title": "Shriram Finance Q2FY27 Results: Net profit rises 59% YoY to \u20b93,677 crore - scanx.trade",
+            "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQZmJiYXdDLVBzQXAyWmZQWV84Mzl0c0ZadFFCNnNUYjh0LWdXT1Z4UDVaWkpaOVhxX0h4MmdVTjMyV3Axa1IzeENGN2hzZ3VmOTQwYU5zZGJhZkkzRlJpNUN3TUtiaXhKLWF6SWtIenYtUmlqdWhOMXBTbTFhN2dHNGF4dlJlUjBpLW80U2lwbTVnMzRVWlNfSkRycGIwTWU2cXcxcXRISllCT1RXVEw0cUNXM2F0SzBS?oc=5",
+            "pubDate": "Thu, 29 Oct 2026",
+            "tag": "Guidance",
             "tone": "Neutral"
           }
         ]
@@ -15464,10 +15464,10 @@
       "symbol": "TATASTEEL",
       "company": "Tata Steel",
       "sector": "Metals & Mining",
-      "mcapCr": 197454.0,
-      "ltp": 158.32,
-      "pe": 17.02,
-      "forwardPe": 8.12,
+      "mcapCr": 197230.0,
+      "ltp": 158.14,
+      "pe": 17.0,
+      "forwardPe": 8.11,
       "pb": 1.9,
       "evEbitda": 8.07,
       "roe": 11.69,
@@ -15478,7 +15478,7 @@
       "divYield": 2.52,
       "cfoPatRatio": 3.25,
       "fcfMargin": 8.83,
-      "fcfYield": 10.38,
+      "fcfYield": 10.4,
       "fundamentalScore": 91.7,
       "scoreBreakdown": {
         "growthDelta": 26.0,
@@ -15499,9 +15499,9 @@
         "revAccelDelta": 7.78
       },
       "isFinancial": false,
-      "estBear": 190.8,
-      "estBase": 231.5,
-      "estBull": 244.6,
+      "estBear": 190.6,
+      "estBase": 231.23,
+      "estBull": 244.3,
       "estUpsidePct": 46.22,
       "profile": {
         "industry": "Steel",
@@ -15729,7 +15729,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/TATASTEEL/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=TATASTEEL",
         "highlights": [
@@ -15748,18 +15748,18 @@
             "tone": "Neutral"
           },
           {
-            "title": "Stock Research Platform and Advisory Services in Indian Stock Market | marketsmithindia.com - MarketSmith India",
-            "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQTRQcVFBUEN2LXRVYllwMHJ1cGdxM3hJRG9kdXRGT3NJMW9Gbmw5TDE3QzF3aVRNLV8tbkRHOGJXM0dZSGI0MWFQUWZRTGk4blpwQVFsNF9qc2ViZ2xHODZkZF9qZnQ0aGc1MkxQMDBJcVkwdFRkcm5vZGptcGxCTEpIT1hZN1lONnc?oc=5",
-            "pubDate": "Sun, 29 Nov 2026",
-            "tag": "Update",
-            "tone": "Neutral"
-          },
-          {
             "title": "Tata Steel Q2 Results: Profit rises 16% YoY to Rs 3,700 crore, revenue up 11%; Noel Tata to retire as dire - The Economic Times",
             "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNcXIyLWplUGdheFNKNXZMZjYxZ3J5cGRVdzJOUTBFRjVpMkd0Y05Xb2VzZWpwbldNTzBVQk5xc2dndzl2bGpnSkhBZjJVY0tyWWVNNVI0dmJTajFZQ2hkRVdFSnQ4bWhDS0tIbjFzbEdKZEFQSXE4TnloTlIzNVRsaWRJQ01mRl9iZU5VdEdGZTQ1R3BOamQwbHJZbF9GekFydFdJdjRhN2xZbTFwdXFPV0xWMFY2dm1rVEw0b0puYXV1cmVkTmZWMmhaOWVDV0lSS1RBdm52ellwMV9LOFBtS1ctdFgwWjJBMkltZlJiSV96VVMyMlZ6WGN6MmdBZFFST0syZGNOcDExeUpZSEk40gGUAkFVX3lxTE9rbG5mLVAxYjE4T1dQNHZuUU5PNHJhb1dMRHlTY2VKWGlvcXhKb2xlTzBrVWhaSlVuNXJVV0V5RFFjaFM4TEVTQU5Tbkt0Y0RqYkpyZUZidkZFeGFjVTYzTGp3Sno2UTRaUHViT1F0dzdQNlpmelRKcnFJLUpoaTRZeGhlWGF0NVE4N3FZWUZZbUVDLWdhMnA3ZnFGSm1GTGlkYW5OS1EyazVhdXdwTVV0OXNSN3RlVTcwemx5elplaHlnRzBud0F4V29xaWcwWHlDWFF1bWQtbDhCS2RsWFdZdUMxSnN1OUZBZTQyZ18zRlZWek5RaXZUQ2d6M0thZUpnWWx1Nk50T19vaFJWZzBaWVhkVA?oc=5",
             "pubDate": "Sat, 07 Nov 2026",
             "tag": "Growth & Results",
             "tone": "Positive"
+          },
+          {
+            "title": "Stock Research Platform and Advisory Services in Indian Stock Market | marketsmithindia.com - MarketSmith India",
+            "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQTRQcVFBUEN2LXRVYllwMHJ1cGdxM3hJRG9kdXRGT3NJMW9Gbmw5TDE3QzF3aVRNLV8tbkRHOGJXM0dZSGI0MWFQUWZRTGk4blpwQVFsNF9qc2ViZ2xHODZkZF9qZnQ0aGc1MkxQMDBJcVkwdFRkcm5vZGptcGxCTEpIT1hZN1lONnc?oc=5",
+            "pubDate": "Sun, 29 Nov 2026",
+            "tag": "Update",
+            "tone": "Neutral"
           },
           {
             "title": "TaMo PV narrows Q2 loss to \u20b95,451 cr as JLR recovery offsets costs - Business Standard",
@@ -15799,11 +15799,11 @@
       "symbol": "TORNTPHARM",
       "company": "Torrent Pharma",
       "sector": "Pharma",
-      "mcapCr": 195395.0,
-      "ltp": 5137.0,
-      "pe": 85.33,
-      "forwardPe": 56.54,
-      "pb": 10.63,
+      "mcapCr": 195110.0,
+      "ltp": 5129.5,
+      "pe": 85.21,
+      "forwardPe": 56.45,
+      "pb": 10.61,
       "evEbitda": 36.41,
       "roe": 15.65,
       "debtEq": 0.77,
@@ -15834,9 +15834,9 @@
         "revAccelDelta": 8.12
       },
       "isFinancial": false,
-      "estBear": 4803.1,
-      "estBase": 5869.54,
-      "estBull": 6549.7,
+      "estBear": 4796.1,
+      "estBase": 5860.97,
+      "estBull": 6540.1,
       "estUpsidePct": 14.26,
       "profile": {
         "industry": "Drug Manufacturers - Specialty & Generic",
@@ -16064,7 +16064,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/TORNTPHARM/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=TORNTPHARM",
         "highlights": [
@@ -16083,6 +16083,13 @@
             "tone": "Neutral"
           },
           {
+            "title": "Stock Picks Today: Infosys, Kotak Mahindra Bank, Dr. Reddy's, SBI Cards, And More On Brokerages' Radar - NDTV Profit",
+            "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNMnNuV1E1NzhRNkZ3dFcxWFJQMUJKNnNSYnZEWmtPcWFOc0UwSjJfWkx0ejlzY1BkQlNDdFdfb1pEbmNnekpmTzVpSUZoM1Zyb05sUDRVb1lKRlNTWkpfNkZzeEN1cy1RMnItUFRWZ2MzWWE4Yk1naHVvbEdCYnBBb0N2TkVweTRhMTdHWkdvWmRyUVFkdG4ydGFJNVJmMWVmZjl3T1NkcmUtTERHUEpYSXpIVG90UUZTYXZ3a21maHFEeW5vV19LaTc3OTBGUmx2UVZKdTQwYnNHbHZQN2hCQkxTQTJQX2JtQ2FKUFktQzlJa0IyWXpmX1o1NEZaWGtRcnNRbFpGTXk3WlVMUzZUdzI0UDMxMlpPUTJaY0VHZ9IBpwJBVV95cUxPcVFBcW53LTY5V1ZyU3V1a2FadWdMSDYtbnlHd29wMnpZUDF1REc3MVZOLVNDbkZQU3BIQTZ4N3VXaXhhazlERVNXaWJLV05UN1VYOG5pR2tOTTVDX21iR293QTQtQm04VWx5VGNDMFp3YmRwYkc4dXVfQ3pwUFdaekUzejA0cmM2dDNQSnJOdVF0SUxiVzZkYXlOWHl0RjNYVmNHYW9tOVRGMUJOX0RZcm13cUkxWldneXZsa3FiZEdwZWV2ZU9DcU1wb19pZTUwM2o3eDdGZUM3TF9pRFBZX2QxZVVDaUwwRkR4LWN4aWlvRGI1bEFrcFF3S2ttQXB5R204V0pLUk04VmtCdzl4b3RpMFhuSlBEbVJyS0hnMnhZUS1mb2NN?oc=5",
+            "pubDate": "Mon, 26 Oct 2026",
+            "tag": "Growth & Results",
+            "tone": "Neutral"
+          },
+          {
             "title": "Q2 results, Oct 23: Infosys, Adani Power, JSW Steel, Tata Motors, BPCL, CG Power, Torrent Pharma, Shriram Finance, others to post earnings - Upstox",
             "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOTVpuZFVKTUttRWJLTWlMc3o3Y1NKbWp1ZEJQelpQQWtrUl9CSGFyQjZUQXZ4MnpYZlY2VjdkcjFTVlFlNVRJbFJkWWVVOHNaZ0lkZEdyNzhfcXBMdTVsUWFsUW5KNkVpWUZtQ1FEY1VibWZsV2dXT19oRXZYd2hma2JUT2hCb2xSM0F0d3d3Z3R1ZWk0a214d0M4dDZuV3BqRVRxLXpnYjFTbG96dGZ0LVI2M2hBN2tienhOM29TN2VoZ1E3WDZIdU1ZZ2dSSkFJd2ZRNmZSNnJLeDZlajlRVHl4MmJ4Y2g3TGJZbFF4ZjE1VHE1bV9NVDJTbmxycHdWN2FNSW8zU0dqazRxTGwtX3ZyUGJCLTJZ?oc=5",
             "pubDate": "Thu, 22 Oct 2026",
@@ -16090,11 +16097,11 @@
             "tone": "Neutral"
           },
           {
-            "title": "Godrej Properties' Q1 net profit falls 42%; booking value rises 22% - Business Standard",
-            "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNMm4wa1I1c0o3R284R2VNdHBxT2VpZGZRd2xxNzR5aVVOZnh3Q2RMUV9tNWpKME9EWlF6d1JJWWlMU0hvaVBMZTZjdENueFRoSG5SbnlmTHdpa2E5OEVQaXBWU0hfYnlQb2xFN2JDdmxsc29KZnpPS1gxV1B6OVFDSmh3bHZHZWtRV2JDTUZGWENFblp1bFI3bVoxcjRJNlJzdnU3clFrVTluV0V4SU04RUwzQWpsV3h4NlNYUWExNTNmZFd3NDMxdkhXVEh3VXFKNGpnQnVPeW1wcFZmZGfSAeMBQVVfeXFMUEhZWXppVERvLTN1U0Z6alBWTkV6Y2RMS3BtYkYxTHh5SzhzOFBzQWozYXpBRlFXd3FtNVFhcGZ3bFdhcGRfZEZKRWF1WFJFRWJ2dVA0RlJ3dEZ0WExwalBRNTJsVnpnUXR4OHg1em9UTl9pV2VKalBTUnJVOWFNWkNNYUhCdFBRdjFibkZCaWJEeGR5ellPMmZIVU5YSVJXRlRjT1ZWMl91ZWd0emhkX2hUOUlMcFVZbE1xcFRlLWpZRndpbDdlZnNuaXc5NmIzQk9uVTY0RU94X2NLOE9fTTh4Q3c?oc=5",
-            "pubDate": "Tue, 04 Aug 2026",
+            "title": "Q2 results: IDFC First Bank, Castrol India, JK Cement, 30 more on Oct 24 - Business Standard",
+            "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNZ0lRajhQdzc1UHI4V1h1YlFzTm10RDFtVE5QdUJYSnFtSlVybHFvNHdpdG5PQk1lZDBRVlpvUkZ2aVVDRUc5cTF0bkpCeUUyVDZnZUNTY2Y1cUhUSzV1NDBHdG4xTFBCRmxrbFVyb2JXNGoxb2JOSGRodWhBNm1NQzNRTW5rNXQ0d3ZKWTlPeTZuT2tGc2VlR3NlTWhXRVEtSzJMOThNMUpHcFhsdC13Y0V0Y1JNZDA0VmFFLW1RazJvS2djQVNvRGFOTE5YUG1OdnQzMktETWlVc0JKYW9HdkhNSljSAeoBQVVfeXFMUDBJemEtaE5OS1E0RmVZOG9FQllfZWxyTjVTX055UmFIYjE4WFR1Q2trTFdFeTlTNlVQbEtVWEtZWTVvMXhnUGxCOHYxc01wZmVzbHdhQ0VnUXNhc3ZhSnJUNFBQdllId2JkUVM5dUVScTlnNk13b1Z1OTlCZ3l4TUhzSEhaVGlzLU9Ia0l2QXNuM3N2LVBlV2N6X1hLcVA1VVNyU3ZpOXhiZV9MWjZiV3REOGl5NHF2OVQ1RlhiUlladVVLaEZUNTNhUnBPRkk5NUMxTVVqa2JscW1fYlRNREpiS1VoRm14U05B?oc=5",
+            "pubDate": "Sat, 24 Oct 2026",
             "tag": "Growth & Results",
-            "tone": "Cautious"
+            "tone": "Neutral"
           },
           {
             "title": "Pharma stocks to buy ahead of Q2 results: Acutaas Chemicals, Mankind Pharma, Ipca Labs - Max upside? Target price - Livemint",
@@ -16111,18 +16118,11 @@
             "tone": "Neutral"
           },
           {
-            "title": "Torrent Pharma vs Wockhardt Share: P/E, ROE and Q2 FY27 Results - Univest",
-            "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9OcVZjejhVVV9hb0tiSXdGLWZseDJxejZFS2lmZTZFcHdVci1ILW9icGtNR3hraG5uaVV3anE5ajRJd0xRSjZ4em00a3BrcWYxTm5YM0s5S1BfYlVkVEFsWG4zUmNtenV6SXFrTQ?oc=5",
-            "pubDate": "Fri, 11 Dec 2026",
-            "tag": "Guidance",
-            "tone": "Neutral"
-          },
-          {
-            "title": "Torrent Pharmaceuticals accepts resignation of Executive Director Amal Kelshikar - scanx.trade",
-            "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPU21jQ0hzZlBQdktFcDN4Tlo3Tm1kSkc3eDB3eHZ2ZzZtMDNoYWNiT1o2dW9tTnhPMGRBNzVENnBEeUdjdVlQUFBfOFBfZnV2MFRLNzluaGZNMFQyZjBNakh0QXBXTUsyOGR1ejk4ZzUyTm5SVHBPOF9kMFVKS296RXAwMG9Bam9xLU9tYmFuR0U4ZVg0T19LNEZfbUJNaHJDZFF6bzI4X1dpVHBPdDNXcGJvaWtKRXBCdHZtNkJYTnltdw?oc=5",
-            "pubDate": "Fri, 16 Oct 2026",
-            "tag": "Update",
-            "tone": "Neutral"
+            "title": "Godrej Properties' Q1 net profit falls 42%; booking value rises 22% - Business Standard",
+            "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNMm4wa1I1c0o3R284R2VNdHBxT2VpZGZRd2xxNzR5aVVOZnh3Q2RMUV9tNWpKME9EWlF6d1JJWWlMU0hvaVBMZTZjdENueFRoSG5SbnlmTHdpa2E5OEVQaXBWU0hfYnlQb2xFN2JDdmxsc29KZnpPS1gxV1B6OVFDSmh3bHZHZWtRV2JDTUZGWENFblp1bFI3bVoxcjRJNlJzdnU3clFrVTluV0V4SU04RUwzQWpsV3h4NlNYUWExNTNmZFd3NDMxdkhXVEh3VXFKNGpnQnVPeW1wcFZmZGfSAeMBQVVfeXFMUEhZWXppVERvLTN1U0Z6alBWTkV6Y2RMS3BtYkYxTHh5SzhzOFBzQWozYXpBRlFXd3FtNVFhcGZ3bFdhcGRfZEZKRWF1WFJFRWJ2dVA0RlJ3dEZ0WExwalBRNTJsVnpnUXR4OHg1em9UTl9pV2VKalBTUnJVOWFNWkNNYUhCdFBRdjFibkZCaWJEeGR5ellPMmZIVU5YSVJXRlRjT1ZWMl91ZWd0emhkX2hUOUlMcFVZbE1xcFRlLWpZRndpbDdlZnNuaXc5NmIzQk9uVTY0RU94X2NLOE9fTTh4Q3c?oc=5",
+            "pubDate": "Tue, 04 Aug 2026",
+            "tag": "Growth & Results",
+            "tone": "Cautious"
           }
         ]
       },
@@ -16134,10 +16134,10 @@
       "symbol": "DLF",
       "company": "DLF",
       "sector": "Real Estate",
-      "mcapCr": 193557.0,
-      "ltp": 781.95,
-      "pe": 42.41,
-      "forwardPe": 31.02,
+      "mcapCr": 193483.0,
+      "ltp": 781.65,
+      "pe": 42.39,
+      "forwardPe": 31.01,
       "pb": 4.25,
       "evEbitda": 185.84,
       "roe": 10.31,
@@ -16149,14 +16149,14 @@
       "cfoPatRatio": 1.44,
       "fcfMargin": 75.89,
       "fcfYield": 3.21,
-      "fundamentalScore": 37.7,
+      "fundamentalScore": 35.3,
       "scoreBreakdown": {
         "growthDelta": 0.0,
         "cashFlow": 23.5,
         "balanceSheet": 10.5,
         "valuation": 2.5,
         "quarterlyMomentum": -3.0,
-        "concallGuidance": 4.2
+        "concallGuidance": 1.8
       },
       "growthMetrics": {
         "revCagr": 12.89,
@@ -16169,10 +16169,10 @@
         "revAccelDelta": -10.38
       },
       "isFinancial": false,
-      "estBear": 579.4,
-      "estBase": 721.11,
-      "estBull": 845.3,
-      "estUpsidePct": -7.78,
+      "estBear": 579.2,
+      "estBase": 709.58,
+      "estBull": 845.0,
+      "estUpsidePct": -9.22,
       "profile": {
         "industry": "Real Estate - Development",
         "businessSummary": "DLF Limited, together with its subsidiaries, engages in the business of colonization and real estate development in India. The company is involved in the real estate development activities, including identification and acquisition of land, planning, execution, construction, and marketing of projects. The company also develops and sells residential housing projects, including under-construction projects. In addition, it operates and maintains commercial office spaces, as well as retail properties, such as malls, shopping complexes, recreational spaces, and hotels and clubs. In addition, the company engages in leasing, power generation, provision of maintenance services, and hospitality and recreational activities. Further, it owns and operates hotels under the The Lodhi and Hilton Garden Inn. The company was founded in 1946 and is based in Gurugram, India. DLF Limited operates as a subsidiary of Rajdhani Investments and Agencies Private Limited.",
@@ -16410,7 +16410,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/DLF/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=DLF",
         "highlights": [
@@ -16464,11 +16464,11 @@
             "tone": "Positive"
           },
           {
-            "title": "Earnings call transcript: Angel One posts strong Q2 2026 profit growth - Investing.com India",
-            "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPNzA0aUYzei1TTGpScnkwc2piSEJRMW9sQkRFRkUyQklVX1VmNy1fbWdzblJndkpwTlZxcU9adFd5TGN2Y0RFcnRRT0ZXbzBWLU56ODI5TE91aVVoVHRaMXdzNFBKc1daaHVaMlVHdHl5QkVMLTA0bWFRRlBRWXoyb05zUTBsckZhNmJtV2hNdG03LW9SWVBRWVBjUUVaSmNmMUF1U2xqbThMcVlZU2hCelRTQVBMOVpmaE1nSFBqbHgyN0tGRm55c1RR?oc=5",
-            "pubDate": "Fri, 16 Oct 2026",
+            "title": "Earnings call transcript: Burlington Stores Q3 2026 results miss estimates By Investing.com - Investing.com India",
+            "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxORmRpSlpCM1BMTGxyLWFncWNHaDdmTVVNekppdjVLak9zcEMwdHdiVTVWUHRnZkRBdWpETEl5RE05S3VvUTZHcldGVjNqQzhGRXZMdS1tU1pURHM2UXVuNjNaSkNhRmk5SWpVb3VnQjQ0WXphakpidlJTZENiY1BUeF93dmhSYW5kNVlNVE4zYl9xck5Pa1hDckRHRHpjdkptclpqRWdtY0NhUDJ6cnBweXdTaFlDTUp3X1ZpZnlzYzNXNHNrRFhjSXgzRjFzQ0U?oc=5",
+            "pubDate": "Tue, 24 Nov 2026",
             "tag": "Growth & Results",
-            "tone": "Positive"
+            "tone": "Cautious"
           }
         ]
       },
@@ -16480,10 +16480,10 @@
       "symbol": "WIPRO",
       "company": "Wipro",
       "sector": "IT",
-      "mcapCr": 180217.0,
-      "ltp": 182.14,
+      "mcapCr": 180266.0,
+      "ltp": 182.19,
       "pe": 14.31,
-      "forwardPe": 13.23,
+      "forwardPe": 13.24,
       "pb": 2.27,
       "evEbitda": 8.93,
       "roe": 15.94,
@@ -16516,7 +16516,7 @@
       },
       "isFinancial": false,
       "estBear": 142.3,
-      "estBase": 178.39,
+      "estBase": 178.44,
       "estBull": 204.2,
       "estUpsidePct": -2.06,
       "profile": {
@@ -16750,7 +16750,7 @@
         }
       },
       "concallIntel": {
-        "updatedAtIST": "29-Dec-2026 10:50 IST",
+        "updatedAtIST": "29-Dec-2026 10:56 IST",
         "screenerDocsUrl": "https://www.screener.in/company/WIPRO/consolidated/#documents",
         "nseAnnouncementsUrl": "https://www.nseindia.com/get-quotes/equity?symbol=WIPRO",
         "highlights": [
