@@ -2680,6 +2680,80 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       });
     }
 
+    function deriveCfProfile(rec) {
+      if (rec && rec.kb && rec.kb.cfProfile) return rec.kb.cfProfile;
+      const l = rec && rec.live;
+      if (!l) return "—";
+      if (l.isFinancial) return "Lending Book";
+      const cfoPat = l.cfoPatRatio != null ? Number(l.cfoPatRatio) : null;
+      const fcfY = l.fcfYield != null ? Number(l.fcfYield) : null;
+      const sec = String(rec.sector || "");
+      if (cfoPat != null && cfoPat >= 0.85 && fcfY != null && fcfY >= 2.0) return "High FCF";
+      if (/power|utilit|energy|oil|gas|telecom/i.test(sec) && cfoPat != null && cfoPat >= 0.8) return "Regulated Cash";
+      if (fcfY != null && fcfY < 0 && cfoPat != null && cfoPat >= 0.7) return "Capex Cycle";
+      if (/metal|mining|capital goods|auto|chemical|cement|realt|construct|material|infra/i.test(sec)) return "Cyclical FCF";
+      if ((cfoPat != null && cfoPat >= 0.85) || (fcfY != null && fcfY >= 1.0)) return "Strong CFO";
+      if (cfoPat != null && cfoPat >= 0.5) return "Capex Cycle";
+      return "Cyclical FCF";
+    }
+
+    function deriveFundaSummary(rec) {
+      if (rec && rec.kb && rec.kb.summary) return rec.kb.summary;
+      const l = rec && rec.live;
+      if (!l) return "";
+      const parts = [];
+      const gm = l.growthMetrics || {};
+      const revG = gm.revGrowth != null ? Number(gm.revGrowth) : (gm.revGrowthYoY != null ? Number(gm.revGrowthYoY) : null);
+      const epsG = gm.epsGrowth != null ? Number(gm.epsGrowth) : (gm.earningsGrowthYoY != null ? Number(gm.earningsGrowthYoY) : null);
+      if (l.isFinancial) {
+        if (l.roe != null) parts.push(`ROE ${Number(l.roe).toFixed(1)}%`);
+        if (l.pb != null) parts.push(`P/B ${Number(l.pb).toFixed(1)}x`);
+        if (l.pe != null) parts.push(`P/E ${Number(l.pe).toFixed(1)}x`);
+        if (revG != null) parts.push(`Rev ${revG >= 0 ? "+" : ""}${revG.toFixed(1)}%`);
+        if (l.cfoPatRatio != null && l.cfoPatRatio < 0) parts.push(`CFO/PAT ${Number(l.cfoPatRatio).toFixed(2)}x (loan book outflow)`);
+        else if (l.cfoPatRatio != null && l.cfoPatRatio >= 1.0) parts.push(`CFO/PAT ${Number(l.cfoPatRatio).toFixed(2)}x`);
+      } else {
+        if (l.cfoPatRatio != null) {
+          const cp = Number(l.cfoPatRatio);
+          parts.push(cp >= 1.0 ? `Strong cash conv. (${cp.toFixed(2)}x CFO/PAT)` : cp >= 0.7 ? `Healthy CFO/PAT (${cp.toFixed(2)}x)` : `Lower cash conv. (${cp.toFixed(2)}x CFO/PAT)`);
+        }
+        if (l.opMargin != null) parts.push(`OM ${Number(l.opMargin).toFixed(1)}%`);
+        if (l.roe != null) parts.push(`ROE ${Number(l.roe).toFixed(1)}%`);
+        if (l.fcfYield != null && Number(l.fcfYield) < 0) parts.push(`Reinvesting / capex (${Number(l.fcfYield).toFixed(2)}% FCFY)`);
+        else if (l.fcfYield != null && Number(l.fcfYield) >= 2.0) parts.push(`FCFY ${Number(l.fcfYield).toFixed(2)}%`);
+        if (revG != null) parts.push(`Rev ${revG >= 0 ? "+" : ""}${revG.toFixed(1)}%`);
+        else if (epsG != null) parts.push(`EPS ${epsG >= 0 ? "+" : ""}${epsG.toFixed(1)}%`);
+      }
+      return parts.slice(0, 3).join(" · ");
+    }
+
+    function deriveFundaFlags(rec) {
+      if (rec && rec.kb && Array.isArray(rec.kb.flags) && rec.kb.flags.length) return rec.kb.flags;
+      const l = rec && rec.live;
+      if (!l) return [];
+      const flags = [];
+      if (!l.isFinancial) {
+        if (l.cfoPatRatio != null) {
+          const cp = Number(l.cfoPatRatio);
+          if (cp >= 1.0) flags.push({ type: "green", label: "Cash-Backed" });
+          else if (cp < 0.5) flags.push({ type: "red", label: "Weak CFO/PAT" });
+        }
+        if (l.fcfYield != null) {
+          const fy = Number(l.fcfYield);
+          if (fy >= 2.5) flags.push({ type: "green", label: "High FCFY" });
+          else if (fy < 0) flags.push({ type: "amber", label: "Neg. FCF" });
+        }
+        if (l.debtEq != null && Number(l.debtEq) > 1.5) flags.push({ type: "red", label: "High Debt" });
+        else if (l.debtEq != null && Number(l.debtEq) <= 0.2) flags.push({ type: "green", label: "Low Debt" });
+      } else {
+        if (l.roe != null && Number(l.roe) >= 15) flags.push({ type: "green", label: "Strong ROE" });
+        else if (l.cfoPatRatio != null && Number(l.cfoPatRatio) < -1) flags.push({ type: "amber", label: "Book Growth Outflow" });
+      }
+      if (l.pe != null && Number(l.pe) > 60) flags.push({ type: "amber", label: "Rich P/E" });
+      else if (l.pe != null && Number(l.pe) > 0 && Number(l.pe) < 20) flags.push({ type: "green", label: "Value P/E" });
+      return flags.slice(0, 2);
+    }
+
     function flagBadgeHTML(f) {
       const cls = f.type === "green"
         ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
@@ -2743,9 +2817,9 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         const fs = getFundaScores(rec);
         const sc = fs.score != null ? fs.score.toFixed(1) : null;
         const up = fs.upside;
-        const cfTag = rec.kb ? rec.kb.cfProfile : "Equity";
-        const sum = rec.kb ? rec.kb.summary : "Click to inspect financial statements & valuation.";
-        const flags = rec.kb && rec.kb.flags ? rec.kb.flags.slice(0, 1).map(flagBadgeHTML).join("") : "";
+        const cfTag = deriveCfProfile(rec) !== "—" ? deriveCfProfile(rec) : "Equity";
+        const sum = deriveFundaSummary(rec) || "Click to inspect financial statements & valuation.";
+        const flags = deriveFundaFlags(rec).slice(0, 1).map(flagBadgeHTML).join("");
         return `<button type="button" data-open-funda="${rec.symbol}" class="text-left p-4 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-teal-500/50 transition flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -2775,7 +2849,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       const filtered = all.filter(r => {
         if (q && !r.symbol.toLowerCase().includes(q) && !r.company.toLowerCase().includes(q) && !r.sector.toLowerCase().includes(q)) return false;
         if (sec !== "ALL" && r.sector !== sec) return false;
-        if (cfF !== "ALL" && (!r.kb || r.kb.cfProfile !== cfF)) return false;
+        if (cfF !== "ALL" && deriveCfProfile(r) !== cfF) return false;
         if (scopeF === "TOP50" && (r.mcap_rank > 50)) return false;
         if (scopeF === "EX50" && (r.mcap_rank <= 50)) return false;
         return true;
@@ -2795,9 +2869,9 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         const fcfY = l && l.fcfYield != null ? l.fcfYield.toFixed(2) + "%" : (l && l.isFinancial ? "N/A*" : "—");
         const pe = l && l.pe != null ? l.pe.toFixed(1) : "—";
         const up = fs.upside != null ? `<span class="${fs.upside >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fs.upside >= 0 ? '+' : ''}${fs.upside.toFixed(1)}%</span>` : "—";
-        const cfTag = r.kb ? r.kb.cfProfile : "—";
-        const sum = r.kb ? r.kb.summary : "";
-        const flags = r.kb && r.kb.flags ? r.kb.flags.map(flagBadgeHTML).join(" ") : "";
+        const cfTag = deriveCfProfile(r);
+        const sum = deriveFundaSummary(r);
+        const flags = deriveFundaFlags(r).map(flagBadgeHTML).join(" ");
         return `<tr class="hover:bg-slate-800/40 transition cursor-pointer" data-open-funda="${r.symbol}">
           <td class="py-3 px-4 font-mono-num text-xs text-slate-400">#${r.mcap_rank <= 500 ? r.mcap_rank : "—"}</td>
           <td class="py-3 px-3">
@@ -2889,7 +2963,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       const rec = getFundaRecord(currentFundaSym);
       document.getElementById("fm-title").textContent = `${rec.symbol} — ${rec.company}`;
       document.getElementById("fm-sector").textContent = rec.sector;
-      document.getElementById("fm-cf-badge").textContent = (rec.kb && rec.kb.cfProfile) || (rec.live && rec.live.isFinancial ? "Lending Book" : "Custom NSE");
+      document.getElementById("fm-cf-badge").textContent = deriveCfProfile(rec) !== "—" ? deriveCfProfile(rec) : "Custom NSE";
       const ltpTxt = rec.ltp != null ? `₹${Number(rec.ltp).toLocaleString("en-IN", { maximumFractionDigits: 2 })}` : "—";
       const fsM = getFundaScores(rec);
       const scTxt = fsM.score != null ? fsM.score.toFixed(1) + "/100" : "Sync Statements";
@@ -4225,7 +4299,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
     let optChainData = null;
     let optChainsBySymbol = {};
     const OPT_ALL_INDICES = ["NIFTY", "BANKNIFTY", "SENSEX"];
-    const OPT_MAX_MARGIN_PCT = 0.45;
+    const OPT_MAX_MARGIN_PCT = 0.30;
     let optPayoffChartObj = null;
     let optPollTimer = null;
     let optInitialized = false;
@@ -4467,6 +4541,44 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       return payload;
     }
 
+    const OPT_MONTHLY_TARGET_PCT = 0.04;   // +4% monthly profit lock
+    const OPT_MONTHLY_MAX_DD_PCT = -0.02;  // -2% monthly drawdown halt
+
+    function currentMonthKeyIST() {
+      try {
+        return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }).slice(0, 7);
+      } catch (e) {
+        return new Date().toISOString().slice(0, 7);
+      }
+    }
+
+    function getOptMonthlyGuardStatus() {
+      const mKey = currentMonthKeyIST();
+      const startCap = Number(optState.startCapital) || 100000;
+      const realized = (optState.ledger || []).reduce((acc, l) => {
+        if (!l || l.event === "AUTO-OPEN") return acc;
+        if (l.monthKey && l.monthKey !== mKey) return acc;
+        return acc + Number(l.pnl || 0);
+      }, 0);
+      const openMtm = (optState.positions || []).reduce((acc, p) => acc + Number(p.mtmNet || 0), 0);
+      const totalPnl = realized + openMtm;
+      const targetAmt = Math.round(startCap * OPT_MONTHLY_TARGET_PCT);
+      const maxDdAmt = Math.round(startCap * OPT_MONTHLY_MAX_DD_PCT);
+      const profitLocked = realized >= targetAmt;
+      const ddHalted = totalPnl <= maxDdAmt;
+      return {
+        monthKey: mKey,
+        realized: Math.round(realized),
+        totalPnl: Math.round(totalPnl),
+        targetAmt,
+        maxDdAmt,
+        profitLocked,
+        ddHalted,
+        blocked: profitLocked || ddHalted,
+        label: profitLocked ? `PROFIT LOCKED (${fmtINR(realized, true)})` : (ddHalted ? `DD HALT (${fmtINR(totalPnl, true)})` : `OK (${fmtINR(totalPnl, true)})`)
+      };
+    }
+
     const optCooldownUntil = {}; // { [symbol]: epochMs } prevents rapid churn after exit
     const OPT_REENTRY_COOLDOWN_MS = 10 * 60 * 1000;
 
@@ -4492,8 +4604,9 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       const isLiveFresh = data.source === "Upstox LIVE" && (Date.now() - (data.fetchedAtEpochMs || 0)) < 60000;
       const requiresLive = (optBookMode !== "demo");
       const liveGateBlocked = requiresLive && !isLiveFresh;
+      const mGuard = typeof getOptMonthlyGuardStatus === "function" ? getOptMonthlyGuardStatus() : { blocked: false, profitLocked: false, ddHalted: false, realized: 0, totalPnl: 0 };
       const eventGateBlocked = eventHits >= 2 && safeIv >= 17.5;
-      const expiryGammaRisk = !hasValidDte || safeDte <= 0.35;
+      const expiryGammaRisk = !hasValidDte || safeDte < 1.0;
 
       let bias = "Sideways / Range-Bound", strategyType = "IRON_CONDOR", stratLabel = "Iron Condor (Defined-Risk Credit)", reason = "";
       if (liveGateBlocked) {
@@ -4505,7 +4618,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       } else if (expiryGammaRisk) {
         bias = "Stand Aside (0-DTE Gamma)"; strategyType = "STAND_ASIDE"; stratLabel = "Stand Aside — Expiry Gamma Guard";
         reason = hasValidDte
-          ? `Less than 0.35 days to expiry (${safeDte.toFixed(2)}d). Short gamma risk spikes and SEBI charges +2% extra ELM on short expiry-day index options.`
+          ? `Less than 1.0 day to expiry (${safeDte.toFixed(2)}d). Capital-protection rule blocks entries inside 24h of expiry to avoid gamma spikes & +2% ELM.`
           : `Expiry DTE could not be verified from the live chain — standing aside (fail-closed) to protect capital.`;
       } else if (pcr >= 1.15 && (newsScore >= 1 || niftyDayChg >= 0.25)) {
         bias = "Bullish"; strategyType = "BULL_CALL_SPREAD"; stratLabel = "Bull Call Spread (Defined-Risk Debit)";
@@ -4562,14 +4675,15 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
 
       const charges = legs.length ? calcOptCharges(legs, lot, 1) * 2 : 0;
       const netMaxProfit = Math.max(0, maxProfit - charges), netMaxLoss = maxLoss + charges;
-      const costRatioOk = strategyType !== "STAND_ASIDE" && maxProfit > 0 && (charges / maxProfit) < 0.25;
+      const costRatioOk = strategyType !== "STAND_ASIDE" && maxProfit > 0 && (charges / maxProfit) <= 0.15;
       const sanityChecks = [
         { name: "Black-76 Synthetic Forward Used", pass: true, detail: `Forward ₹${fwd.toLocaleString("en-IN")} (Spot ₹${spot.toLocaleString("en-IN")})` },
         { name: "Defined-Risk Protective Wings", pass: strategyType !== "STAND_ASIDE", detail: strategyType === "STAND_ASIDE" ? "Blocked safely" : "Zero naked short legs" },
-        { name: "April 2026 STT (0.15%) & Costs OK", pass: costRatioOk, detail: `Round-trip ~₹${charges} (${maxProfit ? ((charges / maxProfit) * 100).toFixed(1) : 0}% of max profit)` },
+        { name: "April 2026 STT (≤ 15% of Max Profit)", pass: costRatioOk, detail: `Round-trip ~₹${charges} (${maxProfit ? ((charges / maxProfit) * 100).toFixed(1) : 0}% of max profit)` },
         { name: "Macro News / IV Event Gate", pass: !eventGateBlocked, detail: eventGateBlocked ? `${eventHits} high-impact events active` : `${eventHits} macro triggers · IV ${safeIv.toFixed(1)}%` },
         { name: "Non-0DTE Gamma & 2% ELM Guard", pass: !expiryGammaRisk, detail: hasValidDte ? `DTE ${safeDte.toFixed(2)} days (${data.cycle})` : `DTE missing — fail-closed` },
-        { name: "Feed Freshness (< 60s Live)", pass: isLiveFresh, detail: isLiveFresh ? "Upstox LIVE stream verified" : (requiresLive ? "Blocked: awaiting live Upstox tick" : "Demo/Snapshot mode (paper only)") }
+        { name: "Feed Freshness (< 60s Live)", pass: isLiveFresh, detail: isLiveFresh ? "Upstox LIVE stream verified" : (requiresLive ? "Blocked: awaiting live Upstox tick" : "Demo/Snapshot mode (paper only)") },
+        { name: "Monthly Guard (+4% Lock / −2% Halt)", pass: !mGuard.blocked, detail: mGuard.profitLocked ? `Locked +4% target (${fmtINR(mGuard.realized, true)})` : (mGuard.ddHalted ? `Halted at −2% DD (${fmtINR(mGuard.totalPnl, true)})` : `Active · Month Net ${fmtINR(mGuard.totalPnl, true)}`) }
       ];
       const netDelta = legs.reduce((a, l) => a + (l.side === "BUY" ? 1 : -1) * (l.greeks?.delta || 0) * lot, 0);
       const netTheta = legs.reduce((a, l) => a + (l.side === "BUY" ? 1 : -1) * (l.greeks?.theta || 0) * lot, 0);
@@ -4580,7 +4694,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         bias, strategyType, stratLabel, reason, legs, isCredit, margin, maxProfit, maxLoss,
         netMaxProfit, netMaxLoss, charges, breakeven,
         netDelta: Number(netDelta.toFixed(1)), netTheta: Number(netTheta.toFixed(0)), netVega: Number(netVega.toFixed(0)),
-        sanityChecks, canDeploy: strategyType !== "STAND_ASIDE" && costRatioOk && creditSanityOk && !liveGateBlocked
+        sanityChecks, canDeploy: strategyType !== "STAND_ASIDE" && costRatioOk && creditSanityOk && !liveGateBlocked && !mGuard.blocked
       };
     }
 
@@ -4611,15 +4725,15 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
             pos.dte = Number(optChainData.dteDays);
           }
         }
-        const hitTarget = pos.isCredit ? pos.mtmNet >= pos.maxProfit * 0.50 : pos.mtmNet >= pos.maxProfit * 0.65;
-        const hitSL = pos.isCredit ? pos.mtmNet <= -pos.maxProfit * 1.25 : pos.mtmNet <= -pos.maxLoss * 0.45;
+        const hitTarget = pos.isCredit ? pos.mtmNet >= pos.maxProfit * 0.45 : pos.mtmNet >= pos.maxProfit * 0.65;
+        const hitSL = pos.isCredit ? pos.mtmNet <= -pos.maxProfit * 0.85 : pos.mtmNet <= -pos.maxLoss * 0.45;
         const hitExpiry = Number.isFinite(Number(pos.dte)) && Number(pos.dte) > 0 && Number(pos.dte) <= 0.25;
         if (hitTarget || hitSL || hitExpiry) {
           const evt = hitTarget ? "AUTO-TARGET" : (hitSL ? "AUTO-STOP" : "EXPIRY-GUARD");
           optState.cash += pos.margin + pos.mtmNet;
           optCooldownUntil[pos.symbol] = Date.now() + OPT_REENTRY_COOLDOWN_MS;
           optState.ledger.unshift({
-            time: nowIST(), event: evt, action: "SELL",
+            time: nowIST(), monthKey: currentMonthKeyIST(), event: evt, action: "SELL",
             legSides: (pos.legs || []).map(l => `${l.side === "BUY" ? "S" : "B"} ${l.strike}${l.type}`).join(" · "),
             indexStrat: `${pos.symbol} · ${pos.stratLabel}`, charges: pos.roundTripCharges, pnl: pos.mtmNet,
             note: hitTarget ? "Hit defined profit target — locked net gains" : (hitSL ? "Stop-loss triggered — capital protected" : "Closed ahead of 0-DTE gamma spike & +2% ELM")
@@ -4694,15 +4808,15 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
               pos.dte = Number(cData.dteDays);
             }
           }
-          const hitTarget = pos.isCredit ? pos.mtmNet >= pos.maxProfit * 0.50 : pos.mtmNet >= pos.maxProfit * 0.65;
-          const hitSL = pos.isCredit ? pos.mtmNet <= -pos.maxProfit * 1.25 : pos.mtmNet <= -pos.maxLoss * 0.45;
+          const hitTarget = pos.isCredit ? pos.mtmNet >= pos.maxProfit * 0.45 : pos.mtmNet >= pos.maxProfit * 0.65;
+          const hitSL = pos.isCredit ? pos.mtmNet <= -pos.maxProfit * 0.85 : pos.mtmNet <= -pos.maxLoss * 0.45;
           const hitExpiry = Number.isFinite(Number(pos.dte)) && Number(pos.dte) > 0 && Number(pos.dte) <= 0.25;
           if (hitTarget || hitSL || hitExpiry) {
             const evt = hitTarget ? "AUTO-TARGET" : (hitSL ? "AUTO-STOP" : "EXPIRY-GUARD");
             optState.cash += pos.margin + pos.mtmNet;
             optCooldownUntil[pos.symbol] = Date.now() + OPT_REENTRY_COOLDOWN_MS;
             optState.ledger.unshift({
-              time: nowIST(), event: evt, action: "SELL",
+              time: nowIST(), monthKey: currentMonthKeyIST(), event: evt, action: "SELL",
               legSides: (pos.legs || []).map(l => `${l.side === "BUY" ? "S" : "B"} ${l.strike}${l.type}`).join(" · "),
               indexStrat: `${pos.symbol} · ${pos.stratLabel}`, charges: pos.roundTripCharges, pnl: pos.mtmNet,
               note: hitTarget ? "Hit defined profit target — locked net gains" : (hitSL ? "Stop-loss triggered — capital protected" : "Closed ahead of 0-DTE gamma spike & +2% ELM")
@@ -4712,7 +4826,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           }
         }
 
-        // 2) Scan all 3 indices for new entries (1 spread per index, total margin <= 45% of book equity)
+        // 2) Scan all 3 indices for new entries (1 spread per index, total margin <= 30% of book equity)
         const openedNames = [];
         const skippedReasons = [];
         for (const sym of OPT_ALL_INDICES) {
@@ -4743,7 +4857,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
             continue;
           }
           if ((marginLockedNow + rec.margin) > maxTotalMargin) {
-            skippedReasons.push(`${sym}: Exceeds 45% book margin cap`);
+            skippedReasons.push(`${sym}: Exceeds 30% book margin cap`);
             continue;
           }
 
@@ -4784,7 +4898,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         return {
           title: "How an Iron Condor Works (Defined-Risk Range Strategy)",
           entails: "Sells an out-of-the-money Call and an out-of-the-money Put to collect upfront premium, while simultaneously buying further-OTM protective Call and Put wings to strictly cap worst-case risk on both sides.",
-          howItWorks: `You profit from time decay (Theta) as long as the index stays between the two short strikes until expiry. Max profit is capped at the net credit collected (${fmtINR(maxP)}), and max loss is capped by the wing width minus credit (${fmtINR(maxL)})—even during a crash or gap up. Auto-exit locks gains at +50% of credit, cuts losses at −1.25× credit, or exits before expiry-day gamma spikes (DTE ≤ 0.25d).`
+          howItWorks: `You profit from time decay (Theta) as long as the index stays between the two short strikes until expiry. Max profit is capped at the net credit collected (${fmtINR(maxP)}), and max loss is capped by the wing width minus credit (${fmtINR(maxL)})—even during a crash or gap up. Auto-exit locks gains at +45% of credit, cuts losses at −0.85× credit, or exits before expiry-day gamma spikes (DTE ≤ 0.25d).`
         };
       }
       if (type === "BULL_CALL_SPREAD") {
@@ -4887,7 +5001,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
             <td class="py-3 px-3 text-right font-mono-num text-slate-200">${fmtINR(p.margin)}</td>
             <td class="py-3 px-3 text-right font-mono-num font-semibold ${p.mtmNet >= 0 ? "text-emerald-400" : "text-rose-400"}">${fmtINR(p.mtmNet, true)}</td>
             <td class="py-3 px-3 text-right font-mono-num text-slate-300">Δ ${p.netDelta} · Θ ₹${p.netTheta}/d</td>
-            <td class="py-3 px-3 text-right text-[11px] text-slate-400">${p.isCredit ? "+50% Credit" : "+65% Max"} / DTE≤0.25</td>
+            <td class="py-3 px-3 text-right text-[11px] text-slate-400">${p.isCredit ? "+45% Credit" : "+65% Max"} / DTE≤0.25</td>
             <td class="py-3 px-4 text-right"><button type="button" data-opt-close="${idx}" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700">Close</button></td>
           </tr>
           <tr class="bg-slate-950/75">
@@ -5074,7 +5188,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         document.getElementById("btn-opt-close-all").addEventListener("click", () => {
           while (optState.positions.length) {
             const p = optState.positions.pop(); optState.cash += p.margin + p.mtmNet;
-            optState.ledger.unshift({ time: nowIST(), event: "MANUAL-FLAT", action: "SELL", legSides: (p.legs || []).map(l => `${l.side === "BUY" ? "S" : "B"} ${l.strike}${l.type}`).join(" · "), indexStrat: `${p.symbol} · ${p.stratLabel}`, charges: p.roundTripCharges, pnl: p.mtmNet, note: "Emergency flatten" });
+            optState.ledger.unshift({ time: nowIST(), monthKey: currentMonthKeyIST(), event: "MANUAL-FLAT", action: "SELL", legSides: (p.legs || []).map(l => `${l.side === "BUY" ? "S" : "B"} ${l.strike}${l.type}`).join(" · "), indexStrat: `${p.symbol} · ${p.stratLabel}`, charges: p.roundTripCharges, pnl: p.mtmNet, note: "Emergency flatten" });
           }
           saveOptState(); renderOptionsAll();
         });
@@ -5082,7 +5196,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           const b = e.target.closest("[data-opt-close]"); if (!b) return;
           const idx = Number(b.dataset.optClose), p = optState.positions[idx]; if (!p) return;
           optState.cash += p.margin + p.mtmNet;
-          optState.ledger.unshift({ time: nowIST(), event: "MANUAL-CLOSE", action: "SELL", legSides: (p.legs || []).map(l => `${l.side === "BUY" ? "S" : "B"} ${l.strike}${l.type}`).join(" · "), indexStrat: `${p.symbol} · ${p.stratLabel}`, charges: p.roundTripCharges, pnl: p.mtmNet, note: "Closed manually" });
+          optState.ledger.unshift({ time: nowIST(), monthKey: currentMonthKeyIST(), event: "MANUAL-CLOSE", action: "SELL", legSides: (p.legs || []).map(l => `${l.side === "BUY" ? "S" : "B"} ${l.strike}${l.type}`).join(" · "), indexStrat: `${p.symbol} · ${p.stratLabel}`, charges: p.roundTripCharges, pnl: p.mtmNet, note: "Closed manually" });
           optState.positions.splice(idx, 1); saveOptState(); renderOptionsAll();
         });
         document.getElementById("btn-opt-reset").addEventListener("click", () => { optState = defaultOptState(); saveOptState(); runOptAutoCycle(false); showToast("Options paper book reset to ₹1,00,000.", "teal"); });
