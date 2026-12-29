@@ -723,7 +723,10 @@
           <input id="opt-autopilot-toggle" type="checkbox" checked class="w-4 h-4 accent-violet-500">
           <span class="font-medium">Full Auto-Pilot (Direction + Strategy + Entry/Exit)</span>
         </label>
-        <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">Paper Book Only</span>
+        <div class="inline-flex items-center rounded-lg bg-slate-950 border border-slate-700 p-0.5 text-[11px]" role="group" aria-label="Options Book Mode">
+          <button type="button" data-opt-book="live" class="opt-book-btn px-2.5 py-1 rounded-md font-semibold transition bg-emerald-600 text-white">Live Paper Book</button>
+          <button type="button" data-opt-book="demo" class="opt-book-btn px-2.5 py-1 rounded-md font-semibold transition text-slate-400 hover:text-white">Demo / Sim Book</button>
+        </div>
       </div>
     </div>
 
@@ -889,7 +892,7 @@
     <section id="opt-panel-ledger" class="hidden space-y-4">
       <div class="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden">
         <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-          <h3 class="text-sm font-bold text-white">Automated Options Paper Ledger</h3>
+          <div class="flex items-center gap-2"><h3 class="text-sm font-bold text-white">Automated Options Paper Ledger</h3><span id="opt-ledger-book-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">Live Paper</span></div>
           <button id="btn-opt-reset" type="button" class="text-[11px] px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Reset ₹1L Book</button>
         </div>
         <div class="overflow-x-auto">
@@ -3969,8 +3972,12 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
     // =========================================================================
     // INDEX OPTIONS LAB — FULLY AUTOMATED PAPER ENGINE (SEBI 2026 COMPLIANT)
     // =========================================================================
-    const OPT_STORAGE_KEY = "terminal_options_book_v1";
+    const OPT_STORAGE_KEY_LIVE = "terminal_options_book_v1";
+    const OPT_STORAGE_KEY_DEMO = "terminal_options_book_demo_v1";
+    const OPT_BOOK_MODE_KEY = "terminal_options_book_mode_v1";
     const OPT_CFG_KEY = "terminal_options_bridge_cfg_v1";
+    let optBookMode = (localStorage.getItem(OPT_BOOK_MODE_KEY) === "demo") ? "demo" : "live";
+    function activeOptStorageKey() { return optBookMode === "demo" ? OPT_STORAGE_KEY_DEMO : OPT_STORAGE_KEY_LIVE; }
     const OPT_SPECS = {
       NIFTY:     { label: "NIFTY 50",   lot: 65, step: 50,  cycle: "Weekly (Tue)",       defaultSpot: 25526, defaultIv: 13.4, dte: 5 },
       BANKNIFTY: { label: "BANK NIFTY", lot: 30, step: 100, cycle: "Monthly (Last Tue)", defaultSpot: 63302, defaultIv: 15.8, dte: 6 },
@@ -3994,9 +4001,10 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
     }
     function saveOptCfg() { try { localStorage.setItem(OPT_CFG_KEY, JSON.stringify(optCfg)); } catch (e) {} }
     function defaultOptState() { return { symbol: "NIFTY", startCapital: 100000, cash: 100000, autoPilot: true, positions: [], ledger: [] }; }
-    function loadOptState() {
+    function loadOptState(mode = optBookMode) {
+      const key = mode === "demo" ? OPT_STORAGE_KEY_DEMO : OPT_STORAGE_KEY_LIVE;
       try {
-        const raw = localStorage.getItem(OPT_STORAGE_KEY);
+        const raw = localStorage.getItem(key);
         if (raw) {
           const p = JSON.parse(raw);
           if (p && typeof p.cash === "number" && Array.isArray(p.positions)) return p;
@@ -4004,7 +4012,25 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       } catch (e) {}
       return defaultOptState();
     }
-    function saveOptState() { try { localStorage.setItem(OPT_STORAGE_KEY, JSON.stringify(optState)); } catch (e) {} }
+    function saveOptState() { try { localStorage.setItem(activeOptStorageKey(), JSON.stringify(optState)); } catch (e) {} }
+
+    function updateOptBookToggleUI() {
+      document.querySelectorAll(".opt-book-btn").forEach(b => {
+        const on = b.dataset.optBook === optBookMode;
+        const clsOn = optBookMode === "demo" ? "bg-amber-600 text-white" : "bg-emerald-600 text-white";
+        b.className = `opt-book-btn px-2.5 py-1 rounded-md font-semibold transition ${on ? clsOn : "text-slate-400 hover:text-white"}`;
+      });
+      const lb = document.getElementById("opt-ledger-book-badge");
+      if (lb) {
+        if (optBookMode === "demo") {
+          lb.textContent = "Demo / Sim";
+          lb.className = "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/35";
+        } else {
+          lb.textContent = "Live Paper";
+          lb.className = "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/35";
+        }
+      }
+    }
 
     function optNormCdf(x) {
       const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
@@ -4080,6 +4106,12 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
     }
 
     async function fetchOptChainFor(sym, silent = false) {
+      if (optBookMode === "demo") {
+        const demo = buildDemoChain(sym);
+        optChainsBySymbol[sym] = demo;
+        if (!silent) updateOptFreshnessUI("DEMO", "DEMO / SIM Book Active — completely isolated from your Live Paper Book.");
+        return demo;
+      }
       if (optCfg.url) {
         try {
           const base = optCfg.url.replace(/\/+$/, "");
@@ -4111,6 +4143,12 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
 
     async function fetchOptChain() {
       const sym = optState.symbol;
+      if (optBookMode === "demo") {
+        updateOptFreshnessUI("DEMO", "DEMO / SIM Book Active — completely isolated from your Live Paper Book.");
+        optChainData = buildDemoChain(sym);
+        optChainsBySymbol[sym] = optChainData;
+        return optChainData;
+      }
       if (optCfg.url) {
         try {
           const base = optCfg.url.replace(/\/+$/, "");
@@ -4216,7 +4254,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       const eventHits = news.filter(n => n.eventRisk).length;
       const niftyDayChg = state.nifty && state.nifty.chg_pct != null ? Number(state.nifty.chg_pct) : 0;
       const isLiveFresh = data.source === "Upstox LIVE" && (Date.now() - (data.fetchedAtEpochMs || 0)) < 60000;
-      const requiresLive = Boolean(optCfg && optCfg.url);
+      const requiresLive = (optBookMode !== "demo");
       const liveGateBlocked = requiresLive && !isLiveFresh;
       const eventGateBlocked = eventHits >= 2 && safeIv >= 17.5;
       const expiryGammaRisk = !hasValidDte || safeDte <= 0.35;
@@ -4224,7 +4262,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       let bias = "Sideways / Range-Bound", strategyType = "IRON_CONDOR", stratLabel = "Iron Condor (Defined-Risk Credit)", reason = "";
       if (liveGateBlocked) {
         bias = "Stand Aside (Non-Live Feed)"; strategyType = "STAND_ASIDE"; stratLabel = "Stand Aside — Live Feed Guard";
-        reason = `Cloud bridge is configured, so auto-entries are blocked on DEMO/stale snapshots to avoid phantom fills or instant price-jump exits.`;
+        reason = `Live Paper Book is active — entries are strictly blocked on DEMO or stale snapshots so fake prices never touch your real paper book. Switch to Demo / Sim Book to test with simulated data.`;
       } else if (eventGateBlocked) {
         bias = "Stand Aside (Event Risk)"; strategyType = "STAND_ASIDE"; stratLabel = "Stand Aside — IV Event Gate";
         reason = `Detected ${eventHits} high-impact macro event headlines with elevated ATM IV (${safeIv.toFixed(1)}%). Naive option buying risks severe IV crush once news drops.`;
@@ -4318,7 +4356,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       for (let i = optState.positions.length - 1; i >= 0; i--) {
         const pos = optState.positions[i];
         const cDataOk = pos.symbol === optChainData.symbol
-          && !(optCfg && optCfg.url && optChainData.source !== "Upstox LIVE")
+          && !(optBookMode !== "demo" && optChainData.source !== "Upstox LIVE")
           && (!pos.expiry || !optChainData.expiry || pos.expiry === optChainData.expiry);
         if (!cDataOk) continue;
         {
@@ -4401,7 +4439,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           const pos = optState.positions[i];
           const cData = optChainsBySymbol[pos.symbol];
           // Never mark-to-market or auto-exit a position using DEMO fallback or a mismatched expiry chain
-          const liveOk = !(optCfg && optCfg.url && (!cData || cData.source !== "Upstox LIVE"));
+          const liveOk = !(optBookMode !== "demo" && (!cData || cData.source !== "Upstox LIVE"));
           const expiryMatches = !pos.expiry || !cData || !cData.expiry || pos.expiry === cData.expiry;
           if (!liveOk || !expiryMatches || !cData || !Array.isArray(cData.chain)) continue;
           {
@@ -4742,6 +4780,30 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
     async function initOptionsModule() {
       if (!optInitialized) {
         optInitialized = true;
+        updateOptBookToggleUI();
+        document.querySelectorAll(".opt-book-btn").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const nextMode = btn.dataset.optBook === "demo" ? "demo" : "live";
+            if (nextMode === optBookMode) return;
+            saveOptState();
+            optBookMode = nextMode;
+            try { localStorage.setItem(OPT_BOOK_MODE_KEY, optBookMode); } catch (e) {}
+            optState = loadOptState(optBookMode);
+            optChainsBySymbol = {};
+            optChainData = null;
+            optCurrentRec = null;
+            document.getElementById("opt-autopilot-toggle").checked = optState.autoPilot !== false;
+            document.querySelectorAll(".opt-idx-btn").forEach(b => {
+              const on = b.dataset.optIdx === optState.symbol;
+              b.className = on
+                ? "opt-idx-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white border border-violet-500"
+                : "opt-idx-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:border-violet-500/60";
+            });
+            updateOptBookToggleUI();
+            await scanAllOptIndices(false);
+            showToast(optBookMode === "demo" ? "Switched to isolated Demo / Sim Book" : "Switched to Live Paper Book (Upstox LIVE only)", optBookMode === "demo" ? "amber" : "emerald");
+          });
+        });
         document.getElementById("opt-autopilot-toggle").checked = optState.autoPilot !== false;
         document.getElementById("opt-autopilot-toggle").addEventListener("change", e => {
           optState.autoPilot = e.target.checked; saveOptState();
@@ -4809,7 +4871,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         document.getElementById("btn-opt-to-funda").addEventListener("click", () => enterMode("fundamental"));
         document.getElementById("btn-opt-to-tech").addEventListener("click", () => enterMode("technical"));
         optPollTimer = setInterval(async () => {
-          if (optCfg.url && !document.getElementById("options-view").classList.contains("hidden")) { await scanAllOptIndices(false); }
+          if ((optBookMode === "live" && optCfg.url) && !document.getElementById("options-view").classList.contains("hidden")) { await scanAllOptIndices(false); }
         }, 10000);
       }
       await scanAllOptIndices(false);
