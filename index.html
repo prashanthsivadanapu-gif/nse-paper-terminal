@@ -4092,7 +4092,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
             return demo;
           }
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const payload = await res.json();
+          const payload = normalizeOptChainDte(await res.json());
           if (payload && Array.isArray(payload.chain) && payload.chain.length > 0) {
             optChainsBySymbol[sym] = payload;
             if (!silent) updateOptFreshnessUI("LIVE", `Upstox LIVE · ${payload.fetchedAtIST} · All 3 Indices`);
@@ -4121,7 +4121,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
             optChainData = buildDemoChain(sym); return optChainData;
           }
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const payload = await res.json();
+          const payload = normalizeOptChainDte(await res.json());
           if (payload && Array.isArray(payload.chain) && payload.chain.length > 0) {
             optChainData = payload;
             optChainsBySymbol[sym] = payload;
@@ -4170,14 +4170,43 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       if (status) status.textContent = msg;
     }
 
+    function computeDteFromExpiryIST(expStr) {
+      if (!expStr || typeof expStr !== "string") return NaN;
+      const m = expStr.trim().match(/^(\d{4}-\d{2}-\d{2})/);
+      if (!m) return NaN;
+      const expMs = Date.parse(`${m[1]}T15:30:00+05:30`);
+      if (!Number.isFinite(expMs)) return NaN;
+      return Math.max(0, Number(((expMs - Date.now()) / 86400000).toFixed(4)));
+    }
+
+    function normalizeOptChainDte(payload) {
+      if (!payload || typeof payload !== "object") return payload;
+      const raw = Number(payload.dteDays);
+      if (Number.isFinite(raw) && raw >= 0 && payload.dteDays != null && payload.dteDays !== "") {
+        payload.dteDays = Number(raw.toFixed(4));
+        return payload;
+      }
+      const computed = computeDteFromExpiryIST(payload.expiry);
+      if (Number.isFinite(computed)) {
+        payload.dteDays = computed;
+      }
+      return payload;
+    }
+
+    const optCooldownUntil = {}; // { [symbol]: epochMs } prevents rapid churn after exit
+    const OPT_REENTRY_COOLDOWN_MS = 10 * 60 * 1000;
+
     function analyzeAndBuildStrategy(data) {
       const chain = Array.isArray(data.chain) ? data.chain : [];
       const spot = Number(data.spot) || 0;
       const fwd = Number(data.forward) || spot;
       const step = Number(data.step) || 50;
       const lot = Number(data.lotSize) || 65;
-      const dte = Number(data.dteDays);
-      const safeDte = Number.isFinite(dte) ? dte : 1.0;
+      normalizeOptChainDte(data);
+      const dteRaw = Number(data.dteDays);
+      const hasValidDte = Number.isFinite(dteRaw) && dteRaw >= 0 && data.dteDays != null && data.dteDays !== "";
+      // FAIL-CLOSED: if DTE is missing/invalid, treat as 0.0 so we never open blindly on expiry day
+      const safeDte = hasValidDte ? dteRaw : 0.0;
       const pcr = Number(data.pcr);
       const safePcr = Number.isFinite(pcr) ? pcr : 1.0;
       const iv = Number(data.atmIv);
@@ -4187,16 +4216,23 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       const eventHits = news.filter(n => n.eventRisk).length;
       const niftyDayChg = state.nifty && state.nifty.chg_pct != null ? Number(state.nifty.chg_pct) : 0;
       const isLiveFresh = data.source === "Upstox LIVE" && (Date.now() - (data.fetchedAtEpochMs || 0)) < 60000;
+      const requiresLive = Boolean(optCfg && optCfg.url);
+      const liveGateBlocked = requiresLive && !isLiveFresh;
       const eventGateBlocked = eventHits >= 2 && safeIv >= 17.5;
-      const expiryGammaRisk = safeDte <= 0.35;
+      const expiryGammaRisk = !hasValidDte || safeDte <= 0.35;
 
       let bias = "Sideways / Range-Bound", strategyType = "IRON_CONDOR", stratLabel = "Iron Condor (Defined-Risk Credit)", reason = "";
-      if (eventGateBlocked) {
+      if (liveGateBlocked) {
+        bias = "Stand Aside (Non-Live Feed)"; strategyType = "STAND_ASIDE"; stratLabel = "Stand Aside — Live Feed Guard";
+        reason = `Cloud bridge is configured, so auto-entries are blocked on DEMO/stale snapshots to avoid phantom fills or instant price-jump exits.`;
+      } else if (eventGateBlocked) {
         bias = "Stand Aside (Event Risk)"; strategyType = "STAND_ASIDE"; stratLabel = "Stand Aside — IV Event Gate";
-        reason = `Detected ${eventHits} high-impact macro event headlines with elevated ATM IV (${iv.toFixed(1)}%). Naive option buying risks severe IV crush once news drops.`;
+        reason = `Detected ${eventHits} high-impact macro event headlines with elevated ATM IV (${safeIv.toFixed(1)}%). Naive option buying risks severe IV crush once news drops.`;
       } else if (expiryGammaRisk) {
         bias = "Stand Aside (0-DTE Gamma)"; strategyType = "STAND_ASIDE"; stratLabel = "Stand Aside — Expiry Gamma Guard";
-        reason = `Less than 0.35 days to expiry (${dte.toFixed(2)}d). Short gamma risk spikes and SEBI charges +2% extra ELM on short expiry-day index options.`;
+        reason = hasValidDte
+          ? `Less than 0.35 days to expiry (${safeDte.toFixed(2)}d). Short gamma risk spikes and SEBI charges +2% extra ELM on short expiry-day index options.`
+          : `Expiry DTE could not be verified from the live chain — standing aside (fail-closed) to protect capital.`;
       } else if (pcr >= 1.15 && (newsScore >= 1 || niftyDayChg >= 0.25)) {
         bias = "Bullish"; strategyType = "BULL_CALL_SPREAD"; stratLabel = "Bull Call Spread (Defined-Risk Debit)";
         reason = `Put-heavy positioning (PCR ${pcr.toFixed(2)}), supportive macro tone (News Δ ${newsScore >= 0 ? "+" : ""}${newsScore}), and positive momentum favor defined-risk upside while capping theta drag.`;
@@ -4237,7 +4273,8 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         width = Math.max(step * 2, Math.max(bc.strike - sc.strike, sp.strike - bp.strike));
         const scBid = Number(sc.ce?.bid || sc.ce?.ltp || 0), spBid = Number(sp.pe?.bid || sp.pe?.ltp || 0);
         const bcAsk = Number(bc.ce?.ask || bc.ce?.ltp || 0), bpAsk = Number(bp.pe?.ask || bp.pe?.ltp || 0);
-        const credit = Math.max(2, (scBid + spBid) - (bcAsk + bpAsk));
+        const rawCredit = (scBid + spBid) - (bcAsk + bpAsk);
+        const credit = rawCredit >= 2 ? rawCredit : 0;
         legs = [
           { side: "SELL", type: "CE", strike: Number(sc.strike), price: Number(scBid.toFixed(2)), iv: Number(sc.ce?.iv || safeIv), greeks: sc.ce?.greeks || { delta: 0, gamma: 0, theta: 0, vega: 0 } },
           { side: "BUY", type: "CE", strike: Number(bc.strike), price: Number(bcAsk.toFixed(2)), iv: Number(bc.ce?.iv || safeIv), greeks: bc.ce?.greeks || { delta: 0, gamma: 0, theta: 0, vega: 0 } },
@@ -4245,7 +4282,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           { side: "BUY", type: "PE", strike: Number(bp.strike), price: Number(bpAsk.toFixed(2)), iv: Number(bp.pe?.iv || safeIv), greeks: bp.pe?.greeks || { delta: 0, gamma: 0, theta: 0, vega: 0 } }
         ];
         maxProfit = Math.round(credit * lot); maxLoss = Math.round((width - credit) * lot);
-        margin = Math.min(48000, Math.round(maxLoss * 1.1 + (dte <= 1 ? spot * lot * 0.02 : 0)));
+        margin = Math.min(48000, Math.round(maxLoss * 1.1 + (safeDte <= 1 ? spot * lot * 0.02 : 0)));
         breakeven = `${(sp.strike - credit).toFixed(0)} – ${(sc.strike + credit).toFixed(0)}`;
       }
 
@@ -4256,19 +4293,20 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         { name: "Black-76 Synthetic Forward Used", pass: true, detail: `Forward ₹${fwd.toLocaleString("en-IN")} (Spot ₹${spot.toLocaleString("en-IN")})` },
         { name: "Defined-Risk Protective Wings", pass: strategyType !== "STAND_ASIDE", detail: strategyType === "STAND_ASIDE" ? "Blocked safely" : "Zero naked short legs" },
         { name: "April 2026 STT (0.15%) & Costs OK", pass: costRatioOk, detail: `Round-trip ~₹${charges} (${maxProfit ? ((charges / maxProfit) * 100).toFixed(1) : 0}% of max profit)` },
-        { name: "Macro News / IV Event Gate", pass: !eventGateBlocked, detail: eventGateBlocked ? `${eventHits} high-impact events active` : `${eventHits} macro triggers · IV ${iv.toFixed(1)}%` },
-        { name: "Non-0DTE Gamma & 2% ELM Guard", pass: !expiryGammaRisk, detail: `DTE ${dte.toFixed(2)} days (${data.cycle})` },
-        { name: "Feed Freshness (< 60s Live)", pass: isLiveFresh, detail: isLiveFresh ? "Upstox LIVE stream verified" : "Demo/Snapshot mode (paper only)" }
+        { name: "Macro News / IV Event Gate", pass: !eventGateBlocked, detail: eventGateBlocked ? `${eventHits} high-impact events active` : `${eventHits} macro triggers · IV ${safeIv.toFixed(1)}%` },
+        { name: "Non-0DTE Gamma & 2% ELM Guard", pass: !expiryGammaRisk, detail: hasValidDte ? `DTE ${safeDte.toFixed(2)} days (${data.cycle})` : `DTE missing — fail-closed` },
+        { name: "Feed Freshness (< 60s Live)", pass: isLiveFresh, detail: isLiveFresh ? "Upstox LIVE stream verified" : (requiresLive ? "Blocked: awaiting live Upstox tick" : "Demo/Snapshot mode (paper only)") }
       ];
       const netDelta = legs.reduce((a, l) => a + (l.side === "BUY" ? 1 : -1) * (l.greeks?.delta || 0) * lot, 0);
       const netTheta = legs.reduce((a, l) => a + (l.side === "BUY" ? 1 : -1) * (l.greeks?.theta || 0) * lot, 0);
       const netVega = legs.reduce((a, l) => a + (l.side === "BUY" ? 1 : -1) * (l.greeks?.vega || 0) * lot, 0);
+      const creditSanityOk = !isCredit || maxProfit > 0;
       return {
         symbol: data.symbol, expiry: data.expiry, lotSize: lot, spot, forward: fwd, dte: safeDte, pcr: safePcr, iv: safeIv,
         bias, strategyType, stratLabel, reason, legs, isCredit, margin, maxProfit, maxLoss,
         netMaxProfit, netMaxLoss, charges, breakeven,
         netDelta: Number(netDelta.toFixed(1)), netTheta: Number(netTheta.toFixed(0)), netVega: Number(netVega.toFixed(0)),
-        sanityChecks, canDeploy: strategyType !== "STAND_ASIDE" && costRatioOk
+        sanityChecks, canDeploy: strategyType !== "STAND_ASIDE" && costRatioOk && creditSanityOk && !liveGateBlocked
       };
     }
 
@@ -4279,7 +4317,11 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       optCurrentRec = rec;
       for (let i = optState.positions.length - 1; i >= 0; i--) {
         const pos = optState.positions[i];
-        if (pos.symbol === optChainData.symbol) {
+        const cDataOk = pos.symbol === optChainData.symbol
+          && !(optCfg && optCfg.url && optChainData.source !== "Upstox LIVE")
+          && (!pos.expiry || !optChainData.expiry || pos.expiry === optChainData.expiry);
+        if (!cDataOk) continue;
+        {
           let curVal = 0;
           pos.legs.forEach(l => {
             const row = optChainData.chain.find(r => r.strike === l.strike);
@@ -4291,14 +4333,17 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           });
           pos.mtmGross = Math.round(curVal);
           pos.mtmNet = Math.round(curVal - pos.roundTripCharges);
-          pos.dte = optChainData.dteDays;
+          if (Number.isFinite(Number(optChainData.dteDays)) && Number(optChainData.dteDays) > 0) {
+            pos.dte = Number(optChainData.dteDays);
+          }
         }
         const hitTarget = pos.isCredit ? pos.mtmNet >= pos.maxProfit * 0.50 : pos.mtmNet >= pos.maxProfit * 0.65;
         const hitSL = pos.isCredit ? pos.mtmNet <= -pos.maxProfit * 1.25 : pos.mtmNet <= -pos.maxLoss * 0.45;
-        const hitExpiry = pos.dte <= 0.25;
+        const hitExpiry = Number.isFinite(Number(pos.dte)) && Number(pos.dte) > 0 && Number(pos.dte) <= 0.25;
         if (hitTarget || hitSL || hitExpiry) {
           const evt = hitTarget ? "AUTO-TARGET" : (hitSL ? "AUTO-STOP" : "EXPIRY-GUARD");
           optState.cash += pos.margin + pos.mtmNet;
+          optCooldownUntil[pos.symbol] = Date.now() + OPT_REENTRY_COOLDOWN_MS;
           optState.ledger.unshift({
             time: nowIST(), event: evt, action: "SELL",
             legSides: (pos.legs || []).map(l => `${l.side === "BUY" ? "S" : "B"} ${l.strike}${l.type}`).join(" · "),
@@ -4310,10 +4355,11 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         }
       }
       const alreadyOpen = optState.positions.some(p => p.symbol === rec.symbol);
-      if ((optState.autoPilot || manual) && !alreadyOpen && rec.canDeploy && optState.cash >= rec.margin) {
+      const inCooldown = (optCooldownUntil[rec.symbol] || 0) > Date.now();
+      if ((optState.autoPilot || manual) && !alreadyOpen && !inCooldown && rec.canDeploy && optState.cash >= rec.margin) {
         optState.cash -= rec.margin;
         optState.positions.push({
-          id: "opt_" + Date.now(), symbol: rec.symbol, stratLabel: rec.stratLabel, strategyType: rec.strategyType,
+          id: "opt_" + Date.now(), symbol: rec.symbol, expiry: rec.expiry, stratLabel: rec.stratLabel, strategyType: rec.strategyType,
           isCredit: rec.isCredit, lotSize: rec.lotSize, lots: 1, margin: rec.margin, maxProfit: rec.maxProfit, maxLoss: rec.maxLoss,
           roundTripCharges: rec.charges, legs: rec.legs.map(l => ({ ...l, entryPrice: l.price, curPrice: l.price, legPnl: 0 })),
           mtmGross: 0, mtmNet: -rec.charges, netDelta: rec.netDelta, netTheta: rec.netTheta, dte: rec.dte, openedAt: nowIST()
@@ -4354,7 +4400,11 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         for (let i = optState.positions.length - 1; i >= 0; i--) {
           const pos = optState.positions[i];
           const cData = optChainsBySymbol[pos.symbol];
-          if (cData && Array.isArray(cData.chain)) {
+          // Never mark-to-market or auto-exit a position using DEMO fallback or a mismatched expiry chain
+          const liveOk = !(optCfg && optCfg.url && (!cData || cData.source !== "Upstox LIVE"));
+          const expiryMatches = !pos.expiry || !cData || !cData.expiry || pos.expiry === cData.expiry;
+          if (!liveOk || !expiryMatches || !cData || !Array.isArray(cData.chain)) continue;
+          {
             let curVal = 0;
             pos.legs.forEach(l => {
               const row = cData.chain.find(r => r.strike === l.strike);
@@ -4366,14 +4416,17 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
             });
             pos.mtmGross = Math.round(curVal);
             pos.mtmNet = Math.round(curVal - pos.roundTripCharges);
-            pos.dte = cData.dteDays;
+            if (Number.isFinite(Number(cData.dteDays)) && Number(cData.dteDays) > 0) {
+              pos.dte = Number(cData.dteDays);
+            }
           }
           const hitTarget = pos.isCredit ? pos.mtmNet >= pos.maxProfit * 0.50 : pos.mtmNet >= pos.maxProfit * 0.65;
           const hitSL = pos.isCredit ? pos.mtmNet <= -pos.maxProfit * 1.25 : pos.mtmNet <= -pos.maxLoss * 0.45;
-          const hitExpiry = pos.dte <= 0.25;
+          const hitExpiry = Number.isFinite(Number(pos.dte)) && Number(pos.dte) > 0 && Number(pos.dte) <= 0.25;
           if (hitTarget || hitSL || hitExpiry) {
             const evt = hitTarget ? "AUTO-TARGET" : (hitSL ? "AUTO-STOP" : "EXPIRY-GUARD");
             optState.cash += pos.margin + pos.mtmNet;
+            optCooldownUntil[pos.symbol] = Date.now() + OPT_REENTRY_COOLDOWN_MS;
             optState.ledger.unshift({
               time: nowIST(), event: evt, action: "SELL",
               legSides: (pos.legs || []).map(l => `${l.side === "BUY" ? "S" : "B"} ${l.strike}${l.type}`).join(" · "),
@@ -4396,6 +4449,10 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
 
           const alreadyOpen = optState.positions.some(p => p.symbol === sym);
           if (alreadyOpen) continue;
+          if ((optCooldownUntil[sym] || 0) > Date.now()) {
+            skippedReasons.push(`${sym}: Cooldown after recent close`);
+            continue;
+          }
           if (!(optState.autoPilot || manual)) continue;
 
           const marginLockedNow = optState.positions.reduce((a, p) => a + p.margin, 0);
@@ -4404,7 +4461,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           const maxTotalMargin = bookEquity * OPT_MAX_MARGIN_PCT;
 
           if (!rec.canDeploy) {
-            skippedReasons.push(`${sym}: ${rec.stratLabel === "Stand Aside — IV Event Gate" ? "Event Gate" : (rec.strategyType === "STAND_ASIDE" ? "0-DTE Guard" : "Cost > 25% of Max Profit")}`);
+            skippedReasons.push(`${sym}: ${rec.stratLabel.startsWith("Stand Aside") ? rec.stratLabel.replace("Stand Aside — ", "") : (rec.isCredit && rec.maxProfit <= 0 ? "Thin/Inverted Credit" : "Cost > 25% of Max Profit")}`);
             continue;
           }
           if (optState.cash < rec.margin) {
@@ -4418,7 +4475,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
 
           optState.cash -= rec.margin;
           optState.positions.push({
-            id: "opt_" + sym + "_" + Date.now(), symbol: rec.symbol, stratLabel: rec.stratLabel, strategyType: rec.strategyType,
+            id: "opt_" + sym + "_" + Date.now(), symbol: rec.symbol, expiry: rec.expiry, stratLabel: rec.stratLabel, strategyType: rec.strategyType,
             isCredit: rec.isCredit, lotSize: rec.lotSize, lots: 1, margin: rec.margin, maxProfit: rec.maxProfit, maxLoss: rec.maxLoss,
             roundTripCharges: rec.charges, legs: rec.legs.map(l => ({ ...l, entryPrice: l.price, curPrice: l.price, legPnl: 0 })),
             mtmGross: 0, mtmNet: -rec.charges, netDelta: rec.netDelta, netTheta: rec.netTheta, dte: rec.dte, openedAt: nowIST()
