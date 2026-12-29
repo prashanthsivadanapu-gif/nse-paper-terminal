@@ -963,8 +963,8 @@
   </main>
 
   <!-- DEEP-DIVE FUNDAMENTAL RESEARCH MODAL -->
-  <div id="funda-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-    <div class="w-full max-w-5xl max-h-[92vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+  <div id="funda-modal" class="hidden fixed inset-0 lg:inset-y-0 lg:right-0 lg:left-1/2 z-40 bg-black/70 lg:bg-transparent flex items-stretch justify-end p-2 sm:p-4 lg:p-0">
+    <div class="w-full h-full bg-slate-900 border border-slate-700 lg:border-y-0 lg:border-r-0 lg:border-l rounded-2xl lg:rounded-none shadow-2xl flex flex-col overflow-hidden">
       <!-- Modal Header -->
       <div class="px-5 py-4 border-b border-slate-800 bg-slate-950/80 flex items-start justify-between gap-4">
         <div class="min-w-0">
@@ -2826,9 +2826,28 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       ).join("");
     }
 
+    function applyFundaSplitLayout(isOpen) {
+      const fv = document.getElementById("fundamental-view");
+      if (!fv) return;
+      if (isOpen) {
+        fv.classList.remove("max-w-7xl", "mx-auto");
+        fv.classList.add("w-full", "lg:w-1/2", "lg:max-w-none", "lg:mx-0", "lg:mr-auto", "lg:pr-3");
+      } else {
+        fv.classList.remove("lg:w-1/2", "lg:max-w-none", "lg:mx-0", "lg:mr-auto", "lg:pr-3");
+        fv.classList.add("max-w-7xl", "mx-auto");
+      }
+      document.querySelectorAll("[data-open-funda]").forEach(el => {
+        const isSel = isOpen && currentFundaSym && el.dataset.openFunda === currentFundaSym;
+        el.classList.toggle("ring-1", isSel && el.tagName === "BUTTON");
+        el.classList.toggle("ring-teal-400/70", isSel && el.tagName === "BUTTON");
+        el.classList.toggle("bg-teal-950/30", isSel && el.tagName === "TR");
+      });
+    }
+
     function openFundaModal(sym, tab) {
+      const alreadyOpen = !document.getElementById("funda-modal").classList.contains("hidden");
       currentFundaSym = String(sym || "").toUpperCase();
-      currentFundaTab = tab || "overview";
+      currentFundaTab = tab || (alreadyOpen && currentFundaTab ? currentFundaTab : "overview");
       const rec = getFundaRecord(currentFundaSym);
       document.getElementById("fm-title").textContent = `${rec.symbol} — ${rec.company}`;
       document.getElementById("fm-sector").textContent = rec.sector;
@@ -2839,12 +2858,14 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       document.getElementById("fm-meta").textContent = `LTP: ${ltpTxt} · MCap Rank: ${rec.mcap_rank <= 50 ? "#" + rec.mcap_rank : "Custom"} · ${fsM.modeLabel}: ${scTxt}`;
 
       document.getElementById("funda-modal").classList.remove("hidden");
+      applyFundaSplitLayout(true);
       switchFundaTab(currentFundaTab);
       if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
     }
 
     function closeFundaModal() {
       document.getElementById("funda-modal").classList.add("hidden");
+      applyFundaSplitLayout(false);
       if (fundaChartInstance) { fundaChartInstance.destroy(); fundaChartInstance = null; }
     }
 
@@ -3821,7 +3842,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
           if (!rec.live && rec.mcap_rank > 50) {
             loadFundamentalJson(loadGHConfig(), sym).then(p => {
               if (p && p.data) { customFundaMap[sym] = p.data; }
-              openFundaModal(sym, "overview");
+              openFundaModal(sym);
             });
           } else {
             openFundaModal(sym, "overview");
