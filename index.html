@@ -685,6 +685,7 @@
           <thead>
             <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-950/60">
               <th class="py-2.5 px-4">Rank</th>
+              <th class="py-2.5 px-3 text-right whitespace-nowrap">MCap (₹ Cr)</th>
               <th class="py-2.5 px-3">Company</th>
               <th class="py-2.5 px-3">CF Profile</th>
               <th class="py-2.5 px-3 text-right">Score</th>
@@ -2864,6 +2865,8 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         const fs = getFundaScores(r);
         const scDeltaTag = (fundaScoreMode === "growth" && fs.scoreDelta != null && Math.abs(fs.scoreDelta) >= 0.1)
           ? `<div class="text-[10px] ${fs.scoreDelta >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fs.scoreDelta >= 0 ? '+' : ''}${fs.scoreDelta.toFixed(1)} vs CF</div>` : "";
+        const mcapVal = (l && l.mcapCr != null) ? Number(l.mcapCr) : null;
+        const mcapTxt = (mcapVal != null && Number.isFinite(mcapVal) && mcapVal > 0) ? mcapVal.toLocaleString("en-IN", { maximumFractionDigits: 0 }) : "—";
         const sc = fs.score != null ? `${fs.score.toFixed(1)}${scDeltaTag}` : "—";
         const cfoPat = l && l.cfoPatRatio != null ? l.cfoPatRatio.toFixed(2) + "x" : (l && l.isFinancial ? "N/A*" : "—");
         const fcfY = l && l.fcfYield != null ? l.fcfYield.toFixed(2) + "%" : (l && l.isFinancial ? "N/A*" : "—");
@@ -2874,6 +2877,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         const flags = deriveFundaFlags(r).map(flagBadgeHTML).join(" ");
         return `<tr class="hover:bg-slate-800/40 transition cursor-pointer" data-open-funda="${r.symbol}">
           <td class="py-3 px-4 font-mono-num text-xs text-slate-400">#${r.mcap_rank <= 500 ? r.mcap_rank : "—"}</td>
+          <td class="py-3 px-3 text-right font-mono-num text-xs text-slate-300 whitespace-nowrap">${mcapTxt}</td>
           <td class="py-3 px-3">
             <div class="font-semibold text-white">${r.symbol}</div>
             <div class="text-xs text-slate-400">${r.company} · ${r.sector}</div>
