@@ -635,7 +635,7 @@
     <section class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 sm:p-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h3 class="text-sm font-semibold text-white">Request Fundamental Analysis Beyond Top 50</h3>
+          <h3 class="text-sm font-semibold text-white">Request Fundamental Analysis (Any NSE Ticker)</h3>
           <p class="text-xs text-slate-400 mt-0.5">Enter any NSE ticker (e.g., <code class="text-slate-300">TRENT</code>, <code class="text-slate-300">PERSISTENT</code>, <code class="text-slate-300">PIDILITIND</code>, <code class="text-slate-300">VBL</code>) to pull its 3 financial statements via GitHub Actions or open direct filings.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -651,13 +651,23 @@
     <section class="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden">
       <div class="px-4 py-4 border-b border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <h2 class="text-sm font-semibold text-white">All Top 50 NSE Companies — Fundamental Research Library</h2>
+          <h2 class="text-sm font-semibold text-white">All Top 500 NSE Companies — Fundamental Research Library</h2>
           <p class="text-xs text-slate-400">Click any company to explore its business model, value chain, competitor moat, 3 statements, cash flows &amp; 5-year annual report notes.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <input id="funda-search" type="text" placeholder="Search symbol, name, sector..." class="w-56 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 focus:border-teal-400 focus:outline-none">
           <select id="funda-sector-filter" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200">
             <option value="ALL">All Sectors</option>
+          </select>
+          <select id="funda-scope-filter" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200">
+            <option value="ALL">All (Top 500)</option>
+            <option value="TOP50">Top 50 Only</option>
+            <option value="EX50">Rank 51–500</option>
+          </select>
+          <select id="funda-limit-filter" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200">
+            <option value="100">Show 100</option>
+            <option value="250">Show 250</option>
+            <option value="500">Show All 500</option>
           </select>
           <select id="funda-cf-filter" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200">
             <option value="ALL">All Cash-Flow Profiles</option>
@@ -2645,8 +2655,29 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
     }
 
     function getAllFundaList() {
-      const list = (state.universe || []).slice().sort((a, b) => (a.mcap_rank || 99) - (b.mcap_rank || 99)).map(u => getFundaRecord(u.symbol));
-      return list;
+      const seen = new Set();
+      const syms = [];
+      (state.universe || []).slice().sort((a, b) => (a.mcap_rank || 99) - (b.mcap_rank || 99)).forEach(u => {
+        if (u && u.symbol && !seen.has(u.symbol)) {
+          seen.add(u.symbol);
+          syms.push(u.symbol);
+        }
+      });
+      if (fundaData && fundaData.companies) {
+        Object.keys(fundaData.companies).forEach(sym => {
+          if (!seen.has(sym)) {
+            seen.add(sym);
+            syms.push(sym);
+          }
+        });
+      }
+      return syms.map(sym => {
+        const rec = getFundaRecord(sym);
+        if (rec.live && rec.live.universeRank != null && rec.mcap_rank > 50) {
+          rec.mcap_rank = Number(rec.live.universeRank);
+        }
+        return rec;
+      });
     }
 
     function flagBadgeHTML(f) {
@@ -2736,18 +2767,25 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       const q = (document.getElementById("funda-search").value || "").trim().toLowerCase();
       const sec = document.getElementById("funda-sector-filter").value;
       const cfF = document.getElementById("funda-cf-filter").value;
+      const scopeEl = document.getElementById("funda-scope-filter");
+      const scopeF = scopeEl ? scopeEl.value : "ALL";
+      const limEl = document.getElementById("funda-limit-filter");
+      const rowLimit = limEl ? (Number(limEl.value) || 100) : 100;
 
       const filtered = all.filter(r => {
         if (q && !r.symbol.toLowerCase().includes(q) && !r.company.toLowerCase().includes(q) && !r.sector.toLowerCase().includes(q)) return false;
         if (sec !== "ALL" && r.sector !== sec) return false;
         if (cfF !== "ALL" && (!r.kb || r.kb.cfProfile !== cfF)) return false;
+        if (scopeF === "TOP50" && (r.mcap_rank > 50)) return false;
+        if (scopeF === "EX50" && (r.mcap_rank <= 50)) return false;
         return true;
       });
       if (hasLive) {
         filtered.sort((a, b) => ((getFundaScores(b).score) || -1) - ((getFundaScores(a).score) || -1));
       }
+      const shown = q ? filtered : filtered.slice(0, rowLimit);
 
-      document.getElementById("funda-tbody").innerHTML = filtered.map((r, idx) => {
+      document.getElementById("funda-tbody").innerHTML = shown.map((r, idx) => {
         const l = r.live;
         const fs = getFundaScores(r);
         const scDeltaTag = (fundaScoreMode === "growth" && fs.scoreDelta != null && Math.abs(fs.scoreDelta) >= 0.1)
@@ -2761,7 +2799,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
         const sum = r.kb ? r.kb.summary : "";
         const flags = r.kb && r.kb.flags ? r.kb.flags.map(flagBadgeHTML).join(" ") : "";
         return `<tr class="hover:bg-slate-800/40 transition cursor-pointer" data-open-funda="${r.symbol}">
-          <td class="py-3 px-4 font-mono-num text-xs text-slate-400">#${r.mcap_rank <= 50 ? r.mcap_rank : "—"}</td>
+          <td class="py-3 px-4 font-mono-num text-xs text-slate-400">#${r.mcap_rank <= 500 ? r.mcap_rank : "—"}</td>
           <td class="py-3 px-3">
             <div class="font-semibold text-white">${r.symbol}</div>
             <div class="text-xs text-slate-400">${r.company} · ${r.sector}</div>
@@ -2855,7 +2893,7 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       const ltpTxt = rec.ltp != null ? `₹${Number(rec.ltp).toLocaleString("en-IN", { maximumFractionDigits: 2 })}` : "—";
       const fsM = getFundaScores(rec);
       const scTxt = fsM.score != null ? fsM.score.toFixed(1) + "/100" : "Sync Statements";
-      document.getElementById("fm-meta").textContent = `LTP: ${ltpTxt} · MCap Rank: ${rec.mcap_rank <= 50 ? "#" + rec.mcap_rank : "Custom"} · ${fsM.modeLabel}: ${scTxt}`;
+      document.getElementById("fm-meta").textContent = `LTP: ${ltpTxt} · MCap Rank: ${rec.mcap_rank <= 500 ? "#" + rec.mcap_rank : "Custom"} · ${fsM.modeLabel}: ${scTxt}`;
 
       document.getElementById("funda-modal").classList.remove("hidden");
       applyFundaSplitLayout(true);
@@ -3817,6 +3855,10 @@ const FUNDA_KB = {"RELIANCE": {"cfProfile": "Capex Cycle", "summary": "Cash-cow 
       document.getElementById("funda-search").addEventListener("input", renderFundamentalView);
       document.getElementById("funda-sector-filter").addEventListener("change", renderFundamentalView);
       document.getElementById("funda-cf-filter").addEventListener("change", renderFundamentalView);
+      const _scEl = document.getElementById("funda-scope-filter");
+      if (_scEl) _scEl.addEventListener("change", renderFundamentalView);
+      const _lmEl = document.getElementById("funda-limit-filter");
+      if (_lmEl) _lmEl.addEventListener("change", renderFundamentalView);
       document.querySelectorAll(".funda-mode-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           fundaScoreMode = btn.dataset.scoreMode === "growth" ? "growth" : "cashflow";
