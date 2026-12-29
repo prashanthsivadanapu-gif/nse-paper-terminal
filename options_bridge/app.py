@@ -217,6 +217,33 @@ def upstox_headers() -> Dict[str, str]:
     return {"Accept": "application/json", "Authorization": f"Bearer {SESSION['access_token']}"}
 
 
+def parse_expiry_ymd(raw_exp) -> Optional[str]:
+    """Normalize Upstox expiry string (YYYY-MM-DD, ISO datetime, or epoch ms) into YYYY-MM-DD."""
+    if raw_exp is None:
+        return None
+    if isinstance(raw_exp, (int, float)) and math.isfinite(raw_exp) and raw_exp > 1e9:
+        ts = raw_exp / 1000.0 if raw_exp > 1e12 else raw_exp
+        return datetime.fromtimestamp(ts, tz=IST).strftime("%Y-%m-%d")
+    s = str(raw_exp).strip()
+    if not s:
+        return None
+    if len(s) >= 10 and s[4] == "-" and s[7] == "-":
+        cand = s[:10]
+        try:
+            datetime.strptime(cand, "%Y-%m-%d")
+            return cand
+        except ValueError:
+            return None
+    return None
+
+
+def compute_dte_days_ist(exp_ymd: str) -> float:
+    """Compute exact fractional days to 15:30 IST expiry (never missing, never NaN)."""
+    exp_dt = datetime.strptime(exp_ymd + " 15:30:00", "%Y-%m-%d %H:%M:%S").replace(tzinfo=IST)
+    secs = (exp_dt - datetime.now(IST)).total_seconds()
+    return round(max(0.0, secs / 86400.0), 4)
+
+
 def get_nearest_expiry(symbol: str) -> str:
     meta = INDEX_KEYS[symbol]
     r = requests.get(
@@ -230,11 +257,18 @@ def get_nearest_expiry(symbol: str) -> str:
         raise HTTPException(status_code=401, detail="Upstox token expired. Log in again.")
     r.raise_for_status()
     rows = r.json().get("data", [])
-    today = datetime.now(IST).strftime("%Y-%m-%d")
-    expiries = sorted({x.get("expiry") for x in rows if x.get("expiry") and x.get("expiry") >= today})
-    if not expiries:
+    now_ist = datetime.now(IST)
+    today = now_ist.strftime("%Y-%m-%d")
+    valid_exps = sorted({d for x in rows if (d := parse_expiry_ymd(x.get("expiry"))) and d >= today})
+    # Skip today's expiry automatically once 15:30 IST close has passed
+    active = []
+    for d in valid_exps:
+        exp_dt = datetime.strptime(d + " 15:30:00", "%Y-%m-%d %H:%M:%S").replace(tzinfo=IST)
+        if exp_dt > now_ist:
+            active.append(d)
+    if not active:
         raise HTTPException(status_code=404, detail=f"No active expiries found for {symbol}.")
-    return expiries[0]
+    return active[0]
 
 
 @app.get("/api/news")
@@ -258,10 +292,15 @@ def api_option_chain(
     cache_key = f"{sym}:{expiry or 'NEAR'}"
     cached = CHAIN_CACHE.get(cache_key)
     if cached and (time.time() - cached["ts"] < 4.0):
-        return cached["payload"]
+        payload_c = dict(cached["payload"])
+        if payload_c.get("expiry"):
+            payload_c["dteDays"] = compute_dte_days_ist(payload_c["expiry"])
+        return payload_c
 
     meta = INDEX_KEYS[sym]
-    exp = expiry or get_nearest_expiry(sym)
+    exp = parse_expiry_ymd(expiry) if expiry else get_nearest_expiry(sym)
+    if not exp:
+        raise HTTPException(status_code=400, detail=f"Invalid expiry format for {sym}: {expiry}")
     r = requests.get(
         "https://api.upstox.com/v2/option/chain",
         params={"instrument_key": meta["instrument_key"], "expiry_date": exp},
@@ -277,10 +316,9 @@ def api_option_chain(
         raise HTTPException(status_code=502, detail="Empty option chain received from Upstox.")
 
     spot = float(raw_rows[0].get("underlying_spot_price") or 0.0)
-    # Estimate DTE accurately in IST (15:30 close)
-    exp_dt = datetime.strptime(exp + " 15:30", "%Y-%m-%d %H:%M").replace(tzinfo=IST)
-    dte_days = max(0.02, (exp_dt - datetime.now(IST)).total_seconds() / 86400.0)
-    t_years = dte_days / 365.0
+    # Exact DTE in IST (15:30:00 close) — validated finite float, never missing
+    dte_days = compute_dte_days_ist(exp)
+    t_years = max(0.0001, dte_days / 365.0)
 
     # Derive synthetic forward via Put-Call Parity near ATM (avoids raw-spot Greeks skew!)
     atm_row = min(raw_rows, key=lambda x: abs(float(x.get("strike_price", 0)) - spot))
@@ -346,7 +384,8 @@ def api_option_chain(
         "step": meta["step"],
         "spot": spot,
         "forward": forward,
-        "dteDays": round(dte_days, 2),
+        "dteDays": dte_days,
+        "dteSource": "exact_expiry_ist",
         "pcr": pcr,
         "atmIv": atm_iv,
         "source": "Upstox LIVE",
